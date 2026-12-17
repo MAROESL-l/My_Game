@@ -1,0 +1,146 @@
+.room-lobby, .room-heading {
+  isolation:isolate;
+  position:relative;
+  overflow:hidden;
+  background:linear-gradient(110deg,#ffe4d7 0%,#ffd0dc 60%);
+}
+.room-lobby {
+  border:1px solid #f6bdcc; border-radius:1.55rem; box-shadow:0 5px #f7d2d9;
+  padding:clamp(1.25rem,2.5vw,2rem) clamp(1.25rem,4vw,3rem);
+}
+.room-art {
+  position:absolute; inset:0 0 0 auto; width:68%; z-index:-1;
+  mask-image:linear-gradient(90deg,transparent,#000 28%);
+}
+.room-art img { width:100%; height:100%; object-fit:cover; object-position:100% center; display:block; }
+.room-art .candy-orbit { left:22%; --sweet-size:clamp(1.75rem,3.2vw,2.8rem); --spark-size:1.65rem; }
+.room-lobby .room-art { width:61%; }
+.room-art .candy-piece:first-child { top:18%; left:8%; }
+.room-art .candy-piece:last-child { bottom:9%; }
+.room-art .candy-orbit::before { top:25%; right:27%; }
+.room-art .candy-orbit::after { left:20%; bottom:27%; }
+.lobby-heading h2 { margin:0; letter-spacing:-.045em; font-size:clamp(1.9rem,3.3vw,2.6rem); font-weight:900; line-height:1.2; }
+.lobby-heading p { margin:.45rem 0 1.15rem; font-size:.99rem; color:#7b4057; font-weight:520; }
+.room-actions,.room-games { display:flex; gap:.85rem; flex-wrap:wrap; }
+.room-actions a,.room-card button,.room-primary,.room-games a,.room-bar {
+  display:inline-flex;
+  align-items:center; justify-content:center;
+  gap:.5rem; min-height:46px; padding:.65rem .85rem;
+  border:1px solid #efb6ca; border-radius:1rem;
+  background:#fffdfb; color:#892e54;
+  font-weight:720; text-decoration:none;
+  box-shadow:0 3px #f2dce4;
+}
+.room-actions a { padding:.7rem 1.45rem; box-shadow:0 3px #e8abbf; }
+.room-actions a:first-child,.room-card button:not(.room-exit),.room-primary {
+  background:linear-gradient(#ad416b,#933156); border-color:#933458; color:white;
+  box-shadow:inset 0 1px #f37e9c,0 3px #66233f;
+}
+.room-card {
+  --room-pad:clamp(1.15rem,4vw,2rem);
+  width:min(100%,35rem); margin:clamp(.35rem,4vh,3rem) auto;
+  padding:var(--room-pad); background:#fffdfc;
+  border:1px solid var(--line); border-radius:1.5rem;
+  box-shadow:0 5px #f1dce4,0 12px 52px #79375b0d;
+  overflow-wrap:anywhere;
+}
+.room-heading {
+  margin:calc(-1 * var(--room-pad)); margin-bottom:var(--room-pad);
+  border-radius:1.5rem 1.5rem 0 0; display:flex; align-items:center;
+  padding:1rem var(--room-pad); min-height:clamp(7rem,29vw,9rem);
+}
+.room-heading .room-art { width:78%; }
+.room-heading .candy-orbit { --sweet-size:1.65rem; --spark-size:1.25rem; }
+.room-heading h1 { margin:0; font-size:clamp(1.5rem,6vw,2rem); line-height:1.2; letter-spacing:-.03em; }
+.room-card h1:has(strong) { font-size:1.05rem; }
+.room-card h1 strong { display:block; margin-top:.35rem; font-size:clamp(1.5rem,7vw,2.2rem); letter-spacing:.08em; color:#953357; font-variant-numeric:tabular-nums; }
+.room-card h2 { display:flex; align-items:center; gap:.4em; font-size:1.14rem; margin:1.5rem 0 .8rem; }
+.room-card label { display:grid; gap:.5rem; margin-top:1.1rem; font-weight:650; }
+.room-card label:focus-within { color:var(--blue); }
+.room-card input {
+  width:100%; min-width:0; border:1px solid #dfbccb; padding:.85rem; border-radius:.85rem;
+  box-shadow:inset 0 2px #f9edf0; color:var(--ink); background:#fff;
+}
+.room-card input[name=code]:not(:placeholder-shown) { letter-spacing:.3em; font-variant-numeric:tabular-nums; }
+.room-card p { color:var(--muted); font-size:.92rem; line-height:1.65; margin:1.1rem 0; }
+.room-card [role=alert] { color:#aa2443; margin-bottom:0; }
+.room-card [role=alert]:empty { margin:0; }
+.room-meta { display:flex; align-items:center; justify-content:space-between; gap:.5rem; }
+.room-meta span { flex:none; border-radius:2rem; font-size:.84rem; font-weight:650; padding:.35rem .68rem; background:#fff2da; color:#95501c; }
+.room-meta .connected { background:#e3f8ec; color:#24705b; }
+.room-meta span::before { content:""; display:inline-block; border-radius:50%; width:.55em; height:.55em; background:currentColor; margin-right:.4em; vertical-align:.08em; }
+.room-card [data-members] { display:flex; flex-wrap:wrap; align-items:center; list-style:none; gap:.55rem; padding:0; margin:0 0 1.4rem; }
+.room-card [data-members] li { display:flex; align-items:center; gap:.25em; background:#fff1ee; border-radius:1rem; padding:.3em .75em .3em .45em; font-size:.95rem; }
+.room-wait { display:flex; align-items:center; justify-content:center; gap:.45rem; padding:1rem; background:#fff6e5; border-radius:1rem; }
+.room-card button,.room-primary { width:100%; }
+.room-card button:disabled { opacity:.66; }
+.room-card .room-exit { font-size:.9rem; }
+.room-games { gap:clamp(.3rem,1.7vw,.8rem); }
+.room-games a {
+  flex:1 1 0; flex-direction:column; min-width:0;
+  padding:.55rem .2rem; color:var(--ink); gap:.35rem;
+}
+.room-games a:only-child { flex-direction:row; gap:.75rem; }
+.room-games img { width:100%; max-width:4.5rem; height:auto; border-radius:.75rem; }
+.room-table { overflow:auto; max-height:55dvh; border:1px solid var(--line); border-radius:1rem; }
+.room-table table { width:100%; border-collapse:collapse; text-align:center; font-variant-numeric:tabular-nums; }
+.room-table th,.room-table td { min-width:3.8rem; padding:.7rem .4rem; border-bottom:1px solid var(--line); }
+.room-table td { white-space:nowrap; }
+.room-table thead { position:sticky; top:0; background:#ffe8ee; z-index:1; }
+.room-table tbody tr:first-child { background:#e1f7ec; color:#21634e; font-weight:750; }
+.page-top:has(.room-bar:not([hidden])) { display:flex; align-items:center; justify-content:space-between; }
+.room-bar[hidden],.page-top[hidden] { display:none !important; }
+.room-bar { min-height:36px; font-size:.86rem; padding:.35rem .7rem; }
+@media (max-width:760px) {
+  .room-lobby { padding:1rem 1.1rem 1.2rem; border-radius:1.25rem; }
+  .lobby-heading h2 { font-size:1.52rem; }
+  .lobby-heading p { font-size:.82rem; margin:.32rem 0 1.15rem; }
+  .room-actions a { flex:1; padding:.55rem .1rem; font-size:.94rem; min-height:44px; border-radius:.85rem; }
+  .room-lobby .room-art { width:65%; }
+  .room-lobby .candy-orbit { --sweet-size:1.55rem; }
+  .room-card { margin-top:.55rem; }
+  .room-table table { font-size:.9rem; }
+  .room-table th,.room-table td { min-width:2.9rem; padding:.65rem .18rem; }
+}
+@media (min-width:571px) and (max-width:760px) {
+  .room-actions { max-width:min(50%,19rem); }
+}
+@media (max-width:570px) {
+  .room-lobby .room-art { width:min(76%,17rem); height:63%; }
+  .room-lobby .room-art img { mask-image:linear-gradient(#000 84%,transparent); }
+  .room-lobby .candy-piece:first-child { left:1%; top:5%; }
+  .room-lobby .candy-piece:last-child { display:none; }
+  .room-heading .room-art { width:63%; }
+  .room-heading .room-art img { object-position:91% center; }
+  .room-heading .candy-piece:first-child { display:none; }
+  .room-art .candy-orbit::after { display:none; }
+}
+@media (max-width:380px) {
+  .room-lobby { padding-inline:.8rem; }
+  .room-lobby .room-art { width:52%; height:58%; }
+  .room-lobby .room-art img { object-position:90% center; }
+  .room-lobby .candy-piece:first-child { display:none; }
+  .room-heading .room-art { width:55%; }
+  .room-actions { gap:.55rem; }
+  .room-games a { font-size:.9rem; gap:.35rem; }
+}
+@media (max-width:320px) {
+  .room-table table { font-size:.82rem; }
+  .room-table th,.room-table td { min-width:2.48rem; }
+  .room-games a { font-size:.82rem; gap:.25rem; }
+  .lobby-heading p { font-size:.75rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .room-actions a,.room-card :is(button,a) { transition:transform .21s var(--bounce),filter .21s; }
+  .room-actions a:active,.room-card :is(button,a):active { transform:translateY(2px) scale(.98); }
+  .room-card button:disabled svg,.room-wait svg { animation:candy-sway 1.1s ease-in-out infinite; }
+  .room-card [data-members] li:last-child { animation:candy-pop .35s ease-out; }
+  .room-changed { animation:room-flash .85s ease-out; }
+  .room-meta span:not(.connected)::before { animation:room-signal .75s ease-in-out infinite alternate; }
+}
+@media (hover:hover) {
+  .room-actions a:hover,.room-card :is(button,a):hover { filter:brightness(.96); }
+  .room-actions a:hover svg,.room-games a:hover img { animation:candy-pop .4s ease-out; }
+}
+@keyframes room-flash { from { background-color:#fadd88; } }
+@keyframes room-signal { to { opacity:.36; } }

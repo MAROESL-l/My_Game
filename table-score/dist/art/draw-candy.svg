@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80">
+  <symbol id="swirl" viewBox="0 0 80 80">
+    <path d="m39 44 14 27" stroke="#eacbaa" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="36" cy="32" r="24" fill="currentColor"/>
+    <path d="M36 32c-1-6 8-7 10-1 4 11-12 17-19 7-10-15 10-29 23-17 7 6 8 16 3 23" fill="none" stroke="#fff3da" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="twist" viewBox="0 0 80 80">
+    <g transform="rotate(-16 40 38)">
+      <path d="M24 34 5 22l3 10-5 7 5 6-2 8 20-11m29-8 19-12-2 10 5 7-5 7 2 7-21-11" fill="var(--sugar-light)"/>
+      <rect x="17" y="22" width="46" height="33" rx="15" fill="currentColor"/>
+      <path d="m29 25-5 21m18-22-7 27m20-25-7 25" stroke="#fff4da" stroke-width="5"/>
+    </g>
+  </symbol>
+  <symbol id="bear" viewBox="0 0 80 80">
+    <g fill="currentColor"><circle cx="25" cy="18" r="8"/><circle cx="55" cy="18" r="8"/><rect x="20" y="15" width="40" height="33" rx="16"/><ellipse cx="40" cy="52" rx="20" ry="16"/><circle cx="19" cy="48" r="8"/><circle cx="61" cy="48" r="8"/><circle cx="26" cy="64" r="9"/><circle cx="54" cy="64" r="9"/></g>
+    <ellipse cx="40" cy="35" rx="7" ry="5" fill="var(--sugar-light)"/><path d="M31 27h1m16 0h1" stroke="#53334a" stroke-width="4" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="bonbon" viewBox="0 0 80 80">
+    <path d="M12 47q0-32 28-32t28 32l-8 16H20Z" fill="currentColor"/>
+    <path d="M17 33q12-18 25-7t21 1" stroke="#fff0d3" stroke-width="5" fill="none"/>
+    <path d="m8 45 64 0-8 22H16Z" fill="var(--sugar-light)"/><path d="m20 49 4 14m8-14 2 14m12-14-1 14m14-14-3 14" stroke="currentColor" stroke-width="3"/>
+  </symbol>
+  <symbol id="ring" viewBox="0 0 80 80">
+    <circle cx="40" cy="37" r="22" fill="none" stroke="currentColor" stroke-width="17"/>
+    <path d="M19 30a22 22 0 0 1 18-15" stroke="#fff5dd" opacity=".85" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="m54 18 3 3m3 24-1 3m-31 9-3-2" stroke="var(--sugar-light)" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="cane" viewBox="0 0 80 80">
+    <path id="hook" d="m30 66 18-40c7-17-17-24-23-9l-3 7" fill="none" stroke-linecap="round"/>
+    <use href="#hook" stroke="currentColor" stroke-width="14"/><use href="#hook" stroke="#ffefdd" stroke-width="13" stroke-dasharray="5 10" stroke-linecap="butt"/>
+  </symbol>
+  <symbol id="bean" viewBox="0 0 80 80">
+    <path d="M11 39c6-28 44-37 57-13 8 16-9 26-19 19-7-5-10-2-11 5-3 21-33 17-27-11Z" fill="currentColor"/>
+    <path d="M20 36q7-16 24-17" fill="none" stroke="var(--sugar-light)" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="drop" viewBox="0 0 80 80">
+    <path d="M19 28c6-25 35-25 42 0l8 27c3 14-62 14-58 0Z" fill="currentColor"/>
+    <path d="m28 25-6 21" stroke="var(--sugar-light)" stroke-width="5" stroke-linecap="round"/>
+    <path d="m41 18 2 2m10 9 2 2m-14 8 2 2m13 9 2 2m-24 5 2 2" stroke="#fff6dc" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="heart" viewBox="0 0 80 80">
+    <path d="M40 66C28 57 8 45 8 29c0-19 23-24 32-7 11-17 32-12 32 6 0 17-20 32-32 38Z" fill="currentColor"/>
+    <path d="M16 29c0-7 6-12 12-11" fill="none" stroke="var(--sugar-light)" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="sandwich" viewBox="0 0 80 80">
+    <g transform="rotate(-12 40 40)"><rect x="8" y="31" width="64" height="26" rx="13" fill="currentColor"/><rect x="9" y="35" width="62" height="12" rx="6" fill="#fff0d2"/><path d="M9 34c0-25 59-27 62 0q-31 12-62 0Z" fill="currentColor"/><path d="M22 25q7-6 17-6" stroke="var(--sugar-light)" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  </symbol>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="berry" x2=".3" y2="1">
+      <stop stop-color="#ff98a7"/><stop offset=".48" stop-color="#f96387"/><stop offset="1" stop-color="#da4174"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".2" y2="1">
+      <stop stop-color="#fffabc"/><stop offset=".4" stop-color="#ffda6a"/><stop offset="1" stop-color="#f49b3c"/>
+    </linearGradient>
+    <linearGradient id="mint" x2=".4" y2="1">
+      <stop stop-color="#93f1d7"/><stop offset="1" stop-color="#39b6af"/>
+    </linearGradient>
+    <linearGradient id="page" x2=".6" y2="1">
+      <stop stop-color="white"/><stop offset="1" stop-color="#fff1d1"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".44" cy=".43" r=".58">
+      <stop stop-color="#fff5fc"/><stop offset=".76" stop-color="#d0eafc"/>
+      <stop offset=".94" stop-color="#b6c6ef"/><stop offset="1" stop-color="#fff5fe"/>
+    </radialGradient>
+    <radialGradient id="shine" cx=".3" cy=".2" r=".8">
+      <stop stop-color="#fff" stop-opacity=".68"/><stop offset=".55" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="#720e49" stop-opacity=".24"/>
+    </radialGradient>
+    <g id="gum">
+      <circle r="10" fill="currentColor"/><circle r="10" fill="url(#shine)"/>
+      <ellipse cx="-3" cy="-5" rx="3" ry="1.7" fill="white" opacity=".84" transform="rotate(-25 -3 -5)"/>
+    </g>
+    <g id="trail-die" transform="rotate(11 103 20)">
+      <rect x="90" y="9" width="26" height="26" rx="7" fill="#298481"/>
+      <rect x="90" y="5" width="26" height="26" rx="7" fill="url(#mint)" stroke="#379c91" stroke-width="1.4"/>
+      <path d="M93 14q0-6 6-6h7" fill="none" stroke="#d9fff4" stroke-width="2" stroke-linecap="round"/>
+      <g fill="#fffdec">
+        <circle cx="97" cy="12" r="2.4"/><circle cx="109" cy="12" r="2.4"/>
+        <circle cx="103" cy="18" r="2.4"/>
+        <circle cx="97" cy="24" r="2.4"/><circle cx="109" cy="24" r="2.4"/>
+      </g>
+    </g>
+    <g id="trail-plane" stroke-linejoin="round" stroke-width="1.5">
+      <path d="M83 17 120 4 109 35 99 25 93 31 93 21Z" fill="url(#gold)" stroke="#d87849"/>
+      <path d="M93 21 120 4 99 25 93 31Z" fill="url(#berry)" stroke="#d87849"/>
+      <path d="M99 25 120 4 109 35Z" fill="#ffd37d" stroke="#d87849"/>
+      <path d="M89 17 109 10M103 25l10-11" stroke="#fff8df" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <symbol id="cards" viewBox="0 0 64 64">
+    <g id="card-back" transform="rotate(-17 26 33)">
+      <rect x="7" y="8" width="35" height="48" rx="7" fill="#247b85"/>
+      <rect x="7" y="5" width="35" height="48" rx="7" fill="url(#mint)"/>
+      <rect x="11" y="9" width="27" height="40" rx="4" fill="none" stroke="#dcfff0" stroke-width="2"/>
+    </g>
+    <g id="card-front" transform="rotate(12 40 36)">
+      <rect x="22" y="13" width="35" height="47" rx="7" fill="#c87579"/>
+      <rect x="22" y="10" width="35" height="47" rx="7" fill="url(#page)" stroke="#e9a38b" stroke-width="1.6"/>
+      <path d="M39.5 44C22 33 33 21 39.5 29 46 21 57 33 39.5 44" fill="url(#berry)"/>
+      <circle cx="28" cy="17" r="2.4" fill="#f46c8b"/><circle cx="51" cy="50" r="2.4" fill="#f46c8b"/>
+    </g>
+  </symbol>
+  <symbol id="wand" viewBox="0 0 64 64">
+    <g id="wand-stick">
+      <g transform="rotate(43 10 54)">
+        <rect x="5" y="10" width="11" height="51" rx="5.5" fill="#b13963"/>
+        <rect x="5" y="8" width="10" height="51" rx="5" fill="url(#berry)"/>
+        <path d="M5 29l10-5v5L5 34Zm0 11 10-5v5L5 45Zm0 11 10-5v5L5 56Z" fill="url(#page)"/>
+      </g>
+      <g transform="rotate(12 40 22)">
+        <path d="M37 6q3-6 6 0l5 9 10 1q6 1 2 6l-8 7 2 10q1 6-5 3l-9-5-9 5q-6 3-5-3l2-10-8-7q-4-5 2-6l10-1Z" fill="#d57945"/>
+        <path d="M37 4q3-6 6 0l5 9 10 1q6 1 2 6l-8 7 2 10q1 6-5 3l-9-5-9 5q-6 3-5-3l2-10-8-7q-4-5 2-6l10-1Z" fill="url(#gold)" stroke="#f69e48" stroke-width="1.5"/>
+        <path d="M27 18l7-1 4-7" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g id="wand-mint">
+      <path d="M11 5q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9Z" fill="url(#mint)"/>
+    </g>
+    <g id="wand-berry">
+      <path d="M47 45q1 7 7 8-6 1-7 8-1-7-7-8 6-1 7-8Z" fill="url(#berry)"/>
+    </g>
+  </symbol>
+  <symbol id="book" viewBox="0 0 64 64">
+    <g id="book-cover" transform="rotate(-9 30 32)">
+      <rect x="9" y="8" width="42" height="53" rx="8" fill="#b13963"/>
+      <rect x="9" y="5" width="42" height="53" rx="8" fill="url(#berry)"/>
+      <rect x="14" y="11" width="33" height="42" rx="4" fill="#fcb7ae"/>
+      <rect x="14" y="9" width="33" height="42" rx="4" fill="url(#page)"/>
+      <path d="M20 20h16M20 27h20M20 34h12" stroke="#b5818b" stroke-width="3.4" stroke-linecap="round"/>
+      <path d="M6 17h8M6 28h8M6 39h8M6 49h8" stroke="#ffcf65" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g id="book-pencil" transform="rotate(27 49 35)">
+      <rect x="44" y="12" width="11" height="35" rx="3" fill="url(#gold)"/>
+      <rect x="44" y="9" width="11" height="10" rx="3" fill="url(#mint)"/>
+      <path d="M47 21v22" stroke="#fff4b2" stroke-width="2"/>
+      <path d="M44 46h11l-5.5 11Z" fill="#ffc997"/><path d="M47 52h5l-2.5 5Z" fill="#643c55"/>
+    </g>
+  </symbol>
+  <symbol id="machine" viewBox="0 0 200 160">
+    <ellipse cx="100" cy="150" rx="59" ry="7" fill="#a4478730"/>
+    <g transform="rotate(6 100 87)">
+      <path d="M71 95h58l12 40q3 12-10 13H69q-12 0-10-13Z" fill="#aa3d71"/>
+      <path d="M71 95h58l11 38q2 10-10 10H70q-11 0-10-10Z" fill="url(#berry)"/>
+      <circle cx="100" cy="63" r="47" fill="url(#glass)" stroke="#fff6fb" stroke-width="3"/>
+      <use href="#gum" x="88" y="62" color="#f274a8"/><use href="#gum" x="124" y="64" color="#9b7aea"/>
+      <use href="#gum" x="109" y="61" color="#ffc046"/><use href="#gum" x="72" y="69" color="#fec05d"/>
+      <use href="#gum" x="133" y="76" color="#ff679b"/><use href="#gum" x="88" y="84" color="#7d9fea"/>
+      <use href="#gum" x="84" y="50" color="#a78ff3"/><use href="#gum" x="115" y="77" color="#56dfca"/>
+      <use href="#gum" x="78" y="81" color="#39d2bb"/><use href="#gum" x="95" y="72" color="#ff6580"/>
+      <use href="#gum" x="102" y="54" color="#5bcde0"/><use href="#gum" x="121" y="49" color="#ff8a96"/>
+      <use href="#gum" x="92" y="93" color="#ffc05a"/><use href="#gum" x="111" y="93" color="#b585ff"/>
+      <use href="#gum" x="126" y="88" color="#ffc456"/>
+      <path d="M64 53q4-15 21-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+      <circle cx="62" cy="63" r="3" fill="white"/><path d="M132 42q11 15 6 27" fill="none" stroke="#fff" stroke-opacity=".56" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="100" cy="10" r="8" fill="url(#gold)"/>
+      <path d="M67 26Q70 11 100 11t33 15Z" fill="url(#berry)"/>
+      <rect x="64" y="21" width="72" height="8" rx="4" fill="#d84574"/>
+      <path d="M73 20q6-5 19-5" stroke="#ffe0db" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+      <rect x="66" y="97" width="68" height="8" rx="4" fill="#b83564"/>
+      <rect x="67" y="95" width="66" height="7" rx="3.5" fill="url(#gold)"/>
+      <path d="M74 109l-6 22" stroke="#ffb6bd" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="100" cy="119" r="13" fill="#c44373"/><circle cx="100" cy="117" r="12" fill="url(#gold)"/>
+      <rect x="85" y="114" width="30" height="7" rx="3.5" transform="rotate(-25 100 117)" fill="#fff2cc" stroke="#f4a05b" stroke-width="2"/>
+      <rect x="89" y="133" width="22" height="7" rx="3.5" fill="#783a5c"/>
+    </g>
+    <use href="#gum" x="155" y="140" color="#59cfc3"/><use href="#gum" x="170" y="143" color="#ffbb55"/>
+    <use href="#gum" x="43" y="144" color="#f96490"/>
+  </symbol>
+</svg>

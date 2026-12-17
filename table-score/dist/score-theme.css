@@ -1,0 +1,141 @@
+/* The score sheet and its running tally use the same ink and ruling. */
+.sco-board {
+  --sco-ink: #462439;
+  --sco-muted: #85516d;
+  --sco-blue: #462439;
+  --sco-border: #dbb5c5;
+  --score-sheet: #fff6f5;
+  --score-spot: #98627e;
+  --score-serif: ui-rounded, "PingFang SC", system-ui, sans-serif;
+  color: var(--sco-ink);
+}
+.sco-heading {
+  border-block: 3px solid var(--sco-ink);
+  border-bottom-width: 1px;
+  margin-block: .25rem 1.5rem;
+  padding: clamp(.85rem, 2vw, 1.5rem) 0;
+}
+.sco-heading h1 {
+  font: 900 clamp(2rem, 4vw, 3.25rem)/1.1 var(--score-serif);
+  letter-spacing: .045em;
+}
+.sco-heading p { margin-top: .4rem; font-variant-numeric: tabular-nums; }
+.sco-first {
+  color: var(--sco-ink) !important;
+  border: 1px solid var(--sco-ink);
+  border-radius: .85rem;
+  background: transparent;
+}
+.sco-layout { gap: clamp(1rem, 2.6vw, 2.3rem); }
+.sco-card, .sco-end-confirm {
+  border-radius: .85rem;
+  border-color: var(--sco-border);
+  background: var(--score-sheet);
+}
+.sco-editor { container-type: inline-size; }
+.sco-form-title { margin-bottom: 1rem; }
+.sco-form-title h2 { font: 800 clamp(1.3rem, 2.5vw, 1.8rem)/1.35 var(--score-serif); }
+.sco-panel-tabs {
+  gap: 0;
+  margin: 0 0 -1px;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+}
+.sco-panel-tabs button {
+  border: 1px solid var(--sco-border);
+  border-radius: 2px 2px 0 0;
+  padding-inline: 1.15rem;
+  background: #f5dfe6;
+}
+.sco-panel-tabs button + button { margin-inline-start: -1px; }
+.sco-panel-tabs button.is-active { z-index: 1; color: white; background: var(--sco-blue); border-color: var(--sco-blue); box-shadow: none; }
+.sco-board :where(.sco-pick, .sco-sign, .sco-button, input) { border-radius: .85rem; }
+.sco-board .sco-pick { background-color: #fff6f5; color: var(--sco-ink); border-color: var(--sco-border); }
+.sco-board .sco-pick.is-selected { color: white; background: var(--sco-blue); border-color: var(--sco-blue); }
+.sco-board .sco-primary, .sco-rename-dialog .sco-primary {
+  background: var(--sco-blue);
+  border-color: var(--sco-blue);
+  border-radius: .85rem;
+}
+.sco-board .sco-primary:disabled { background: #f5dfe6; border-color: #dbb5c5; }
+.sco-board .sco-end { margin-block-start: .65rem; }
+.sco-board .sco-end-button { text-underline-offset: .22em; text-decoration: underline; }
+.sco-rename-dialog { border-radius: .85rem; border-top: 4px solid var(--sco-blue); background: var(--score-sheet); }
+.sco-board :where(input, button, summary):focus-visible { outline: 3px solid #85516d; outline-offset: 3px; }
+.sco-totals {
+  color: #fff6f5;
+  border: 0;
+  padding: clamp(1rem, 2.3vw, 1.6rem);
+  background: #462439;
+}
+.sco-totals .sco-form-title { padding-bottom: .8rem; margin: 0; border-bottom: 2px solid #dbb5c5; }
+.sco-totals .sco-form-title > span { display: inline-flex; color: #dbb5c5; }
+.sco-ranking-row { border-color: #ffffff42; padding: .55rem 0; gap: .45rem; }
+.sco-ranking-row:first-child { border-top: 0; }
+.sco-ranking-row .sco-place { color: #dbb5c5; font: 600 .82rem/1.1 ui-monospace, monospace; }
+.sco-ranking-row .sco-rename { min-width: 0; color: #fff6f5; }
+.sco-ranking-row .sco-rename > svg { display: none; }
+.sco-ranking-row .sco-rename:focus-visible { outline-color: #dbb5c5; }
+.sco-ranking-row .sco-face { display: none; }
+.sco-ranking-row > b { font: 700 clamp(1.35rem, 2.2vw, 2rem)/1.1 ui-monospace, monospace; }
+.sco-ranking-row small { color: #f5dfe6; font: 500 .8rem/1.1 system-ui, sans-serif; }
+.sco-table thead th { background: #f5dfe6; color: #6d4860; }
+.sco-table tbody tr + tr { border-color: #f5dfe6; }
+.sco-transfer {
+  display: grid;
+  align-items: start;
+  gap: .95rem 1.4rem;
+  padding-block: .2rem 1rem;
+  border-bottom: 1px dashed var(--sco-border);
+}
+.sco-transfer + .sco-transfer { border-top: 0; padding-block-start: 1.15rem; }
+.sco-transfer-title { min-height: 0; padding: .35rem 0 .45rem; border-bottom: 1px solid var(--sco-border); }
+.sco-transfer-title h3 { display: flex; align-items: center; gap: .45rem; color: var(--sco-blue); font-size: 1.05rem; }
+.sco-transfer-title h3::before { content: ""; width: .38rem; height: 1.05rem; background: var(--score-spot); }
+.sco-board .sco-transfer fieldset { margin: 0; }
+.sco-transfer .sco-picks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; }
+.sco-transfer .sco-pick {
+  min-width: 0;
+  padding-inline: .2rem;
+  font-size: 1.05rem;
+  border-bottom-width: 3px;
+}
+.sco-transfer .sco-pick:disabled { opacity: .52; background: transparent; border-style: dashed; border-bottom-width: 1px; }
+.sco-transfer .sco-preview { align-self: stretch; margin: 0 !important; padding: .65rem .8rem; border-left: 3px solid #98627e; border-radius: 0; background: #fff6f5; }
+.sco-transfer .sco-amount input { border-radius: .85rem; width: min(100% - 2rem, 10rem); }
+.sco-transfer .sco-preview:empty { display: none; }
+.sco-editor [data-act="add-gang"] { margin-inline-end: auto; border: 1px dashed #85516d; color: var(--sco-blue); background: transparent; }
+.sco-editor .sco-actions { margin-top: 1rem; }
+@container (min-width: 36rem) {
+  .sco-transfer { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .sco-transfer-title { grid-column: 1 / -1; }
+  .sco-transfer .sco-preview { align-self: end; min-height: 46px; }
+}
+@media (min-width: 761px) {
+  .sco-board:not(.is-solo) .sco-layout { grid-template-columns: minmax(15rem, .76fr) minmax(0, 2fr); }
+  .sco-totals { grid-column: 1; grid-row: 1; position: sticky; top: 1rem; }
+  .sco-board:not(.is-solo) .sco-main { grid-column: 2; grid-row: 1; }
+}
+@media (max-width: 760px) {
+  .sco-heading { margin-bottom: .9rem; }
+  .sco-board[data-mode="mahjong"] .sco-totals { order: -1; padding: .8rem .9rem .65rem; }
+  .sco-board[data-mode="mahjong"] .sco-totals .sco-form-title { padding-block-end: .4rem; border-bottom-width: 1px; }
+  .sco-board[data-mode="mahjong"] .sco-totals h2 { font-size: 1.1rem; }
+  .sco-board[data-mode="mahjong"] [data-rankings] { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(3.8rem, 100%), 1fr)); gap: .55rem; margin-top: .4rem; }
+  .sco-board[data-mode="mahjong"] .sco-ranking-row { display: flex; flex-direction: column; align-items: start; justify-content: start; gap: .15rem; min-width: 0; padding: 0 .25rem 0 0; border: 0; }
+  .sco-board[data-mode="mahjong"] .sco-ranking-row .sco-place { display: none; }
+  .sco-board[data-mode="mahjong"] .sco-ranking-row .sco-rename { min-height: 44px; padding: 0; font-size: .94rem; }
+  .sco-board[data-mode="mahjong"] .sco-ranking-row > b { margin: 0; font-size: clamp(1rem, 5vw, 1.45rem); overflow-wrap: anywhere; white-space: normal; }
+}
+@media (max-width: 410px) {
+  .sco-transfer { gap: .8rem; }
+  .sco-board legend small { margin-inline-start: .2rem; }
+}
+
+.sco-card, .sco-rename-dialog, .sco-end-confirm { border-radius: 1.25rem; box-shadow: 0 4px 0 #f0dfe7; }
+.sco-totals { background: linear-gradient(140deg,#8e3a65,#652d54); color: #fff7f9; }
+.sco-totals .sco-form-title > span { color: #ffdd9e; }
+.sco-heading { border-top: none; border-bottom: 2px dashed #e6c6d4; }
+.sco-panel-tabs button { border-radius: .85rem .85rem 0 0; }
+.sco-transfer-title h3::before { border-radius: 1rem; background: #e580a6; }
