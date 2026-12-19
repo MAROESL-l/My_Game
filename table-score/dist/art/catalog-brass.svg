@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 144">
+  <style>
+    .steam { opacity:0 }
+    .bell { transform-origin:85px 41px }
+    .engine { transform-origin:90px 90px }
+    @media (prefers-reduced-motion:no-preference) {
+      .engine { animation:chug 1.08s ease-in-out infinite }
+      .bell { animation:ding 4.32s ease-in-out infinite }
+      .spokes { animation:turn 2.16s linear infinite }
+      .small .spokes { animation-duration:1.512s }
+      .link { animation:crank 2.16s linear infinite }
+      .sleepers { animation:track .48s linear infinite }
+      .steam { animation:steam 3.24s linear infinite }
+      .second { animation-delay:-1.08s }
+      .third { animation-delay:-2.16s }
+    }
+    @keyframes turn { to { transform:rotate(-360deg) } }
+    /* The two crank pins have the same throw. The rod stays level. */
+    @keyframes crank {
+      from { transform:rotate(0deg) translateY(-9px) rotate(0deg) }
+      to { transform:rotate(-360deg) translateY(-9px) rotate(360deg) }
+    }
+    @keyframes track { to { stroke-dashoffset:28 } }
+    @keyframes chug {
+      0%,100% { transform:translateY(.8px) rotate(.55deg) }
+      48% { transform:translateY(-1.4px) rotate(-.6deg) }
+      75% { transform:translateY(.15px) }
+    }
+    @keyframes ding {
+      0%,23%,100% { transform:none }
+      5% { transform:rotate(24deg) }
+      10% { transform:rotate(-18deg) }
+      15% { transform:rotate(13deg) }
+      19% { transform:rotate(-6deg) }
+    }
+    @keyframes steam {
+      0% { transform:translate(0,4px) scale(.22); opacity:.4 }
+      16% { transform:translate(-1px,-7px) scale(.61); opacity:.97 }
+      38% { transform:translate(9px,-15px) scale(.94); opacity:.92 }
+      68% { transform:translate(31px,-20px) scale(1.19); opacity:.72 }
+      100% { transform:translate(61px,-23px) scale(1.45); opacity:0 }
+    }
+  </style>
+  <defs>
+    <linearGradient id="toffee" x2="0" y2="1">
+      <stop stop-color="#ffc461"/><stop offset=".24" stop-color="#ee8332"/>
+      <stop offset=".6" stop-color="#c05a29"/><stop offset="1" stop-color="#7c3226"/>
+    </linearGradient>
+    <linearGradient id="cocoa" x2=".2" y2="1">
+      <stop stop-color="#bb6247"/><stop offset=".2" stop-color="#974338"/>
+      <stop offset="1" stop-color="#572438"/>
+    </linearGradient>
+    <linearGradient id="brass" x2=".3" y2="1">
+      <stop stop-color="#fff7ba"/><stop offset=".32" stop-color="#ffcf50"/>
+      <stop offset=".66" stop-color="#fa9322"/><stop offset="1" stop-color="#dc5e1b"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".8" y2="1">
+      <stop stop-color="#368096"/><stop offset=".6" stop-color="#51c4cc"/><stop offset="1" stop-color="#c8ffe8"/>
+    </linearGradient>
+    <radialGradient id="lamp" cx=".32" cy=".23" r=".87">
+      <stop stop-color="white"/><stop offset=".48" stop-color="#fff7ad"/><stop offset="1" stop-color="#ffb52c"/>
+    </radialGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#933723" stop-opacity=".32"/><stop offset="1" stop-color="#ae623b" stop-opacity="0"/>
+    </radialGradient>
+    <g id="cloud" fill="#fffefa">
+      <path d="M-6 5C-12 6-13-3-7-4C-6-10 4-10 5-5C14-6 14 5 7 5Z"/>
+      <path d="M-9 1Q-7 4-3 2T4 2Q9 4 12 0Q11 6 6 6H-6Q-10 5-9 1" fill="#ffcda4" opacity=".45"/>
+    </g>
+    <g id="window">
+      <path d="M0 26V10a9 9 0 0 1 18 0v16Z" fill="url(#blue)" stroke="#893723" stroke-width="3"/>
+      <path d="M0 26V10a9 9 0 0 1 18 0v16Z" fill="none" stroke="#ffe092" stroke-width="1.7"/>
+      <path d="M3 15l9-10M6 19l8-8" stroke="white" opacity=".66" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g id="tire">
+      <circle cy="1.6" r="20" fill="#6f2b2a"/>
+      <circle r="19.4" fill="url(#toffee)" stroke="#873126" stroke-width="1.4"/>
+      <circle r="16.2" fill="#873c30" stroke="#ffb550" stroke-width="2.4"/>
+      <circle r="14" fill="#632b37"/>
+      <path d="M-16-8A18 18 0 0 1 5-17" fill="none" stroke="#ffecac" stroke-width="1.7" stroke-linecap="round"/>
+    </g>
+    <g id="spoke">
+      <path d="M0-15V15M-15 0H15M-10.5-10.5l21 21m0-21-21 21" stroke="#f79339" stroke-width="3.6"/>
+      <path d="M-9 11Q0 19 9 11L5 7H-5Z" fill="#e7772c"/>
+      <circle r="6" fill="#ffcf62" stroke="#a44323" stroke-width="1.5"/>
+      <circle r="2.4" fill="#b35324"/>
+    </g>
+    <g id="rivet">
+      <circle r="3.4" fill="url(#brass)" stroke="#a84821" stroke-width="1.1"/>
+      <circle cx="-.9" cy="-1" r="1.25" fill="#fffad3"/>
+    </g>
+  </defs>
+  <ellipse cx="91" cy="124" rx="88" ry="13" fill="url(#shade)"/>
+  <path class="sleepers" d="M11 128H169" fill="none" stroke="#b35d37" stroke-opacity=".5" stroke-width="5.5" stroke-dasharray="12 16"/>
+  <path d="M12 125H168" stroke="#a04d30" stroke-width="4" stroke-linecap="round"/>
+  <path d="M12 123H168" stroke="#f6b661" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(46 35)">
+    <g class="steam"><use href="#cloud"/></g>
+    <g class="steam second"><use href="#cloud"/></g>
+    <g class="steam third"><use href="#cloud"/></g>
+  </g>
+  <g class="engine" stroke-linejoin="round" stroke-linecap="round">
+    <!-- Caramel cab and curved chocolate roof. -->
+    <rect x="103" y="40" width="53" height="57" rx="5" fill="url(#toffee)" stroke="#a34925" stroke-width="2.4"/>
+    <path d="M105 50h49v-7h-49Z" fill="#863a24" opacity=".45"/>
+    <use href="#window" x="109" y="49"/><use href="#window" x="132" y="49"/>
+    <rect x="105" y="78" width="51" height="6" rx="3" fill="url(#brass)"/>
+    <path d="M99 42Q98 36 103 34Q128 24 157 34Q163 36 161 42Q160 46 155 46H104Q99 46 99 42Z" fill="url(#cocoa)" stroke="#7c3027" stroke-width="2"/>
+    <path d="M104 37Q125 29 143 34" stroke="#ffb973" stroke-width="3" fill="none"/>
+    <path d="M103 43H157" stroke="#df742f" stroke-width="3"/>
+    <use href="#rivet" x="129" y="29"/>
+    <!-- Brass whistle and chimney. -->
+    <path d="M37 40Q42 47 40 62H53Q51 46 56 40" fill="url(#cocoa)" stroke="#863331" stroke-width="2"/>
+    <rect x="35" y="52" width="22" height="8" rx="3" fill="url(#brass)" stroke="#af5122" stroke-width="1.7"/>
+    <rect x="32" y="33" width="29" height="11" rx="5" fill="url(#toffee)" stroke="#9e4026" stroke-width="2"/>
+    <path d="M37 36h11" stroke="#ffe2a4" stroke-width="3"/>
+    <path d="M73 60V45Q73 39 80 39H85" fill="none" stroke="#873f28" stroke-width="4.5"/>
+    <g class="bell">
+      <circle cx="85" cy="55" r="3.6" fill="#a84e16"/>
+      <path d="M75 54Q78 52 78 48A7 7 0 0 1 92 48Q92 52 95 54Z" fill="url(#brass)" stroke="#b45223" stroke-width="1.6"/>
+      <path d="M81 47q0-2 3-3" fill="none" stroke="#fffbd2" stroke-width="2"/>
+    </g>
+    <!-- Boiler, bands, and headlamp. -->
+    <rect x="34" y="59" width="73" height="37" rx="10" fill="url(#toffee)" stroke="#9c4428" stroke-width="2"/>
+    <path d="M46 63H99" stroke="#ffd479" stroke-width="3"/>
+    <path d="M54 60Q64 78 54 95M89 60Q99 78 89 95" fill="none" stroke="#b45022" stroke-width="9"/>
+    <path d="M54 60Q64 78 54 95M89 60Q99 78 89 95" fill="none" stroke="url(#brass)" stroke-width="6"/>
+    <ellipse cx="36" cy="77" rx="17" ry="20" fill="url(#brass)" stroke="#a44224" stroke-width="2"/>
+    <ellipse cx="34" cy="77" rx="12" ry="16" fill="url(#cocoa)"/>
+    <ellipse cx="31" cy="76" rx="9" ry="11" fill="url(#lamp)" stroke="#f69828" stroke-width="2.3"/>
+    <path d="M26 74q0-4 4-5" fill="none" stroke="white" stroke-width="2.6"/>
+    <use href="#rivet" x="72" y="77"/><use href="#rivet" x="83" y="77"/>
+    <rect x="19" y="91" width="144" height="12" rx="4" fill="url(#cocoa)" stroke="#733228" stroke-width="1.7"/>
+    <path d="M21 94H160" stroke="#f4a347" stroke-width="3"/>
+    <path d="M22 101H36L28 117H12Z" fill="url(#toffee)" stroke="#84301e" stroke-width="2"/>
+    <path d="M20 114l6-10M26 114l5-10" stroke="#ffbf51" stroke-width="2.2"/>
+  </g>
+  <g class="small" transform="translate(48 109) scale(.7)">
+    <use href="#tire"/><g class="spokes"><use href="#spoke"/></g>
+  </g>
+  <g transform="translate(87 103)">
+    <use href="#tire"/><g class="spokes"><use href="#spoke"/></g>
+  </g>
+  <g transform="translate(133 103)">
+    <use href="#tire"/><g class="spokes"><use href="#spoke"/></g>
+  </g>
+  <g transform="translate(87 103)">
+    <g class="link">
+      <path d="M0 0H46" stroke="#9a4123" stroke-width="8" stroke-linecap="round"/>
+      <path d="M0-1H46" stroke="#ffdc83" stroke-width="4.6" stroke-linecap="round"/>
+      <use href="#rivet"/><use href="#rivet" x="46"/>
+    </g>
+  </g>
+</svg>

@@ -1,3 +1,5 @@
+import { renderIdentity } from './identity.js?v=1.12.0';
+import { identityModes } from './identity-rules.js?v=1.12.0';
 import {gameProgress, gameTotals} from './game.js?v=1.10.5';
 import {candyPiece, candyOrbit, tableArt} from './candy.js?v=1.10.5';
 
@@ -37,6 +39,7 @@ function scoreboard(game, hostName) {
 export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
   let room;
   let board;
+  let identity, identityPage;
   let names = [];
   let status = '连接中';
   let version = -1;
@@ -51,7 +54,7 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
   bar.href = '#/room';
   document.querySelector('.page-top').append(bar);
   function updateBar() {
-    bar.hidden = !room || !room.host || ![room.gameId, room.code].some(id => id && location.hash.split('/').includes(id));
+    bar.hidden = !room || room.mode || !room.host || ![room.gameId, room.code].some(id => id && location.hash.split('/').includes(id));
     if (room) bar.textContent = '房间 ' + room.code + ' · ' + status;
   }
   function remember(value) {
@@ -63,7 +66,7 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
     controller?.abort();
     clearTimeout(retry);
     version = -1;
-    pending = board = undefined;
+    pending = board = identity = undefined;
     names = [];
     status = '连接中';
   }
@@ -71,10 +74,11 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
     stopSync();
     remember(null);
     updateBar();
-    if (location.hash.startsWith('#/room') || root.querySelector('.club-home')) go('/');
+    if (identityPage || location.hash.startsWith('#/room') || root.querySelector('.club-home')) go('/');
   }
   function display() {
     updateBar();
+    if (identityPage) return identityPage.update(identity, names, status, version);
     const panel = root.querySelector('[data-room-panel]');
     if (!room || !panel) return;
     const connection = panel.querySelector('[data-status]');
@@ -134,6 +138,7 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
         board = outgoing;
       } else {
         names = result.names;
+        identity = session.mode ? result[session.mode] : undefined;
         if ('board' in result) board = result.board;
       }
       version = result.version;
@@ -169,30 +174,41 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
     clearTimeout(retry);
     retry = setTimeout(sync, 120);
   }
+  async function connect(form, host, token, mode) {
+    const name = form.elements.nickname.value.trim();
+    localStorage.setItem(key + '.test', '1');
+    localStorage.removeItem(key + '.test');
+    const result = await request({action:host ? 'create' : 'join', name, token, mode,
+      capacity:host && mode ? Number(form.elements.capacity.value) : undefined,
+      code:host ? undefined : form.elements.code.value}, AbortSignal.timeout(12000));
+    if (room || !form.isConnected) return;
+    remember({code:result.code, token, name, host, mode:result.mode});
+    sync();
+    if (room.mode) {
+      const path = identityModes[room.mode].path;
+      if (identityPage) {
+        // Remove the invitation code without leaving an extra history entry.
+        history.replaceState({...history.state, scoreRoute:path}, '', '#' + path);
+        showIdentity(room.mode);
+      } else location.replace('#' + path);
+    } else go('/room');
+  }
   function entry(host) {
     root.innerHTML = `<form class="room-card">
       <header class="room-heading">${roomArt()}<h1>${host ? '创建房间' : '加入房间'}</h1></header>
       ${host ? '' : '<label>房间号<input name="code" placeholder="6 位数字" inputmode="numeric" pattern="[1-9][0-9]{5}" maxlength="6" required></label>'}
       <label>昵称<input name="nickname" autocomplete="nickname" maxlength="12" placeholder="输入你的昵称" required></label>
-      <p>${host ? '你负责记分，持有房间号的玩家可以查看比分。' : '加入后可查看房主同步的比分和明细。'}</p>
+      <p>${host ? '你负责记分，持有房间号的玩家可以查看比分。' : '输入房间号，加入记分或身份抽取房间。'}</p>
       <button>${icon(host ? 'dice' : 'players')}${host ? '创建房间' : '加入房间'}</button>
       <p role="alert"></p></form>`;
     const form = root.querySelector('form');
     const token = newToken();
     form.onsubmit = async event => {
       event.preventDefault();
-      const name = form.elements.nickname.value.trim();
       const button = form.querySelector('button');
       button.disabled = true;
       try {
-        localStorage.setItem(key + '.test', '1');
-        localStorage.removeItem(key + '.test');
-        const result = await request({action:host ? 'create' : 'join', name, token,
-          code:form.elements.code?.value}, AbortSignal.timeout(12000));
-        if (room || !form.isConnected) return;
-        remember({code:result.code, token, name, host});
-        sync();
-        go('/room');
+        await connect(form, host, token);
       } catch (error) {
         form.querySelector('[role=alert]').textContent = error.status ? error.message : '连接失败，请检查网络和浏览器存储后重试。';
       } finally { button.disabled = false; }
@@ -200,6 +216,7 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
   }
   function panel(action) {
     if (!room) return entry(action === 'create');
+    if (room.mode) return location.replace('#' + identityModes[room.mode].path);
     const hostAction = room.gameId
       ? '<a class="room-primary" href="#/game/' + encodeURIComponent(room.gameId) + '">打开记分台</a>'
       : groups.map(({title, art, items}) => {
@@ -218,30 +235,50 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
       <p>连续 24 小时无操作后房间自动关闭。</p>
       <button class="room-exit">${room.host ? '关闭房间' : '退出房间'}</button>
     </section>`;
-    root.querySelector('.room-exit').onclick = async () => {
-      if (room.host && !confirm('关闭后所有成员将退出，记分记录保留在本机。')) return;
-      if (exiting) return;
-      exiting = true;
-      controller?.abort();
-      try {
-        await request({action:room.host ? 'close' : 'leave', code:room.code, token:room.token}, AbortSignal.timeout(10000));
-        reset();
-      } catch (error) {
-        if (error.status === 410) reset();
-        else notify('暂时无法连接，请稍后重试。');
-      } finally {
-        exiting = false;
-        sync();
-      }
+    root.querySelector('.room-exit').onclick = () => {
+      if (!room.host || confirm('关闭后所有成员将退出，记分记录保留在本机。')) exitRoom();
     };
     display();
+  }
+  async function exitRoom() {
+    if (exiting) return;
+    exiting = true;
+    controller?.abort();
+    try {
+      await request({action:room.host ? 'close' : 'leave', code:room.code, token:room.token}, AbortSignal.timeout(10000));
+      reset();
+    } catch (error) {
+      if (error.status === 410) reset();
+      else notify('暂时无法连接，请稍后重试。');
+    } finally {
+      exiting = false;
+      sync();
+    }
+  }
+  function showIdentity(mode, code) {
+    identityPage?.close();
+    const token = room?.token || newToken();
+    identityPage = renderIdentity(root, {
+      room, mode, code, esc, icon, notify, exitRoom,
+      connect:(form, host) => connect(form, host, token, mode),
+      // The regular watch always supplies the authoritative private view.
+      send:body => request({...body, token, code:room.code}, AbortSignal.timeout(12000))
+    });
+    display();
+  }
+  function identityPanel(mode, code) {
+    showIdentity(mode, code);
+    return () => {
+      identityPage.close();
+      identityPage = undefined;
+    };
   }
   function home() {
     return `<section class="room-lobby">
       ${roomArt()}
-      <div class="lobby-heading"><h2>联机房间</h2><p>一人记分，全桌同步</p></div>
+      <div class="lobby-heading"><h2>联机房间</h2><p>${identityModes[room?.mode]?.title || '一人记分，全桌同步'}</p></div>
       <nav class="room-actions" aria-label="联机房间">${room
-        ? '<a href="#/room">' + icon('players') + '返回房间 ' + esc(room.code) + '</a>'
+        ? '<a href="' + (room.mode ? '#' + identityModes[room.mode].path : '#/room') + '">' + icon('players') + '返回房间 ' + esc(room.code) + '</a>'
         : '<a href="#/room/create">' + icon('dice') + '创建房间</a><a href="#/room/join">' + icon('players') + '加入房间</a>'}
       </nav>
     </section>`;
@@ -256,7 +293,7 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
   restoreRoom();
   window.addEventListener('storage', event => {
     if (event.key !== key || event.newValue === JSON.stringify(room)) return;
-    if (!location.hash.startsWith('#/games/')) return location.reload();
+    if (identityPage || !location.hash.startsWith('#/games/')) return location.reload();
     // Keep the current mini-game intact when a different tab changes rooms.
     stopSync();
     restoreRoom();
@@ -268,9 +305,9 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
   });
   window.addEventListener('online', sync);
   return {
-    home, panel, updateBar, publish,
+    home, panel, identityPanel, updateBar, publish,
     owns(id) { return room?.gameId === id; },
-    canStart(code) { return room?.host && room.code === code && !room.gameId; },
+    canStart(code) { return room?.host && !room.mode && room.code === code && !room.gameId; },
     attach(id) {
       room.gameId = id;
       remember(room);

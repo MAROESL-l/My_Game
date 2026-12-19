@@ -5,20 +5,25 @@ import { randomInt, createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { homedir } from 'node:os';
 import { join, extname } from 'node:path';
+import { deal, view } from './killer.mjs';
 
 const db = new DatabaseSync(process.env.ROOM_DB || join(homedir(), '.tongzhuo-rooms.sqlite'));
 db.exec(`
   PRAGMA journal_mode=WAL;
   CREATE TABLE IF NOT EXISTS rooms(
     code TEXT PRIMARY KEY, owner TEXT UNIQUE, updated INTEGER, revision INTEGER,
-    members TEXT, board TEXT
+    members TEXT, board TEXT, killer TEXT
   );
   CREATE INDEX IF NOT EXISTS expiration ON rooms(updated);
 `);
+// Keep private cards separate from the public scoreboard, including in old databases.
+if (!db.prepare('PRAGMA table_info(rooms)').all().some(column => column.name === 'killer')) {
+  db.exec('ALTER TABLE rooms ADD COLUMN killer TEXT');
+}
 const lookup = db.prepare('SELECT * FROM rooms WHERE code=?');
-const byOwner = db.prepare('SELECT code FROM rooms WHERE owner=?');
-const insert = db.prepare('INSERT INTO rooms VALUES(?,?,?,0,?,NULL)');
-const save = db.prepare('UPDATE rooms SET updated=?, revision=?, members=?, board=? WHERE code=?');
+const byOwner = db.prepare('SELECT code,killer FROM rooms WHERE owner=?');
+const insert = db.prepare('INSERT INTO rooms(code,owner,updated,revision,members,killer) VALUES(?,?,?,0,?,?)');
+const save = db.prepare('UPDATE rooms SET updated=?, revision=?, members=?, board=?, killer=? WHERE code=?');
 const remove = db.prepare('DELETE FROM rooms WHERE code=?');
 const expired = db.prepare('DELETE FROM rooms WHERE updated<=? RETURNING code');
 const lifetime = 86400000;
@@ -53,6 +58,20 @@ function validBoard(board) {
     && row.every(n => n === null || Number.isFinite(n));
   return scores(board.totals) && Array.isArray(board.rounds) && board.rounds.every(scores);
 }
+// The existing killer column stores both kinds of private identity rooms.
+function roomMode(room) {
+  return room.killer ? JSON.parse(room.killer).mode ?? 'killer' : undefined;
+}
+function readIdentity(room, members) {
+  const game = JSON.parse(room.killer);
+  if (game) game.mode ??= 'killer';
+  if (game && !game.capacity) {
+    // Rooms created before the headcount picker can keep their members and cards.
+    game.capacity = Math.max(8, Object.keys(members).length);
+    game.ready = game.state ? Object.values(members) : [members[room.owner]];
+  }
+  return game;
+}
 function poll(code, token, version, res) {
   function reply() {
     const room = lookup.get(code);
@@ -61,7 +80,11 @@ function poll(code, token, version, res) {
     }
     const members = JSON.parse(room.members);
     const result = {version:room.revision, names:Object.values(members), host:room.owner === token};
-    if (room.revision !== version) result.board = JSON.parse(room.board);
+    if (room.killer) {
+      const {mode, round, capacity, ready, state} = readIdentity(room, members);
+      const card = state ? view(state, members[token]) : {phase:'lobby'};
+      result[mode] = {round, capacity, ready, ...card};
+    } else if (room.revision !== version) result.board = JSON.parse(room.board);
     send(res, 200, result);
   }
   const current = lookup.get(code);
@@ -84,6 +107,45 @@ function poll(code, token, version, res) {
   res.on('close', detach);
 }
 
+function removePlayer(game, members, identity) {
+  const name = members[identity];
+  delete members[identity];
+  if (game) {
+    game.ready = game.state ? [Object.values(members)[0]] : game.ready.filter(n => n !== name);
+    game.state = null;
+  }
+}
+
+function gameAction(game, body, members, identity, host) {
+  const {action, round, target, ready} = body;
+  const name = members[identity];
+  requireValid(round === game.round, '局次已更新，请重试', 409);
+  if (action !== 'ready') requireValid(host, '只有房主可以操作', 403);
+  if (action === 'reset') {
+    requireValid(game.state, '已经在等待准备', 409);
+    game.state = null;
+    game.ready = [name];
+    return;
+  }
+  requireValid(!game.state, '已分配身份，请等待下一局', 409);
+  if (action === 'ready') {
+    requireValid(!host, '房主无需准备', 403);
+    requireValid(typeof ready === 'boolean');
+    game.ready = game.ready.filter(n => n !== name);
+    if (ready) game.ready.push(name);
+  } else if (action === 'start') {
+    const names = Object.values(members);
+    requireValid(names.length === game.capacity, '请等待玩家到齐');
+    requireValid(names.every(n => game.ready.includes(n)), '请等待所有玩家准备');
+    game.state = deal(names, game.mode);
+    game.round++;
+  } else if (action === 'remove') {
+    const id = Object.keys(members).find(id => members[id] === target);
+    requireValid(id && id !== identity, '请选择其他玩家');
+    removePlayer(game, members, id);
+  } else requireValid(false);
+}
+
 async function rooms(req, res) {
   requireValid(req.method === 'POST' && req.headers['content-type'] === 'application/json');
   const chunks = [];
@@ -95,11 +157,12 @@ async function rooms(req, res) {
   }
   let body;
   try { body = JSON.parse(Buffer.concat(chunks)); } catch { requireValid(false); }
-  const {action, token, code, name, board, version} = body || {};
+  const {action, token, code, name, board, version, mode, capacity} = body || {};
   requireValid(typeof token === 'string' && /^[a-f0-9]{64}$/.test(token));
   const identity = createHash('sha256').update(token).digest('hex');
   const now = Date.now();
   if (action === 'create' || action === 'join') {
+    requireValid(mode === undefined || mode === 'killer' || mode === 'sgs');
     const ip = process.env.TRUST_PROXY === '1' ? req.headers['x-real-ip'] : req.socket.remoteAddress;
     const count = (attempts.get(ip) || 0) + 1;
     attempts.set(ip, count);
@@ -107,13 +170,20 @@ async function rooms(req, res) {
     requireValid(validName(name), '请填写昵称，最多 12 个汉字');
   }
   if (action === 'create') {
+    if (mode) {
+      requireValid(Number.isInteger(capacity) && capacity >= 5 && capacity <= 10, '请选择 5 至 10 人');
+    }
     const previous = byOwner.get(identity);
-    if (previous) return send(res, 200, previous);
+    if (previous) {
+      requireValid(roomMode(previous) === mode, '已创建其他房间', 409);
+      return send(res, 200, {code:previous.code, mode});
+    }
     for (let i = 0; i < 50; i++) {
       const number = String(randomInt(100000, 1000000));
       if (lookup.get(number)) continue;
-      insert.run(number, identity, now, JSON.stringify({[identity]:name.trim()}));
-      return send(res, 200, {code:number});
+      const game = mode ? JSON.stringify({mode, round:0, capacity, ready:[name.trim()], state:null}) : null;
+      insert.run(number, identity, now, JSON.stringify({[identity]:name.trim()}), game);
+      return send(res, 200, {code:number, mode});
     }
     return send(res, 503, {error:'房间已满，请稍后再试'});
   }
@@ -121,16 +191,25 @@ async function rooms(req, res) {
   const room = lookup.get(code);
   requireValid(room && room.updated > now - lifetime, '房间不存在或已过期', 410);
   const members = JSON.parse(room.members);
+  const game = readIdentity(room, members);
+  const roomInfo = {code, mode:game?.mode};
   if (action === 'join') {
-    if (members[identity]) return send(res, 200, {code});
-    requireValid(Object.keys(members).length < 32, '房间已满');
+    requireValid(!mode || mode === game?.mode, '房间类型不符，请核对房间号');
+    if (members[identity]) return send(res, 200, roomInfo);
+    requireValid(!game?.state, '本局已开始，请等房主返回大厅再加入', 409);
+    requireValid(Object.keys(members).length < (game?.capacity ?? 32), '房间已满');
     requireValid(!Object.values(members).includes(name.trim()), '昵称已被使用，请换一个');
     members[identity] = name.trim();
   } else {
     requireValid(Object.hasOwn(members, identity), '已退出房间', 410);
     if (action === 'watch') return poll(code, identity, version, res);
     if (action === 'leave' && identity !== room.owner) {
-      delete members[identity];
+      removePlayer(game, members, identity);
+    } else if (game && action !== 'close') {
+      if (action === 'start' && version !== undefined) {
+        requireValid(version === room.revision, '玩家名单已更新，请重新确认', 409);
+      }
+      gameAction(game, body, members, identity, identity === room.owner);
     } else {
       requireValid(identity === room.owner, '只有房主可以操作', 403);
       if (action === 'close') {
@@ -145,9 +224,9 @@ async function rooms(req, res) {
       room.board = encoded;
     }
   }
-  save.run(now, room.revision + 1, JSON.stringify(members), room.board, code);
+  save.run(now, room.revision + 1, JSON.stringify(members), room.board, game ? JSON.stringify(game) : null, code);
   wake(code);
-  send(res, 200, {code, version:room.revision + 1});
+  send(res, 200, {...roomInfo, version:room.revision + 1});
 }
 
 const types = {'.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.svg':'image/svg+xml', '.webp':'image/webp'};

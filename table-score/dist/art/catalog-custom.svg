@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 144">
+  <title>两颗交替跳起转动的软糖骰子</title>
+  <defs>
+    <linearGradient id="glaze" x1=".1" x2=".35" y2="1">
+      <stop stop-color="#fff" stop-opacity=".55"/><stop offset=".48" stop-color="#fff" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#6b246e" stop-opacity=".17"/>
+    </linearGradient>
+    <linearGradient id="cream" x2=".14" y2="1">
+      <stop stop-color="#fffeee"/><stop offset=".64" stop-color="#fffaf8"/><stop offset="1" stop-color="#ffdfd9"/>
+    </linearGradient>
+    <radialGradient id="shade">
+      <stop stop-color="#583b81" stop-opacity=".46"/><stop offset="1" stop-color="#473b91" stop-opacity="0"/>
+    </radialGradient>
+    <g id="pip">
+      <circle cy="1" r="5.5" fill="#fff" opacity=".38"/>
+      <circle cy="-.5" r="5.5" fill="#662467" opacity=".34"/>
+      <circle cy=".7" r="4.5" fill="url(#cream)"/>
+    </g>
+    <use id="one" href="#pip"/>
+    <g id="two"><use href="#pip" x="-13" y="-13"/><use href="#pip" x="13" y="13"/></g>
+    <g id="three"><use href="#two"/><use href="#one"/></g>
+    <g id="four"><use href="#two"/><use href="#two" transform="rotate(90)"/></g>
+    <g id="five"><use href="#four"/><use href="#one"/></g>
+    <g id="six"><use href="#four"/><use href="#pip" x="-13"/><use href="#pip" x="13"/></g>
+    <g id="side">
+      <rect x="-28" y="-28" width="56" height="56" rx="6" fill="currentColor" stroke="currentColor" stroke-width="5"/>
+      <rect x="-29" y="-29" width="58" height="58" rx="7" fill="url(#glaze)" stroke="#fff" stroke-opacity=".25" stroke-width="2"/>
+      <path d="M-23-12v-5q0-6 6-6h9" fill="none" stroke="#fff" stroke-width="3.7" opacity=".7" stroke-linecap="round"/>
+      <path d="M23 12v6q0 5-6 5" fill="none" stroke="#fff5cb" stroke-width="2.4" opacity=".42" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <style>
+    @property --yaw {syntax:"&lt;angle&gt;"; initial-value:30deg; inherits:true}
+    .pink {color:#ff6399; --delay:-5.15s; --height:-10px}
+    .blue {color:#29baf3; --delay:-.35s; --height:-22px}
+    .roll {--yaw:30deg}
+    .top {color:#6bd6ff}
+    .pink .top {color:#ff92bb}
+    /* Every visible side uses the same projection at a quarter-turn offset.
+       Clipping the horizontal coefficient to zero hides rear-facing sides. */
+    @supports (transform:matrix(max(0,cos(0deg)),0,0,1,0,0)) {
+      .wall {
+        --a:calc(var(--yaw) + var(--offset));
+        transform:matrix(max(0,cos(var(--a))),calc(.42 * sin(var(--a))),0,.907,
+                         calc(-28 * sin(var(--a))),calc(11.76 * cos(var(--a))));
+      }
+      .wall rect {opacity:calc(.24 - .24 * cos(var(--a)))}
+      .top {transform:translateY(-25.396px) scaleY(.42) rotate(var(--yaw))}
+    }
+    @media (prefers-reduced-motion:no-preference) {
+      .roll {animation:roll 6.4s var(--delay) infinite}
+      .shadow {animation:shrink 6.4s var(--delay) ease-in-out infinite}
+    }
+    @keyframes roll {
+      0%,3% {--yaw:30deg; transform:none}
+      7% {--yaw:30deg; transform:translateY(2px) scale(1.04,.94); animation-timing-function:ease-out}
+      14% {--yaw:124deg; transform:translateY(var(--height)) rotate(-12deg); animation-timing-function:ease-in}
+      21% {--yaw:210deg; transform:translateY(3px) scale(1.06,.91); animation-timing-function:ease-out}
+      25% {--yaw:216deg; transform:translateY(-5px) rotate(5deg)}
+      30%,53% {--yaw:210deg; transform:none}
+      57% {--yaw:210deg; transform:translateY(2px) scale(1.04,.94); animation-timing-function:ease-out}
+      64% {--yaw:306deg; transform:translateY(var(--height)) rotate(10deg); animation-timing-function:ease-in}
+      71% {--yaw:390deg; transform:translateY(3px) scale(1.06,.91); animation-timing-function:ease-out}
+      75% {--yaw:382deg; transform:translateY(-5px) rotate(-4deg)}
+      80%,100% {--yaw:390deg; transform:none}
+    }
+    @keyframes shrink {
+      0%,7%,21%,30%,57%,71%,80%,100% {transform:none; opacity:1}
+      14%,64% {transform:scale(.62); opacity:.47}
+      25%,75% {transform:scale(.9); opacity:.81}
+    }
+  </style>
+  <g class="pink" transform="translate(123 59)">
+    <g transform="translate(0 40)"><ellipse class="shadow" rx="51" ry="13" fill="url(#shade)"/></g>
+    <g transform="rotate(9)">
+      <g class="roll">
+        <g class="wall" style="--offset:0deg" transform="matrix(.866 .21 0 .907 -14 10.18)">
+          <use href="#side"/><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#942355" opacity=".04"/><use href="#two"/>
+        </g>
+        <g class="wall" style="--offset:-90deg" transform="matrix(.5 -.364 0 .907 24.25 5.88)">
+          <use href="#side"/><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#942355" opacity=".12"/><use href="#six"/>
+        </g>
+        <g class="wall" style="--offset:-180deg" transform="scale(0)">
+          <use href="#side"/><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#942355"/><use href="#five"/>
+        </g>
+        <g class="wall" style="--offset:-270deg" transform="scale(0)">
+          <use href="#side"/><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#942355"/><use href="#one"/>
+        </g>
+        <g class="top" transform="translate(0 -25.396) scale(1 .42) rotate(30)">
+          <use href="#side"/><use href="#three"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g class="blue" transform="translate(56 86)">
+    <g transform="translate(0 40)"><ellipse class="shadow" rx="51" ry="13" fill="url(#shade)"/></g>
+    <g transform="rotate(-10)">
+      <g class="roll">
+        <g class="wall" style="--offset:0deg" transform="matrix(.866 .21 0 .907 -14 10.18)">
+          <use href="#side"/><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#3053a5" opacity=".04"/><use href="#three"/>
+        </g>
+        <g class="wall" style="--offset:-90deg" transform="matrix(.5 -.364 0 .907 24.25 5.88)">
+          <use href="#side"/><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#3053a5" opacity=".12"/><use href="#one"/>
+        </g>
+        <g class="wall" style="--offset:-180deg" transform="scale(0)">
+          <use href="#side"/><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#3053a5"/><use href="#four"/>
+        </g>
+        <g class="wall" style="--offset:-270deg" transform="scale(0)">
+          <use href="#side"/><rect x="-28" y="-28" width="56" height="56" rx="6" fill="#3053a5"/><use href="#six"/>
+        </g>
+        <g class="top" transform="translate(0 -25.396) scale(1 .42) rotate(30)">
+          <use href="#side"/><use href="#five"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

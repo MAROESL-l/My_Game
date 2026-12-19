@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240">
+  <defs>
+    <linearGradient id="light" x2=".45" y2="1">
+      <stop stop-color="#fff" stop-opacity=".34"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#401422" stop-opacity=".32"/>
+    </linearGradient>
+    <g id="card">
+      <rect y="6" width="110" height="162" rx="13" fill="#7d402c" opacity=".36"/>
+      <rect width="110" height="162" rx="13" fill="currentColor" stroke="#774124" stroke-width="3"/>
+      <rect width="110" height="162" rx="13" fill="url(#light)" stroke="#ffe3a2" stroke-width="4"/>
+      <path d="M9 22Q22 22 22 9H88Q88 22 101 22V140Q88 140 88 153H22Q22 140 9 140Z"
+        fill="none" stroke="#ffe2a2" stroke-width="2"/>
+      <path d="M55 22l6 7-6 7-6-7zm0 104 6 7-6 7-6-7z" fill="#ffedba"/>
+      <circle cx="55" cy="81" r="35" fill="#692513" opacity=".22"/>
+      <circle cx="55" cy="81" r="32" fill="none" stroke="#ffe2a2" stroke-width="3"/>
+      <path d="M35 93 30 68 45 77 55 62 65 77 80 68 75 93ZM37 97H73V101H37Z" fill="#fff2bb"/>
+    </g>
+    <path id="star" d="M0-13Q1-1 12 0 1 1 0 13-1 1-12 0-1-1 0-13" fill="#fffdf1"/>
+  </defs>
+  <ellipse cx="180" cy="213" rx="128" ry="11" fill="#ae5439" opacity=".13"/>
+  <use href="#card" transform="translate(19 87) rotate(-29)" color="#2771b1"/>
+  <use href="#card" transform="translate(83 43) rotate(-10)" color="#238658"/>
+  <use href="#card" transform="translate(159 18) rotate(10)" color="#edaa10"/>
+  <use href="#card" transform="translate(245 34) rotate(29)" color="#c93627"/>
+  <use href="#star" x="53" y="37"/><use href="#star" x="311" y="185"/>
+  <use href="#star" transform="translate(36 56) scale(.54)"/>
+</svg>

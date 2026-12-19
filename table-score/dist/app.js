@@ -1,4 +1,5 @@
-import { initRooms } from './rooms.js?v=1.10.5';
+import { initRooms } from './rooms.js?v=1.12.0';
+import { identityModes } from './identity-rules.js?v=1.12.0';
 import { candyOrbit, catalogArt, catalogTrail, tableArt } from './candy.js?v=1.10.5';
 import { renderFirst, renderFirstSettings } from './first.js?v=1.10.5';
 import { renderSetup, renderPlayers } from './setup.js?v=1.10.5';
@@ -17,14 +18,16 @@ const MODES = {
 };
 const ACTIVITIES = {
   draw: ['抽取先手', '随机选出先手玩家', '#/first'],
+  killer: [identityModes.killer.title, '5–10 人，随机分身份', '#' + identityModes.killer.path],
+  sgs: [identityModes.sgs.title, '5–10 人，标准身份局', '#' + identityModes.sgs.path],
   snake: ['贪吃蛇', '吃糖果，挑战最高分', '#/games/snake', renderSnake],
   merge: ['软糖 2048', '合并数字，凑出 2048', '#/games/2048', renderMerge],
   drops: ['软糖方块', '拼满一行就能消除', '#/games/blocks', renderDrops]
 };
 const CATALOG = [
   { id:'scores', title:'记分', art:'cards', items:['mahjong', 'skull', 'custom'] },
-  { id:'tools', title:'辅助', art:'wand', items:['brass', 'draw'] },
-  { id:'games', title:'游戏', art:'gamepad', items:['snake', 'merge', 'drops'] }
+  { id:'tools', title:'辅助', art:'wand', items:['brass', 'draw', 'sgs'] },
+  { id:'games', title:'游戏', art:'gamepad', items:['killer', 'snake', 'merge', 'drops'] }
 ];
 const shapes = {
   dice: '<rect x="3" y="3" width="18" height="18" rx="3.5"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="7.5" r="1.55"/><circle cx="16.5" cy="7.5" r="1.55"/><circle cx="12" cy="12" r="1.55"/><circle cx="7.5" cy="16.5" r="1.55"/><circle cx="16.5" cy="16.5" r="1.55"/></g>',
@@ -129,10 +132,12 @@ function catalogCard(id, slot) {
   const [name, description, href = '#/setup/' + id, play] = ACTIVITIES[id] || MODES[id];
   const record = play ? bestScore(id) : 0;
   const badge = record ? `<span class="catalog-best" aria-label="最高分 ${record}">${tableArt('star')}${record}</span>` : '';
+  const art = id === 'draw' ? tableArt('machine') + candyOrbit(1, 3)
+    : `<img class="catalog-scene" src="./art/catalog-${id}.svg" width="180" height="144" alt=""
+        data-still="./art/${identityModes[id]?.image || id + '.webp'}" draggable="false">`;
   return `<a class="catalog-game game-${id}" href="${href}" style="--slot:${slot}">
-    <div class="catalog-art">${id === 'draw' ? tableArt('machine') + candyOrbit(1, 3)
-      : '<img src="./art/' + id + '.webp" width="600" height="400" alt="">'}${badge}</div>
-    <div class="catalog-caption"><h3>${name}</h3><p>${description}</p>${icon(play ? 'resume' : 'arrow', 17)}</div>
+    <div class="catalog-art">${art}${badge}</div>
+    <div class="catalog-caption"><h3>${name}</h3><p>${description}</p>${icon(play || id === 'killer' ? 'resume' : 'arrow', 17)}</div>
   </a>`;
 }
 function dashboard() {
@@ -150,6 +155,12 @@ function dashboard() {
     '<a class="section-action" href="#/history">查看全部' + icon('arrow',16) + '</a></header>' +
     (list.length ? records(list.slice(0,3)) : emptyPanel('', '开局后，最近的对局会显示在这里。')) +
     '</section></div>';
+  for (const image of root.querySelectorAll('.catalog-scene')) {
+    image.addEventListener('error', () => {
+      image.classList.remove('catalog-scene');
+      image.src = image.dataset.still;
+    }, {once:true});
+  }
 }
 let historyStatus = 'all';
 let historyQuery = '';
@@ -188,6 +199,15 @@ function enterView(element) {
   element.animate([{ opacity:.4, translate:'0 8px' }, { opacity:1, translate:'0 0' }],
     { duration:240, easing:'cubic-bezier(.2,.75,.25,1)' });
 }
+document.querySelector('#scan-room').addEventListener('click', async () => {
+  try {
+    const {openScanner} = await import('./scan.js?v=1.12.0');
+    if (!siteHeader.hidden) openScanner(go);
+  } catch {
+    notify('扫码工具未能加载，请刷新后再试。', previousRoute);
+  }
+});
+
 const siteHeader = document.querySelector('.appbar');
 const pageTop = document.querySelector('.page-top');
 const pageBack = document.querySelector('#page-back');
@@ -242,7 +262,11 @@ function navigate({scroll=true} = {}) {
   document.body.classList.toggle('first-settings-view', page === 'first' && !drawPage);
   let title = '记分台';
   let parent = '/';
-  if (page === 'room') { title = '联机房间'; rooms.panel(id); }
+  if (identityModes[id]?.path === '/' + page + '/' + id) {
+    title = identityModes[id].title;
+    leavePage = rooms.identityPanel(id, code);
+  }
+  else if (page === 'room') { title = '联机房间'; rooms.panel(id); }
   else if (arcade) { title = arcade[0]; leavePage = arcade[3](root, pageTop, title); }
   else if (page === 'setup' && Object.hasOwn(MODES,id)) { title = MODES[id][0]+'开局'; renderSetup(root,id,ctx); }
   else if (page === 'first') {

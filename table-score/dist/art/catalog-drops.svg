@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 144">
+  <style>
+    .piece { transform:translate(14px,-58px) rotate(-9deg) }
+    .burst,.swoop { opacity:0 }
+    @media (prefers-reduced-motion:no-preference) {
+      .piece { animation:turn 5.9s infinite }
+      .floor,.tip { animation:clear 5.9s infinite }
+      .towers { animation:settle 5.9s infinite }
+      .burst { animation:crumble 5.9s infinite }
+      .swoop { animation:swish 5.9s infinite }
+      .spot { animation:trace 5.9s infinite }
+    }
+    @keyframes turn {
+      0%,100% { transform:translate(14px,-58px) rotate(-9deg) }
+      13% { transform:translate(24px,-48px) rotate(-97deg) }
+      17% { transform:translate(24px,-48px) rotate(-90deg) }
+      22% { transform:translate(24px,-45px) rotate(-90deg) }
+      30% { transform:translate(0,-50px) rotate(6deg) }
+      34% { transform:translate(0,-49px); animation-timing-function:ease-in }
+      42% { transform:translate(0,0) }
+      44% { transform:translate(0,2px) scale(1,.94) }
+      47% { transform:translate(0,-2px) }
+      50%,58% { transform:translate(0,0); animation-timing-function:ease-in }
+      64% { transform:translate(0,25px) scale(1,.93) }
+      67% { transform:translate(0,22px) }
+      70%,75% { transform:translate(0,24px) }
+      78% { transform:translate(0,26px) scale(1,.84); animation-timing-function:ease-out }
+      88% { transform:translate(5px,-65px) rotate(-3deg) }
+      94% { transform:translate(11px,-56px) rotate(-12deg) }
+    }
+    @keyframes clear {
+      0%,49%,94%,100% { opacity:1; transform:scale(1) }
+      52% { opacity:1; transform:scale(.95,1.07) }
+      57%,83% { opacity:0; transform:scale(.38,.08) }
+      90% { opacity:1; transform:scale(.95,1.11) }
+    }
+    @keyframes settle {
+      0%,58%,94%,100% { transform:translateY(0); animation-timing-function:ease-in }
+      64% { transform:translateY(25px) }
+      67% { transform:translateY(22px) }
+      70%,82% { transform:translateY(24px) }
+      90% { transform:translateY(-2px) }
+    }
+    @keyframes crumble {
+      0%,51% { opacity:0; transform:scale(.63,.08) }
+      55% { opacity:1; transform:scale(.97,.66) }
+      63%,100% { opacity:0; transform:scale(1.19,1.24) }
+    }
+    @keyframes swish {
+      0%,21% { opacity:0; transform:rotate(-18deg) }
+      26% { opacity:.96 }
+      32%,100% { opacity:0; transform:rotate(20deg) }
+    }
+    @keyframes trace {
+      0%,100% { transform:translateX(14px) scale(.65); opacity:.38 }
+      16%,22% { transform:translateX(24px) scale(.7); opacity:.55 }
+      32% { transform:scale(.6); opacity:.5 }
+      42%,51% { transform:scale(1); opacity:1 }
+      59%,78% { transform:scale(1.1); opacity:.85 }
+      90% { transform:translateX(7px) scale(.6); opacity:.4 }
+    }
+  </style>
+  <defs>
+    <linearGradient id="melon" x2=".34" y2="1">
+      <stop stop-color="#99fff1"/><stop offset=".46" stop-color="#22e4cb"/><stop offset="1" stop-color="#009fb9"/>
+    </linearGradient>
+    <linearGradient id="mango" x2=".2" y2="1">
+      <stop stop-color="#fff18c"/><stop offset=".49" stop-color="#ffbf39"/><stop offset="1" stop-color="#ff7a24"/>
+    </linearGradient>
+    <linearGradient id="berry" x2=".24" y2="1">
+      <stop stop-color="#ffb1c5"/><stop offset=".43" stop-color="#ff668d"/><stop offset="1" stop-color="#ea3e73"/>
+    </linearGradient>
+    <linearGradient id="grape" x2=".24" y2="1">
+      <stop stop-color="#f2cafe"/><stop offset=".48" stop-color="#c090fe"/><stop offset="1" stop-color="#8452d4"/>
+    </linearGradient>
+    <radialGradient id="glaze" cx=".47" cy=".45" r=".68">
+      <stop stop-color="white" stop-opacity=".26"/><stop offset=".54" stop-color="white" stop-opacity="0"/>
+      <stop offset=".81" stop-color="#5e1760" stop-opacity=".16"/><stop offset="1" stop-color="#fffce8" stop-opacity=".58"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#26625e" stop-opacity=".33"/><stop offset="1" stop-color="#26625e" stop-opacity="0"/>
+    </radialGradient>
+    <rect id="face" x="-11.6" y="-11.9" width="23.2" height="21" rx="6"/>
+    <g id="gum">
+      <use href="#face" y="2.9" fill="currentColor"/>
+      <use href="#face" stroke="currentColor" stroke-width=".75" stroke-opacity=".6"/>
+      <use href="#face" fill="url(#glaze)"/>
+      <rect x="-10.5" y="-10.8" width="21" height="18.9" rx="5.2" fill="none" stroke="#fffdec" stroke-opacity=".44"/>
+      <path d="M-10-5q0-5 5-5H6q4 0 4 5C5-7-2-3-10-1Z" fill="white" opacity=".25"/>
+      <path d="M-8-4.6Q-8-8.7-3.6-8.7" stroke="white" opacity=".86" stroke-linecap="round" stroke-width="2.45" fill="none"/>
+      <circle cx="-8" cy="-.9" r=".9" fill="white" opacity=".8"/>
+      <circle cx="6.4" cy="-6" r="1.1" fill="#fff" opacity=".48"/>
+      <path d="M8.5 1.3Q8 5.6 4.1 5.8" stroke="#fff" opacity=".45" stroke-width="1.65" stroke-linecap="round" fill="none"/>
+    </g>
+    <use id="teal" href="#gum" color="#008c8d" fill="url(#melon)"/>
+    <use id="gold" href="#gum" color="#db7222" fill="url(#mango)"/>
+    <use id="pink" href="#gum" color="#ca3763" fill="url(#berry)"/>
+    <use id="lilac" href="#gum" color="#7644ad" fill="url(#grape)"/>
+    <g id="bits">
+      <circle cx="5" cy="-7" r="3" fill="#ff7e91"/>
+      <path d="M15 10l5-2M41-15l3 4M64 2l5-1" stroke="white" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="31" cy="-2" r="3.5" fill="#ffc244"/>
+      <path d="m49 10 2 5m20-28 3-2" stroke="#36cfc5" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="57" cy="-9" r="3" fill="#b17ff4"/>
+    </g>
+  </defs>
+  <ellipse cx="90" cy="128" rx="88" ry="10" fill="url(#shadow)"/>
+  <g transform="translate(78 126)">
+    <ellipse class="spot" rx="40" ry="6" fill="url(#shadow)"/>
+  </g>
+  <g class="towers">
+    <use href="#gold" x="30" y="68"/>
+    <use href="#gold" x="30" y="92"/>
+    <use href="#lilac" x="150" y="92"/>
+  </g>
+  <g transform="translate(90 116)">
+    <g class="floor">
+      <use href="#gold" x="-60"/><use href="#gold" x="-36"/>
+      <use href="#pink" x="12"/><use href="#pink" x="36"/><use href="#lilac" x="60"/>
+    </g>
+  </g>
+  <g transform="translate(90 44)">
+    <g class="swoop" stroke-linecap="round" fill="none" stroke="white">
+      <path d="M14-33Q32-31 40-18M-14 33Q-32 31-40 18" stroke-width="3.6"/>
+      <path d="M40-29l4 5M-40 29l-4-5" stroke-width="2.5"/>
+    </g>
+  </g>
+  <g transform="translate(78 92)">
+    <g class="piece">
+      <use href="#teal" x="-24"/><use href="#teal"/><use href="#teal" x="24"/>
+      <g transform="translate(0 24)"><g class="tip"><use href="#teal"/></g></g>
+    </g>
+  </g>
+  <g transform="translate(90 116)">
+    <g class="burst">
+      <use href="#bits"/><use href="#bits" transform="scale(-1 -1)"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 144">
+  <title>羽毛海盗帽与翻转的金币</title>
+  <defs>
+    <linearGradient id="velvet" x1=".18" x2=".68" y2="1">
+      <stop stop-color="#c897f2"/><stop offset=".45" stop-color="#9751c6"/><stop offset="1" stop-color="#522a86"/>
+    </linearGradient>
+    <radialGradient id="hat" cx=".44" cy=".27" r=".8">
+      <stop stop-color="#ab74de"/><stop offset=".68" stop-color="#783aa7"/><stop offset="1" stop-color="#572980"/>
+    </radialGradient>
+    <linearGradient id="plume" x1=".36" y1=".05" x2=".62" y2=".94">
+      <stop stop-color="#ffd0df"/><stop offset=".37" stop-color="#ff83b4"/>
+      <stop offset=".51" stop-color="#f253a0"/><stop offset="1" stop-color="#ab3279"/>
+    </linearGradient>
+    <linearGradient id="vanilla" x2=".4" y2="1">
+      <stop stop-color="#fffef1"/><stop offset=".64" stop-color="#ffefc9"/><stop offset="1" stop-color="#ffcd92"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".32" y2="1">
+      <stop stop-color="#fffbb2"/><stop offset=".43" stop-color="#ffdc60"/><stop offset=".83" stop-color="#ff9e26"/><stop offset="1" stop-color="#f8842f"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#ffdc58"/><stop offset=".42" stop-color="#ffab23"/><stop offset=".84" stop-color="#ea711d"/><stop offset="1" stop-color="#ba521d"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#542578" stop-opacity=".45"/><stop offset="1" stop-color="#77376b" stop-opacity="0"/>
+    </radialGradient>
+    <path id="rim" d="M18 66C40 91 50 34 81 34s41 56 65 32"/>
+    <path id="bone" d="M-18-3a3.8 3.8 0 1 0-5 3 3.8 3.8 0 1 0 5 3h36a3.8 3.8 0 1 0 5-3 3.8 3.8 0 1 0-5-3Z"/>
+    <path id="skull" d="M-11 8C-26 0-15-19 0-19S26 0 11 8v4q0 4-4 4H-7q-4 0-4-4Z"/>
+  </defs>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .tip {animation:tip 4.6s ease-in-out infinite}
+      .feather {transform-origin:113px 60px; animation:wave 2.3s ease-in-out infinite}
+      .wink {transform-origin:7px -3px; animation:wink 4.6s infinite}
+      .bounce {animation:bounce 4.6s infinite}
+      .coin {animation:spin 4.6s linear infinite}
+      .shade {animation:shade 4.6s ease-in-out infinite}
+    }
+    @keyframes tip {
+      0%,30%,56%,100% {transform:none}
+      12% {transform:translateY(-3px) rotate(-3deg)}
+      37% {transform:translateY(-6px) rotate(5deg)}
+      44% {transform:translateY(1px) rotate(-2deg)}
+      49% {transform:translateY(-2px) rotate(1deg)}
+    }
+    @keyframes wave {
+      0%,100% {transform:rotate(-5deg)}
+      38% {transform:rotate(8deg)}
+      66% {transform:rotate(-2deg)}
+    }
+    @keyframes wink {
+      0%,32%,41%,100% {transform:none}
+      35%,38% {transform:scaleY(.2) rotate(-16deg)}
+    }
+    @keyframes bounce {
+      0%,10%,53%,100% {transform:none}
+      14% {transform:translateY(2px) scale(1.08,.88); animation-timing-function:ease-out}
+      25% {transform:translate(5px,-38px) rotate(15deg); animation-timing-function:ease-in}
+      36% {transform:translateY(2px) rotate(-4deg) scale(1.07,.86); animation-timing-function:ease-out}
+      41% {transform:translate(-2px,-8px) rotate(-15deg); animation-timing-function:ease-in}
+      46% {transform:translateY(1px) rotate(4deg) scale(1.03,.95)}
+    }
+    @keyframes spin {
+      0%,14%,25%,36%,100% {transform:scaleX(1)}
+      19.5%,30.5% {transform:scaleX(.12)}
+    }
+    @keyframes shade {
+      0%,14%,36%,46%,100% {opacity:1; transform:none}
+      25% {opacity:.34; transform:scale(.58)}
+      41% {opacity:.73; transform:scale(.84)}
+    }
+  </style>
+  <ellipse cx="81" cy="112" rx="77" ry="17" fill="url(#shadow)"/>
+  <g transform="translate(80 80)">
+    <g class="tip">
+      <g transform="translate(-80 -80) rotate(-5 80 76)">
+        <path d="M18 66Q22 54 42 53C51 1 115 3 122 53Q145 54 146 66L123 94H35Z" fill="url(#velvet)" stroke="#7e429f" stroke-width="1.6"/>
+        <path d="M51 40q8-16 28-17m7 0 4 1" fill="none" stroke="#e3b7ff" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M19 67Q32 58 51 64L29 84ZM109 70Q126 55 145 67L132 85Z" fill="#49236c"/>
+        <g class="feather">
+          <path d="M109 66Q107 46 117 33l1 9Q120 13 151 14q20 0 13 14-20-2-30 10l14-4q-7 10-22 13l9 1-18 17Z" fill="url(#plume)" stroke="#bf4681" stroke-linejoin="round" stroke-width="1.6"/>
+          <path d="M112 64Q137 18 162 25M128 28q9-13 27-10" fill="none" stroke="#ffd8de" stroke-width="2.7" stroke-linecap="round"/>
+        </g>
+        <path d="M18 66C40 91 50 34 81 34s41 56 65 32Q171 121 119 115Q78 111 44 114Q-1 120 18 66" fill="#562875"/>
+        <path d="M18 66C40 91 50 34 81 34s41 56 65 32Q165 113 119 109Q78 106 44 109Q3 114 18 66" fill="url(#hat)"/>
+        <g fill="none" stroke-linecap="round">
+          <path d="M22 82q-2 15 10 18m7 0h6" stroke="#b379d9" stroke-width="4"/>
+          <use href="#rim" y="3" stroke="#9d497e" stroke-width="10"/>
+          <use href="#rim" stroke="url(#vanilla)" stroke-width="9"/>
+          <path d="M18 64q8 8 17 4M56 48q12-15 23-16" stroke="#fffcdf" stroke-width="3"/>
+        </g>
+        <g transform="translate(81 69)">
+          <g fill="url(#vanilla)" stroke="#6d3269" stroke-width="1.1">
+            <use href="#bone" transform="translate(0 20) rotate(-23)"/>
+            <use href="#bone" transform="translate(0 20) rotate(23)"/>
+          </g>
+          <use href="#skull" y="2.5" fill="#ae5967"/>
+          <use href="#skull" fill="url(#vanilla)"/>
+          <path d="M-11-10q5-6 12-5" stroke="#fff" stroke-linecap="round" stroke-width="3.5" fill="none"/>
+          <g fill="#592c65">
+            <ellipse cx="-7" cy="-3" rx="4.7" ry="5.6"/>
+            <ellipse class="wink" cx="7" cy="-3" rx="4.7" ry="5.6"/>
+            <path d="M-2.7 6Q0-2 2.7 6Q3.5 8 0 7Q-4 8-2.7 6"/>
+          </g>
+          <path d="M-3.5 13v3m7-3v3" stroke="#bc6a67" stroke-width="2.2" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(140 131)">
+    <ellipse class="shade" rx="33" ry="9" fill="url(#shadow)"/>
+  </g>
+  <g transform="translate(139 108)">
+    <g class="bounce">
+      <g transform="rotate(14)">
+        <rect x="-4" y="-22" width="8" height="44" rx="4" fill="url(#edge)"/>
+        <g class="coin">
+          <circle cx="4" r="22" fill="url(#edge)"/>
+          <path d="M16-14h5M19-9h5M20-3h5m-5 6h5m-6 6h5m-8 5h5" stroke="#ffe082" stroke-width="1.6"/>
+          <circle r="22" fill="url(#gold)" stroke="#d07625" stroke-width="1.4"/>
+          <circle r="17.5" fill="#f4a029" stroke="#fff1a0" stroke-width="2"/>
+          <path d="M0-14 4-5 14-4 7 3 9 13 0 8-9 13-7 3-14-4-4-5Z" fill="url(#vanilla)" stroke="#da8222" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M-17-10q5-9 15-10" stroke="#fffce3" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

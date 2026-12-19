@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 144" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>软糖侦探举起放大镜观察</title>
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .lens { transform-origin:111px 103px; animation:search 5.6s ease-in-out infinite }
+      .zoom { opacity:0; animation:inspect 5.6s linear infinite }
+      .eye { transform-origin:84px 58px; animation:blink 5.6s ease-in-out infinite }
+      .gaze { animation:glance 5.6s ease-in-out infinite }
+      .head { transform-origin:79px 88px; animation:think 5.6s ease-in-out infinite }
+      .hat { transform-origin:78px 39px; animation:tip 5.6s ease-in-out infinite }
+      .paw { transform-origin:52px 98px; animation:tap 5.6s ease-in-out infinite }
+      .clue { transform-origin:144px 45px; opacity:0; animation:aha 5.6s ease-out infinite }
+      @keyframes search {
+        0%,100% { transform:rotate(1deg) }
+        8% { transform:rotate(8deg) }
+        26% { transform:rotate(-51deg) }
+        30%,49% { transform:rotate(-50deg) }
+        54% { transform:rotate(-52deg) }
+        69% { transform:rotate(7deg) }
+        77% { transform:rotate(-4deg) }
+        85% { transform:rotate(2deg) }
+      }
+      @keyframes inspect {
+        0%,22%,58%,100% { opacity:0 }
+        25%,55% { opacity:1 }
+      }
+      @keyframes blink {
+        0%,9%,13%,38%,42%,76%,80%,100% { transform:scaleY(1) }
+        11%,40%,78% { transform:scaleY(.09) }
+      }
+      @keyframes glance {
+        0%,12%,71%,100% { transform:translateX(1px) }
+        25%,42%,61% { transform:none }
+        48%,53% { transform:translateX(-1.6px) }
+        85%,92% { transform:translateX(-2px) }
+      }
+      @keyframes think {
+        0%,100% { transform:rotate(2deg) }
+        11% { transform:rotate(5deg) }
+        24%,56% { transform:none }
+        70% { transform:translateY(-2px) rotate(-5deg) }
+        78% { transform:translateY(1px) rotate(-3deg) }
+        86% { transform:rotate(-5deg) }
+      }
+      @keyframes tip {
+        0%,15%,31%,57%,87%,100% { transform:none }
+        23% { transform:rotate(-4deg) }
+        71% { transform:translateY(-3px) rotate(5deg) }
+        79% { transform:rotate(-3deg) }
+      }
+      @keyframes tap {
+        0%,17%,70%,100% { transform:rotate(-12deg) }
+        31%,49%,83%,93% { transform:rotate(7deg) }
+        41%,89% { transform:rotate(-4deg) }
+      }
+      @keyframes aha {
+        0%,32%,54%,100% { opacity:0; transform:scale(.55) }
+        36% { opacity:1; transform:scale(1.15) }
+        40%,49% { opacity:1; transform:scale(1) }
+      }
+    }
+  </style>
+  <defs>
+    <radialGradient id="shadow">
+      <stop stop-color="#63238f" stop-opacity=".34"/><stop offset="1" stop-color="#602789" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="grape" cx=".37" cy=".24" r=".79">
+      <stop stop-color="#ffeaff"/><stop offset=".26" stop-color="#f9cffb"/><stop offset=".67" stop-color="#df97ed"/>
+      <stop offset=".91" stop-color="#b565d5"/><stop offset="1" stop-color="#d994f4"/>
+    </radialGradient>
+    <radialGradient id="lilac" cx=".35" cy=".21" r=".84">
+      <stop stop-color="#f5c6ff"/><stop offset=".5" stop-color="#c07ae7"/><stop offset=".89" stop-color="#9b54bf"/><stop offset="1" stop-color="#d385eb"/>
+    </radialGradient>
+    <radialGradient id="cream" cx=".36" cy=".2" r=".82">
+      <stop stop-color="#ffffed"/><stop offset=".72" stop-color="#ffeedc"/><stop offset="1" stop-color="#ffc3c2"/>
+    </radialGradient>
+    <radialGradient id="cherry">
+      <stop stop-color="#ff688f"/><stop offset="1" stop-color="#ff7494" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ink" x2=".45" y2="1">
+      <stop stop-color="#834aa5"/><stop offset=".45" stop-color="#532e74"/><stop offset=".91" stop-color="#321f52"/><stop offset="1" stop-color="#794397"/>
+    </linearGradient>
+    <linearGradient id="brim" x2=".15" y2="1">
+      <stop stop-color="#9261c2"/><stop offset=".48" stop-color="#643890"/><stop offset="1" stop-color="#321949"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2=".1" y2="1">
+      <stop stop-color="#ffd4eb"/><stop offset=".32" stop-color="#ff78a9"/><stop offset="1" stop-color="#df3269"/>
+    </linearGradient>
+    <radialGradient id="iris" cx=".38" cy=".25" r=".8">
+      <stop stop-color="#5b3749"/><stop offset=".5" stop-color="#23152e"/><stop offset=".82" stop-color="#402141"/><stop offset="1" stop-color="#9f5e78"/>
+    </radialGradient>
+    <linearGradient id="mint" x2=".4" y2="1">
+      <stop stop-color="#cbffeb"/><stop offset=".28" stop-color="#6de5cb"/><stop offset=".65" stop-color="#27b6b9"/><stop offset="1" stop-color="#178b99"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".7" y2="1">
+      <stop stop-color="#d7fffd" stop-opacity=".9"/><stop offset=".5" stop-color="#c9f9ff" stop-opacity=".38"/>
+      <stop offset=".86" stop-color="#94dff9" stop-opacity=".57"/><stop offset="1" stop-color="white" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".2" y2="1">
+      <stop stop-color="#fffbbb"/><stop offset=".52" stop-color="#ffd960"/><stop offset="1" stop-color="#fb922e"/>
+    </linearGradient>
+    <g id="ear">
+      <circle r="15" fill="url(#lilac)"/><circle r="10" cy="1" fill="#bc60ad"/>
+      <ellipse cy="3" rx="9" ry="8" fill="url(#ribbon)"/>
+      <path d="M-12-3q2-8 10-9" stroke="#ffeffd" stroke-width="2.4"/>
+    </g>
+    <g id="pupil">
+      <ellipse rx="6.1" ry="7.1" fill="url(#iris)" stroke="#ffc8e0" stroke-width=".55"/>
+      <circle cx="-2.1" cy="-2.9" r="2.4" fill="white"/><circle cx="2.6" cy="2" r="1.2" fill="#fff8eb"/>
+    </g>
+    <g id="boot">
+      <ellipse rx="16" ry="13" fill="url(#lilac)"/>
+      <ellipse cy="1" rx="9" ry="7.4" fill="url(#grape)"/>
+      <path d="M-11-6q4-5 10-4" stroke="white" stroke-width="2.5" opacity=".77"/>
+    </g>
+    <g id="star">
+      <path d="M-2-8q2-5 4 0l2 4 5 1q4 1 1 4L6 4l1 5q1 4-3 2L0 9l-4 2q-4 2-3-2l1-5-4-3q-3-3 1-4l5-1Z" fill="url(#gold)" stroke="#f7ac47"/>
+      <path d="m-7-1 5-1 2-5" stroke="#fffde0" stroke-width="2.2"/>
+    </g>
+  </defs>
+  <ellipse cx="84" cy="128" rx="75" ry="11" fill="url(#shadow)"/>
+  <use href="#star" transform="translate(24 111) rotate(-13) scale(.83)"/>
+  <use href="#star" transform="translate(145 118) rotate(13) scale(.63)"/>
+
+  <!-- Body and feet stay grounded as the head and paws move. -->
+  <path d="M47 105Q47 75 79 73Q112 74 113 105Q112 128 81 129Q45 128 47 105Z" fill="url(#lilac)"/>
+  <ellipse cx="81" cy="105" rx="19" ry="20" fill="url(#cream)" opacity=".88"/>
+  <path d="M53 82q28 16 55-1" stroke="#7f418a" stroke-width="9" opacity=".4"/>
+  <path d="M52 83q26 15 54-1" stroke="url(#ribbon)" stroke-width="6"/>
+  <circle cx="83" cy="92" r="6.5" fill="url(#gold)" stroke="#d6844a"/>
+  <path d="m79 91 4-3" stroke="#fffadc" stroke-width="2"/>
+  <use href="#boot" transform="translate(55 119) rotate(20)"/>
+  <use href="#boot" transform="translate(103 119) rotate(-18)"/>
+
+  <g class="head">
+    <use href="#ear" x="40" y="48"/>
+    <use href="#ear" x="112" y="41"/>
+    <path d="M39 61C39 40 58 31 82 31C105 30 117 42 118 60C126 82 102 89 81 89C57 90 31 84 39 61Z" fill="url(#grape)" stroke="#e6adf6" stroke-width="1.2"/>
+    <path d="M43 72q3 9 16 10" stroke="#ffdbfa" stroke-width="2.4"/>
+    <ellipse cx="56" cy="71" rx="13" ry="7.6" fill="url(#cherry)"/>
+    <ellipse cx="108" cy="70" rx="11" ry="7.2" fill="url(#cherry)"/>
+    <path d="M40 55 53 52C64 44 76 50 84 50C96 49 105 45 114 51L118 53V59L112 61Q107 74 94 68C85 63 83 62 75 67Q59 76 51 62L39 60Z" fill="url(#ink)"/>
+    <path d="M54 54q8-6 19-3m19-1 10-1" stroke="#bc91ed" stroke-width="2" opacity=".65"/>
+    <g class="eye">
+      <g class="gaze">
+        <use href="#pupil" x="68" y="59"/>
+        <use href="#pupil" x="99" y="58"/>
+      </g>
+    </g>
+    <ellipse cx="84" cy="74" rx="15" ry="10.8" fill="url(#cream)"/>
+    <path d="M79 70c-3-5 14-6 11 0q-5 8-11 0" fill="url(#iris)"/>
+    <ellipse cx="82" cy="68.5" rx="1.8" ry="1" fill="#fee3ec"/>
+    <path d="M84.5 73v2c-1 4-6 3-6 0m6 0c1 4 6 3 6 0" stroke="#79405c" stroke-width="1.7"/>
+    <g class="hat">
+      <g transform="rotate(-9 78 39)">
+        <path d="M40 40Q42 2 63 7C72 11 80 11 87 8Q104 1 109 38Z" fill="url(#ink)" stroke="#693888" stroke-width="1.3"/>
+        <path d="M47 24q4-15 15-13l6 2M77 14l4-.3" stroke="#e0bcff" stroke-width="3" opacity=".74"/>
+        <path d="M43 27Q69 19 107 25L110 38Q76 33 40 41Z" fill="url(#ribbon)"/>
+        <path d="M48 29q12-4 34-4" stroke="#ffe1f1" stroke-width="2" opacity=".85"/>
+        <rect x="90" y="25" width="12" height="10" rx="2.5" fill="#b5265e" stroke="url(#gold)" stroke-width="3"/>
+        <path d="M30 40Q53 29 110 34Q134 37 124 45C111 50 81 43 57 47C28 52 17 45 30 40Z" fill="url(#brim)"/>
+        <path d="M31 42q15-6 48-6m7 0h4" stroke="#d7b6ff" stroke-width="2.3" opacity=".78"/>
+      </g>
+    </g>
+  </g>
+  <g class="paw">
+    <ellipse cx="52" cy="95" rx="11" ry="17" transform="rotate(32 52 95)" fill="url(#lilac)"/>
+    <ellipse cx="60" cy="85" rx="12" ry="11" fill="url(#grape)"/>
+    <path d="M52 83q1-5 7-6" stroke="white" stroke-width="2.4" opacity=".85"/>
+  </g>
+  <ellipse cx="108" cy="97" rx="13" ry="10" fill="url(#lilac)"/>
+  <path class="clue" d="m138 36 2-9m5 13 8-7m-4 14 9-1" stroke="#f7a737" stroke-width="4"/>
+
+  <!-- The lens swings around the wrist. At -50° it stops over the right eye. -->
+  <g class="lens">
+    <path d="m104 112 22-30" stroke="#147986" stroke-width="11"/>
+    <path d="m104 110 20-28" stroke="url(#mint)" stroke-width="9"/>
+    <path d="m103 108 18-25" stroke="#94ffdf" stroke-width="2"/>
+    <path d="m119 83 7 5" stroke="url(#gold)" stroke-width="6"/>
+    <circle cx="138" cy="66" r="23" fill="url(#glass)" stroke="#267e9a" stroke-width="4"/>
+    <g class="zoom">
+      <circle cx="138" cy="65" r="20" fill="url(#ink)"/>
+      <g transform="translate(138 65) rotate(50) scale(2) translate(-99 -58)">
+        <g class="eye"><g class="gaze"><use href="#pupil" x="99" y="58"/></g></g>
+      </g>
+    </g>
+    <circle cx="138" cy="64" r="22" stroke="url(#mint)" stroke-width="6"/>
+    <path d="M117 62a21 21 0 0 1 23-19" stroke="#eafff5" stroke-width="2.2"/>
+    <path d="M124 62q1-10 12-12m5 0 2 1" stroke="white" opacity=".8" stroke-width="3.5"/>
+    <path d="M153 67q-1 8-10 11" stroke="#f4ffff" opacity=".75" stroke-width="2"/>
+    <ellipse cx="112" cy="98" rx="10.8" ry="11.3" fill="url(#grape)" stroke="#c880dc"/>
+    <path d="M105 95q1-4 6-5" stroke="#ffeffe" stroke-width="2.7"/>
+  </g>
+</svg>
