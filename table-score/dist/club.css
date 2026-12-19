@@ -63,6 +63,7 @@ body:not(.first-draw-view) #page-back:active { translate:0 2px; }
 }
 .catalog-title { margin-bottom:.88rem; --stitch:#b5dcd0; }
 .catalog-tools .catalog-title { --stitch:#efc6af; }
+.catalog-games .catalog-title { --stitch:#ebce8b; }
 .catalog-title::after { content:""; order:1; flex:1; margin-left:.35rem; border-top:2px dashed var(--stitch); }
 .catalog-icon,.catalog-trail { overflow:visible; pointer-events:none; }
 .catalog-trail { flex:none; order:2; width:4.65em; height:1.5em; color:var(--stitch); }
@@ -76,6 +77,25 @@ body:not(.first-draw-view) #page-back:active { translate:0 2px; }
 .game-brass { --tint:#ffead1; --edge:#f0d2b7; --deep:#a55321; }
 .game-custom { --tint:#d4f0ff; --edge:#bfdeec; --deep:#2c6686; }
 .game-draw { --tint:#ffe0ee; --edge:#efc9da; --deep:#993758; }
+.game-snake { --tint:#fff2c3; --edge:#f0d18b; --deep:#8c5010; }
+.game-merge { --tint:#ffe3eb; --edge:#f1bdcb; --deep:#a12e58; }
+.game-drops { --tint:#dcf9ee; --edge:#9edbcc; --deep:#176656; }
+.catalog-games .catalog-game {
+  background:linear-gradient(125deg,white 39%,color-mix(in srgb,var(--tint) 37%,white));
+}
+.catalog-games .catalog-caption h3 { color:var(--deep); font-weight:820; }
+.catalog-games .catalog-caption .ui-icon {
+  border:1px solid var(--edge); padding:.24rem; fill:var(--deep); stroke-width:1;
+  box-shadow:inset 0 2px #ffffffad,0 2px var(--edge);
+}
+.catalog-best {
+  position:absolute; bottom:.42rem; left:.42rem;
+  display:flex; gap:.24em; align-items:center; padding:.16em .52em .16em .26em;
+  font-size:clamp(.7rem,1vw,.82rem); font-weight:800; line-height:1.22; font-variant-numeric:tabular-nums;
+  border-radius:1rem; border:1px solid #fff9ea; background:#fffdf3f2; color:#874819;
+  box-shadow:0 2px 5px #67321221;
+}
+.catalog-best .table-art { width:1.32em; height:1.32em; }
 .catalog-game {
   min-width:0; overflow:hidden; display:flex; flex-direction:column; text-decoration:none;
   background:#fffdfc; border:1px solid var(--edge); border-radius:1.25rem;
@@ -143,6 +163,9 @@ body:not(.first-draw-view) #page-back:active { translate:0 2px; }
   .catalog-tools .catalog-trail use { animation:catalog-glide 7s 2.8s ease-in-out infinite; }
   .catalog-trail path { animation:catalog-stitch 7s .8s ease-in-out infinite; }
   .catalog-tools .catalog-trail path { animation-delay:2.8s; }
+  .catalog-icon .gamepad { transform-origin:center; animation:catalog-cast 7s 3.6s ease-in-out infinite; }
+  .catalog-games .catalog-trail use { animation:catalog-spark 7s 4.3s ease-in-out infinite; }
+  .catalog-games .catalog-trail path { animation-delay:4s; }
   .catalog-icon .book-pencil { transform-origin:39px 55px; animation:catalog-write 7s 5s ease-in-out infinite; }
   .catalog-game,.record,.club-nav svg { transition:transform .24s var(--bounce), box-shadow .22s; }
   .catalog-art img,.catalog-caption svg,.record img { transition:transform .4s var(--bounce); }
@@ -210,6 +233,8 @@ body:not(.first-draw-view) #page-back:active { translate:0 2px; }
   .catalog-game:hover { transform:translateY(-5px); box-shadow:0 6px var(--edge),0 12px 18px -6px #79315025; }
   .catalog-game:hover img { transform:scale(1.09) rotate(-2deg); }
   .game-draw:hover .table-art { transform:scale(1.07); }
+  .catalog-games .catalog-game:is(:hover,:focus-visible) .catalog-best svg { animation:candy-pop .38s ease-out; }
+  .catalog-games .catalog-game:is(:hover,:focus-visible) .ui-icon { transform:scale(1.13); }
   .catalog-game:hover .ui-icon { transform:translateX(3px); }
   .record:hover { transform:translateY(-2px); }
   .record:hover img { transform:rotate(-4deg); }
@@ -222,9 +247,9 @@ body:not(.first-draw-view) #page-back:active { translate:0 2px; }
   .catalog-caption svg { top:.7rem; right:.7rem; }
 }
 @media (min-width:921px) {
-  .catalog-scores .catalog-game { flex-direction:row; }
-  .catalog-scores .catalog-art { width:46%; min-height:clamp(7rem,10.5vw,8.25rem); aspect-ratio:auto; }
-  .catalog-scores .catalog-caption { width:54%; align-self:center; }
+  :is(.catalog-scores,.catalog-games) .catalog-game { flex-direction:row; }
+  :is(.catalog-scores,.catalog-games) .catalog-art { width:46%; min-height:clamp(7rem,10.5vw,8.25rem); aspect-ratio:auto; }
+  :is(.catalog-scores,.catalog-games) .catalog-caption { width:54%; align-self:center; }
 }
 @media (min-width:540px) {
   .catalog-tools .catalog-game { flex-direction:row; }
@@ -259,11 +284,12 @@ body:not(.first-draw-view) #page-back:active { translate:0 2px; }
 }
 @media (max-width:539px) {
   .catalog-scores .club-catalog { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .game-custom { grid-column:1/-1; flex-direction:row; }
-  .game-custom .catalog-art { width:35%; aspect-ratio:auto; min-height:5.6rem; }
-  .game-custom .catalog-caption { width:65%; align-self:center; padding-left:1rem; }
-  .game-custom .catalog-caption svg { top:calc(50% - .8rem); width:1.6rem; height:1.6rem; }
-  .game-custom .catalog-caption p { padding-right:1.5rem; }
+  .catalog-games .club-catalog { grid-template-columns:minmax(0,1fr); }
+  :is(.game-custom,.catalog-games .catalog-game) { grid-column:1/-1; flex-direction:row; }
+  :is(.game-custom,.catalog-games .catalog-game) .catalog-art { width:35%; aspect-ratio:auto; min-height:5.6rem; }
+  :is(.game-custom,.catalog-games .catalog-game) .catalog-caption { width:65%; align-self:center; padding-left:1rem; }
+  :is(.game-custom,.catalog-games .catalog-game) .catalog-caption svg { top:calc(50% - .8rem); width:1.6rem; height:1.6rem; }
+  :is(.game-custom,.catalog-games .catalog-game) .catalog-caption p { padding-right:1.5rem; }
   .game-draw .catalog-art { --sweet-size:clamp(1rem,4.8vw,1.5rem); }
 }
 @media (max-width:410px) {
@@ -273,7 +299,7 @@ body:not(.first-draw-view) #page-back:active { translate:0 2px; }
 }
 @media (max-width:360px) {
   .appbar-inner { width:calc(100% - 1.25rem); }
-  .offline-state svg,.catalog-game:not(.game-custom) .catalog-caption svg { display:none; }
+  .offline-state svg,.catalog-scores .catalog-game:not(.game-custom) .catalog-caption svg,.catalog-tools .catalog-caption svg { display:none; }
   .catalog-caption h3 { margin:0; }
   .club-catalog { gap:.68rem; }
 }

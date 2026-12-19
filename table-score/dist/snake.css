@@ -1,0 +1,116 @@
+.snake-game {
+  position:relative; height:100%; container-type:size;
+  padding:clamp(.45rem,1vmin,.85rem);
+  background:repeating-linear-gradient(125deg,#ffd36c 0 12px,#fff3be 12px 24px);
+  border:1px solid var(--play-rim); border-radius:1.25rem;
+  box-shadow:inset 0 2px #ffffffc9,0 3px #e1aa53;
+}
+.snake-board {
+  position:relative; height:100%; overflow:hidden; border-radius:.8rem;
+  background:radial-gradient(ellipse at 50% 46%,#fffef9 38%,#fff8e2);
+  box-shadow:0 0 0 2px #fff9de,inset 0 2px 12px #ad761423;
+  touch-action:none; -webkit-touch-callout:none;
+}
+.snake-grid,.snake-body { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+.snake-body { z-index:1; }
+.snake-body > svg:first-child { display:block; width:100%; height:100%; filter:drop-shadow(1px 3px 2px #90652142); }
+.snake-gummy { filter:blur(.032px); }
+.snake-face,.snake-food,.snake-sprinkles {
+  position:absolute; inset:0 auto auto 0;
+  width:calc(100% / var(--cols)); height:calc(100% / var(--rows));
+  pointer-events:none;
+}
+.snake-face { will-change:transform; overflow:visible; }
+.snake-eyes { transform-origin:61px 50px; }
+.snake-tongue,.snake-mouth { transform-origin:84px 50px; }
+.snake-face.is-biting .snake-tongue { visibility:hidden; }
+.snake-face.is-biting .snake-mouth { transform:scale(1.9,1.3); }
+.snake-food svg {
+  width:100%; height:100%;
+  filter:hue-rotate(var(--flavour,0deg)) drop-shadow(0 2px 2px #cc406d43);
+}
+.snake-food::before {
+  content:""; position:absolute; inset:-9%; border-radius:50%; background:#fff9dd;
+  box-shadow:0 0 0 1px #ffd163,0 0 10px 4px #ffce484f;
+}
+.snake-sprinkles { z-index:2; overflow:visible; }
+.snake-sprinkles g { opacity:0; transform-origin:32px 32px; }
+
+/* Keep the ready card and hints clear of the initial snake and the play area. */
+.snake-message:not(:empty),.snake-hint {
+  position:absolute; inset-inline:0; margin-inline:auto; z-index:3; width:fit-content;
+  max-width:94cqw; pointer-events:none; text-align:center;
+}
+.snake-message:not(:empty) { inset-block:0; margin-block:auto; height:fit-content; }
+.snake-game[data-phase="ready"] .snake-message { top:auto; bottom:calc(50% + 1.75rem); }
+.snake-card {
+  display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; align-items:center; gap:.28rem; width:min(16rem,90cqw);
+  padding:1.05rem; border-radius:1.45rem; background:#fffef9;
+  border:1px solid var(--play-rim); color:var(--ink);
+  box-shadow:0 4px var(--play-rim),0 12px 24px -8px #93551e35;
+}
+.snake-card img {
+  display:block; width:calc(100% + 2.1rem); height:min(19cqh,9rem);
+  max-width:none; margin:-1.05rem -1.05rem .45rem; object-fit:cover; object-position:50% 52%;
+  border-radius:1.4rem 1.4rem 0 0;
+}
+.snake-card .table-art { width:2.65rem; height:2.65rem; }
+.snake-card strong { font-size:clamp(1.26rem,3.6vmin,1.55rem); font-weight:880; line-height:1.22; }
+.snake-card span { font-size:.9rem; color:#79532c; font-weight:600; }
+.snake-card .game-key { width:92%; margin-top:.6rem; pointer-events:auto; }
+.snake-hint { display:none; top:calc(50% + 2.25rem); color:#79532c; font-size:clamp(.76rem,3.55cqw,.94rem); font-weight:650; }
+.snake-game[data-phase="ready"] .snake-hint { display:block; }
+.snake-keys { display:inline-flex; gap:.3rem; align-items:center; }
+.snake-keys kbd {
+  display:grid; place-items:center; min-width:1.75rem; height:1.7rem; padding-inline:.3rem;
+  font:inherit; background:#fffefa; border:1px solid var(--play-rim); border-radius:.5rem;
+  box-shadow:0 2px var(--play-rim);
+}
+.snake-swipe { display:none; }
+@media (pointer:coarse) {
+  .snake-keys { display:none; }
+  .snake-swipe { display:block; }
+}
+@container (height < 600px) {
+  .snake-card { padding:.75rem; gap:.18rem; }
+  .snake-card img { display:none; }
+  .snake-card .game-key { margin-top:.35rem; }
+}
+@container (height < 370px) {
+  .snake-card {
+    width:min(23rem,90cqw); grid-template-columns:1fr 1fr; column-gap:.6rem;
+    padding:.6rem .8rem; border-radius:1.05rem;
+  }
+  .snake-card .game-key { grid-area:1 / 2 / 3; width:100%; margin:0; }
+  .snake-card .table-art { display:none; }
+  .snake-card strong { font-size:1.04rem; }
+  .snake-card span { font-size:.76rem; }
+  .snake-game[data-phase="ready"] .snake-message { bottom:calc(50% + 1.1rem); }
+  .snake-hint { top:calc(50% + 1.5rem); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .snake-food svg { animation:snake-sweet 1.7s infinite ease-in-out; }
+  .snake-food::before { animation:snake-halo 1.7s infinite ease-out; }
+  .snake-eyes { animation:snake-blink 4.8s ease-in-out infinite; }
+  .snake-tongue { animation:snake-flick 2.6s ease-in-out infinite; }
+  .snake-card { animation:candy-in .22s ease-out; }
+  .snake-card .table-art { animation:candy-sway 3.2s ease-in-out infinite; }
+  .snake-game:is([data-phase="paused"],[data-phase="ended"]) .snake-board * { animation-play-state:paused; }
+}
+@keyframes snake-sweet {
+  0%,100% { transform:rotate(-9deg); }
+  46% { transform:rotate(13deg) scale(1.08); }
+}
+@keyframes snake-halo {
+  from { opacity:1; transform:scale(.86); }
+  to { opacity:0; transform:scale(1.65); }
+}
+@keyframes snake-blink {
+  0%,42%,46%,86%,90%,100% { transform:scaleX(1); }
+  44%,88% { transform:scaleX(.08); }
+}
+@keyframes snake-flick {
+  0%,55%,76%,100% { transform:scaleX(.54); }
+  60%,70% { transform:scaleX(1.18) rotate(-4deg); }
+  65% { transform:scaleX(.5) rotate(6deg); }
+}

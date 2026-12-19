@@ -1,5 +1,5 @@
-import {gameProgress, gameTotals} from './game.js?v=1.8.5';
-import {candyPiece, candyOrbit, tableArt} from './candy.js?v=1.8.5';
+import {gameProgress, gameTotals} from './game.js?v=1.10.2';
+import {candyPiece, candyOrbit, tableArt} from './candy.js?v=1.10.2';
 
 function roomArt() {
   return `<div class="room-art" aria-hidden="true"><img src="./art/hero.webp" alt="">${candyOrbit(1, 0)}</div>`;
@@ -59,14 +59,17 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
     else localStorage.removeItem(key);
     room = value;
   }
-  function reset() {
+  function stopSync() {
     controller?.abort();
     clearTimeout(retry);
-    remember(null);
     version = -1;
     pending = board = undefined;
     names = [];
     status = '连接中';
+  }
+  function reset() {
+    stopSync();
+    remember(null);
     updateBar();
     if (location.hash.startsWith('#/room') || root.querySelector('.club-home')) go('/');
   }
@@ -201,6 +204,7 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
       ? '<a class="room-primary" href="#/game/' + encodeURIComponent(room.gameId) + '">打开记分台</a>'
       : groups.map(({title, art, items}) => {
           const games = items.filter(mode => Object.hasOwn(modes, mode));
+          if (!games.length) return '';
           return `<h2>${tableArt(art)}${title}</h2><div class="room-games">${games.map(mode =>
             `<a href="#/setup/${mode}/${room.code}"><img src="./art/${mode}.webp" alt="">${modes[mode][0]}</a>`
           ).join('')}</div>`;
@@ -242,13 +246,20 @@ export function initRooms({data, root, modes, groups, esc, notify, go, icon}) {
       </nav>
     </section>`;
   }
-  try { room = JSON.parse(localStorage.getItem(key)); } catch {}
-  if (room) {
-    publish();
-    sync();
+  function restoreRoom() {
+    try { room = JSON.parse(localStorage.getItem(key)); } catch { room = null; }
+    if (room) {
+      publish();
+      sync();
+    }
   }
+  restoreRoom();
   window.addEventListener('storage', event => {
-    if (event.key === key && event.newValue !== JSON.stringify(room)) location.reload();
+    if (event.key !== key || event.newValue === JSON.stringify(room)) return;
+    if (!location.hash.startsWith('#/games/')) return location.reload();
+    // Keep the current mini-game intact when a different tab changes rooms.
+    stopSync();
+    restoreRoom();
   });
   window.addEventListener('offline', () => {
     status = '正在重连';

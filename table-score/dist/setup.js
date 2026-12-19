@@ -1,4 +1,4 @@
-import { candyPiece, candyStamp } from './candy.js?v=1.8.5';
+import { candyPiece, candyStamp } from './candy.js?v=1.10.2';
 const MODES = {
   skull: { title: '骷髅王', note: '共九轮，选择本局记分方式。' },
   custom: { title: '通用积分', note: '自定计分项，每轮可加分或减分。' }

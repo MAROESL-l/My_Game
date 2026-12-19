@@ -20,6 +20,7 @@ export function tableArt(name) {
 const catalogLayers = {
   cards: ['card-back', 'card-front'],
   wand: ['wand-stick', 'wand-mint', 'wand-berry'],
+  gamepad: ['gamepad'],
   book: ['book-cover', 'book-pencil']
 };
 
@@ -30,14 +31,16 @@ export function catalogArt(name) {
   return `<svg class="table-art catalog-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false">${layers}</svg>`;
 }
 
+const trails = {
+  scores: ['die', 'M0 20Q18 -6 34 26Q47 4 60 26Q70 13 79 23'],
+  tools: ['plane', 'M0 20C26 20 30 35 49 30C72 23 48 2 41 16C36 29 62 29 78 19'],
+  games: ['star', 'M0 20Q15 2 30 20T60 20Q69 9 79 17']
+};
 export function catalogTrail(id) {
-  const scores = id === 'scores';
-  const d = scores
-    ? 'M0 20Q18 -6 34 26Q47 4 60 26Q70 13 79 23'
-    : 'M0 20C26 20 30 35 49 30C72 23 48 2 41 16C36 29 62 29 78 19';
+  const [piece, d] = trails[id];
   return `<svg class="catalog-trail" viewBox="0 0 124 40" aria-hidden="true" focusable="false">
     <path d="${d}" stroke="currentColor" stroke-linecap="round" stroke-width="2.6" stroke-dasharray="2 6" fill="none"/>
-    <use href="./art/table-kit.svg#trail-${scores ? 'die' : 'plane'}"></use>
+    <use href="./art/table-kit.svg#trail-${piece}"></use>
   </svg>`;
 }
 

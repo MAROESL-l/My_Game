@@ -1,5 +1,5 @@
-import { candyOrbit, candyPiece, candyStamp, tableArt } from './candy.js?v=1.8.5';
-import { renderBrass } from './brass.js?v=1.8.5';
+import { candyOrbit, candyPiece, candyStamp, tableArt } from './candy.js?v=1.10.2';
+import { renderBrass } from './brass.js?v=1.10.2';
 const MODE_NAMES = { mahjong: '麻将', skull: '骷髅王', brass: '伯明翰', custom: '通用积分' };
 const paths = {
   pencil: '<path d="m14 5 5 5M4 20l5-1L21 7l-5-5L4 14v6Z"/>',

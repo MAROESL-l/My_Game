@@ -1,9 +1,13 @@
-import { initRooms } from './rooms.js?v=1.8.5';
-import { candyOrbit, catalogArt, catalogTrail, tableArt } from './candy.js?v=1.8.5';
-import { renderFirst, renderFirstSettings } from './first.js?v=1.8.5';
-import { renderSetup, renderPlayers } from './setup.js?v=1.8.5';
-import { renderGame, gameProgress } from './game.js?v=1.8.5';
-import { brassPlayers, createBrassState, renderBrassDetails } from './brass.js?v=1.8.5';
+import { initRooms } from './rooms.js?v=1.10.2';
+import { candyOrbit, catalogArt, catalogTrail, tableArt } from './candy.js?v=1.10.2';
+import { renderFirst, renderFirstSettings } from './first.js?v=1.10.2';
+import { renderSetup, renderPlayers } from './setup.js?v=1.10.2';
+import { renderGame, gameProgress } from './game.js?v=1.10.2';
+import { brassPlayers, createBrassState, renderBrassDetails } from './brass.js?v=1.10.2';
+import { bestScore } from './arcade.js?v=1.10.2';
+import { renderSnake } from './snake.js?v=1.10.2';
+import { renderMerge } from './merge.js?v=1.10.2';
+import { renderDrops } from './drops.js?v=1.10.2';
 
 const MODES = {
   mahjong: ['麻将', '多人收付，按局结算'],
@@ -11,9 +15,16 @@ const MODES = {
   custom: ['通用积分', '自定分项，灵活加减'],
   brass: ['伯明翰', '四色计分，按分排顺序']
 };
+const ACTIVITIES = {
+  draw: ['抽取先手', '随机选出先手玩家', '#/first'],
+  snake: ['贪吃蛇', '吃糖果，挑战最高分', '#/games/snake', renderSnake],
+  merge: ['软糖 2048', '合并数字，凑出 2048', '#/games/2048', renderMerge],
+  drops: ['软糖方块', '拼满一行就能消除', '#/games/blocks', renderDrops]
+};
 const CATALOG = [
   { id:'scores', title:'记分', art:'cards', items:['mahjong', 'skull', 'custom'] },
-  { id:'tools', title:'辅助', art:'wand', items:['brass', 'draw'] }
+  { id:'tools', title:'辅助', art:'wand', items:['brass', 'draw'] },
+  { id:'games', title:'游戏', art:'gamepad', items:['snake', 'merge', 'drops'] }
 ];
 const shapes = {
   dice: '<rect x="3" y="3" width="18" height="18" rx="3.5"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="7.5" r="1.55"/><circle cx="16.5" cy="7.5" r="1.55"/><circle cx="12" cy="12" r="1.55"/><circle cx="7.5" cy="16.5" r="1.55"/><circle cx="16.5" cy="16.5" r="1.55"/></g>',
@@ -115,13 +126,13 @@ function emptyPanel(title, hint) {
     <div>${title ? '<strong>' + title + '</strong>' : ''}<p>${hint}</p></div></div>`;
 }
 function catalogCard(id, slot) {
-  const draw = id === 'draw';
-  const [name, description] = draw ? ['抽取先手', '随机选出先手玩家'] : MODES[id];
-  const href = draw ? '#/first' : '#/setup/' + id;
+  const [name, description, href = '#/setup/' + id, play] = ACTIVITIES[id] || MODES[id];
+  const record = play ? bestScore(id) : 0;
+  const badge = record ? `<span class="catalog-best" aria-label="最高分 ${record}">${tableArt('star')}${record}</span>` : '';
   return `<a class="catalog-game game-${id}" href="${href}" style="--slot:${slot}">
-    <div class="catalog-art">${draw ? tableArt('machine') + candyOrbit(1, 3)
-      : '<img src="./art/' + id + '.webp" width="600" height="400" alt="">'}</div>
-    <div class="catalog-caption"><h3>${name}</h3><p>${description}</p>${icon('arrow', 17)}</div>
+    <div class="catalog-art">${id === 'draw' ? tableArt('machine') + candyOrbit(1, 3)
+      : '<img src="./art/' + id + '.webp" width="600" height="400" alt="">'}${badge}</div>
+    <div class="catalog-caption"><h3>${name}</h3><p>${description}</p>${icon(play ? 'resume' : 'arrow', 17)}</div>
   </a>`;
 }
 function dashboard() {
@@ -181,8 +192,13 @@ const siteHeader = document.querySelector('.appbar');
 const pageTop = document.querySelector('.page-top');
 const pageBack = document.querySelector('#page-back');
 let previousRoute;
+let leavePage;
 function navigate({scroll=true} = {}) {
   const route = location.hash.slice(1) || '/';
+  // Scorebook updates from another tab should not interrupt a mini-game.
+  if (leavePage && route === previousRoute) return;
+  leavePage?.();
+  leavePage = undefined;
   if (noticeRoute && route !== noticeRoute) notice.hidden = true;
   const [, page, id, code] = route.split('/');
   rooms.updateBar();
@@ -210,11 +226,13 @@ function navigate({scroll=true} = {}) {
     return;
   }
   const drawPage = page === 'first' && (Boolean(game) || id === 'draw');
+  const arcade = Object.values(ACTIVITIES).find(([, , href, render]) => render && href === '#' + route);
   document.body.classList.toggle('first-draw-view', drawPage);
   document.body.classList.toggle('first-settings-view', page === 'first' && !drawPage);
   let title = '记分台';
   let parent = '/';
   if (page === 'room') { title = '联机房间'; rooms.panel(id); }
+  else if (arcade) { title = arcade[0]; leavePage = arcade[3](root, pageTop, title); }
   else if (page === 'setup' && Object.hasOwn(MODES,id)) { title = MODES[id][0]+'开局'; renderSetup(root,id,ctx); }
   else if (page === 'first') {
     title = '抽取先手';

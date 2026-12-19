@@ -1,4 +1,4 @@
-import { candyPiece, candyOrbit, tableArt } from './candy.js?v=1.8.5';
+import { candyPiece, candyOrbit, tableArt } from './candy.js?v=1.10.2';
 
 const MIN_PLAYERS = 2;
 const QUICK_PLAYERS = 10;
