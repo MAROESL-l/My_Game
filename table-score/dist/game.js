@@ -1,7 +1,10 @@
-import { candyOrbit, candyPiece, candyStamp, tableArt } from './candy.js?v=1.10.2';
-import { renderBrass } from './brass.js?v=1.10.2';
+import { candyOrbit, candyPiece, candyStamp, tableArt } from './candy.js?v=1.10.5';
+import { renderBrass } from './brass.js?v=1.10.5';
+import { everyonePays, hasMahjongWin, mahjongScores, otherSeats, parseMahjongRound, selectReceiver } from './mahjong-rules.js?v=1.10.5';
+import { settlementTransfers } from './mahjong-settlement.js?v=1.10.5';
 const MODE_NAMES = { mahjong: '麻将', skull: '骷髅王', brass: '伯明翰', custom: '通用积分' };
 const paths = {
+  arrow: '<path d="M3 12h18m-6-6 6 6-6 6"/>',
   pencil: '<path d="m14 5 5 5M4 20l5-1L21 7l-5-5L4 14v6Z"/>',
   list: '<path d="M8 6h12M8 12h12M8 18h12M3 6h.01M3 12h.01M3 18h.01"/>',
   award: '<path d="M6 5H2q0 7 6 7M18 5h4q0 7-6 7M12 15v4M8 21h8" stroke="#ffce70" stroke-width="2.5"/><path d="M5 3h14q0 12-7 12T5 3Z" fill="#ffcf69" stroke="#fff0af"/><path d="m8 6 .5 3" stroke="white"/><path d="m10.5 20 1.5-2 1.5 2" stroke="#ffdf92"/>',
@@ -66,42 +69,100 @@ function picker(label, act, i, selected, extra = '') {
 function formTitle(title, detail = '') {
   return '<div class="sco-form-title"><h2>' + title + '</h2>' + (detail ? '<span>' + detail + '</span>' : '') + '</div>';
 }
-function mahjongScores(game, draft) {
-  const amount = Number(draft.amount);
-  if (!Number.isInteger(draft.to) || !draft.from.length || !Number.isSafeInteger(amount) || amount <= 0 || !Number.isSafeInteger(amount * draft.from.length)) return null;
-  return game.players.map((_, i) => i === draft.to ? amount * draft.from.length : draft.from.includes(i) ? -amount : 0);
-}
-function hasTransfer(draft) {
-  return draft.from.length > 0 || draft.to !== null || draft.amount !== '';
+function transferAt(draft, index) {
+  if (index === -1) return draft;
+  return index >= 0 ? draft.gangs[index] : draft.extraWins[-index - 2];
 }
 function transferLabel(index) {
-  return index < 0 ? '胡牌分' : '杠分 ' + (index + 1);
+  if (index >= 0) return '杠分 ' + (index + 1);
+  return index === -1 ? '胡牌分' : '胡牌分 ' + -index;
 }
-function mahjongPreview(game, draft) {
-  const scores = mahjongScores(game, draft);
+function blockedWinner(draft, index, seat) {
+  if (index >= 0 || !draft.extraWins?.length) return false;
+  return draft.from.includes(seat) || (index !== -1 && draft.to === seat) ||
+    draft.extraWins.some((w, i) => i !== -index - 2 && w.to === seat);
+}
+function mahjongPreview(game, draft, index) {
+  const transfer = transferAt(draft, index);
+  const payment = index < -1 ? { ...transfer, from: draft.from } : transfer;
+  const scores = mahjongScores(game, payment);
   if (!scores) return '';
-  return esc(draft.from.map(i => game.players[i]).join('、')) + ' 各付 <b>' + esc(draft.amount) + '</b> 分，' + esc(game.players[draft.to]) + ' 共收 <b>' + scores[draft.to] + '</b> 分。';
+  const names = esc(payment.from.map(i => game.players[i]).join('、'));
+  const winner = esc(game.players[payment.to]);
+  if (payment.from.length === 1) return names + ' 付给 ' + winner + ' <b>' + scores[payment.to] + '</b> 分';
+  return names + ' 各付 <b>' + esc(payment.amount) + '</b> 分，' + winner + ' 共收 <b>' + scores[payment.to] + '</b> 分';
 }
-function mahjongTransferForm(game, draft, index) {
+function mahjongSummary(game, draft) {
+  let round;
+  try { round = parseMahjongRound(game, draft); } catch { return ''; }
+  return '<h3>本局净分</h3><div class="mj-net">' + round.scores.map((score, i) =>
+    '<span><span>' + esc(game.players[i]) + '</span><b class="' + tone(score) + '">' + signed(score) + '</b></span>'
+  ).join('') + '</div>';
+}
+function recentAmounts(game, gang) {
+  const values = new Set();
+  const rounds = game.sheet.rounds;
+  for (let i = rounds.length - 1; i >= 0 && values.size < 2; i--) {
+    const r = rounds[i];
+    const entries = gang ? r.gangs || [] : [r, ...(r.extraWins || [])];
+    for (const {amount} of entries) {
+      if (Number.isInteger(amount) && amount > 0 && amount <= 9999) values.add(amount);
+      if (values.size === 2) break;
+    }
+  }
+  // Keep the four standard increments in the same places across rounds.
+  return [...new Set([1, 2, 5, 10, ...values])];
+}
+function mahjongPayers(game, draft, index) {
+  const transfer = transferAt(draft, index);
+  const multi = index === -1 && draft.extraWins?.length;
+  const waiting = transfer.allPay && transfer.to == null;
+  const title = multi ? '谁点炮 <small>所有胡牌人共用</small>' : '谁付分 <small>' + (waiting ? '请先选收分人' : '可多选') + '</small>';
+  return '<fieldset data-payers><legend>' + title + '</legend><div class="sco-picks">' +
+    game.players.map((name, i) => {
+      const disabled = waiting || transfer.to === i || (multi && draft.extraWins.some(w => w.to === i));
+      return picker(esc(name), 'payer', i, transfer.from.includes(i), disabled ? 'disabled' : '');
+    }).join('') + '</div></fieldset>';
+}
+function mahjongTransferForm(game, draft, index, amounts) {
   const label = transferLabel(index);
-  const remove = index < 0 ? '' : action('移除', 'remove-gang', 'data-i="' + index + '" aria-label="移除' + label + '"', 'sco-link');
-  return '<section class="sco-transfer" data-transfer="' + index + '" aria-label="' + label + '">' +
-    '<div class="sco-transfer-title"><h3>' + label + '</h3>' + remove + '</div>' +
+  const transfer = transferAt(draft, index);
+  const extra = index < -1;
+  const draw = index === -1 && draft.draw;
+  let options = '';
+  if (!extra && !draw && (index >= 0 || !draft.extraWins?.length)) {
+    options += action(index === -1 ? '自摸' : '其余全付', 'all-payers', 'aria-pressed="' + everyonePays(game, transfer) + '"', 'mj-chip');
+  }
+  options += index === -1
+    ? action('流局', 'draw', 'aria-pressed="' + !!draw + '"', 'mj-chip')
+    : action('移除', extra ? 'remove-win' : 'remove-gang', 'data-i="' + (extra ? -index - 2 : index) + '" aria-label="移除' + label + '"', 'mj-chip');
+  const header = '<section class="sco-transfer' + (extra ? ' mj-extra' : '') + '" data-transfer="' + index + '" aria-label="' + label + '">' +
+    '<div class="sco-transfer-title"><h3>' + label + '</h3><div class="mj-options">' + options + '</div></div>';
+  if (draw) return header + '<p class="mj-draw-note">流局只结算杠分，没有杠分则四家记 0 分。' +
+    (hasMahjongWin(draft) ? '再点一次「流局」可恢复刚才的胡牌分。' : '') + '</p></section>';
+  return header +
     '<fieldset><legend>谁收分 <small>单击选择，双击改名</small></legend><div class="sco-picks">' +
-    game.players.map((name, i) => picker(esc(name), 'receiver', i, i === draft.to, 'aria-keyshortcuts="F2"')).join('') +
-    '</div></fieldset>' + mahjongPayers(game, draft) +
-    '<label class="sco-field"><b>每人支付</b><span class="sco-amount"><input data-field="amount" type="text" inputmode="numeric" placeholder="输入分数" autocomplete="off" value="' + esc(draft.amount) + '"><span>分</span></span></label>' +
-    '<p class="sco-preview" data-preview>' + mahjongPreview(game, draft) + '</p></section>';
+    game.players.map((name, i) => picker(esc(name), 'receiver', i, i === transfer.to,
+      'aria-keyshortcuts="F2"' + (blockedWinner(draft, index, i) ? ' disabled' : ''))).join('') +
+    '</div></fieldset>' + (extra ? '' : mahjongPayers(game, draft, index)) +
+    '<div class="mj-amount"><label class="sco-field"><b>每人支付</b><span class="sco-amount">' +
+    '<input data-field="amount" type="text" inputmode="numeric" placeholder="输入分数" autocomplete="off" value="' + esc(transfer.amount) + '"><span>分</span></span></label>' +
+    '<div class="mj-values">' + amounts.map(n => action('+' + n, 'quick-amount', 'data-i="' + n + '" aria-label="每人增加 ' + n + ' 分"', 'mj-chip')).join('') +
+    '</div></div><p class="sco-preview" data-preview>' + mahjongPreview(game, draft, index) + '</p></section>';
 }
-function mahjongPayers(game, draft) {
-  return '<fieldset data-payers><legend>谁付分 <small>可多选</small></legend><div class="sco-picks">' +
-    game.players.map((name, i) => picker(esc(name), 'payer', i, draft.from.includes(i), i === draft.to ? 'disabled' : '')).join('') +
-    '</div>' + (draft.to !== null && game.players.length > 2 ? action('选择其他所有人', 'all-payers', '', 'sco-link') : '') +
-    '</fieldset>';
+function addWinButton(game, draft) {
+  const extras = draft.extraWins || [];
+  if (draft.draw || draft.to == null || draft.from.length !== 1 || extras.length >= game.players.length - 2 || extras.some(w => w.to == null)) return '';
+  return action(extras.length ? '＋ 再加一位胡牌人' : '＋ 一炮多响', 'add-win', '', 'sco-link');
 }
 function mahjongForm(game, draft) {
-  return mahjongTransferForm(game, draft, -1) +
-    (draft.gangs || []).map((gang, i) => mahjongTransferForm(game, gang, i)).join('');
+  const wins = recentAmounts(game, false);
+  const gangs = recentAmounts(game, true);
+  return mahjongTransferForm(game, draft, -1, wins) +
+    (draft.draw ? '' : (draft.extraWins || []).map((_, i) => mahjongTransferForm(game, draft, -2 - i, wins)).join('')) +
+    '<div class="mj-multi">' + addWinButton(game, draft) + '</div>' +
+    (draft.gangs || []).map((_, i) => mahjongTransferForm(game, draft, i, gangs)).join('') +
+    '<div class="mj-summary" aria-live="polite" aria-atomic="true">' + mahjongSummary(game, draft) + '</div>';
 }
 function skullStep(name, i, amount) {
   const label = esc(name) + (amount > 0 ? '加' : '减') + Math.abs(amount) + ' 分';
@@ -157,10 +218,18 @@ function skullHeaderScore(game, solo) {
 }
 function detailsLabel(game, round) {
   if (game.mode === 'mahjong') {
-    const describe = (transfer, index) => '<small>' + transferLabel(index) + ' · ' +
-      esc(transfer.from.map(i => game.players[i]).join('、')) + ' 各付给 ' + esc(game.players[transfer.to]) +
-      ' ' + transfer.amount + ' 分</small>';
-    return (round.to === null ? '' : describe(round, -1)) + (round.gangs || []).map(describe).join('');
+    const describe = (payment, label) => {
+      const from = payment.from || round.from;
+      return '<small>' + label + ' · ' + esc(from.map(i => game.players[i]).join('、')) +
+        (from.length === 1 ? ' 付给 ' : ' 各付给 ') + esc(game.players[payment.to]) + ' ' + esc(payment.amount) + ' 分</small>';
+    };
+    let wins = '';
+    if (round.draw) wins = '<small>流局</small>';
+    else if (round.to != null) {
+      const kind = round.extraWins?.length ? '一炮多响' : everyonePays(game, round) ? '自摸' : round.from.length === 1 ? '点炮' : '胡牌分';
+      wins = [round, ...(round.extraWins || [])].map(win => describe(win, kind)).join('');
+    }
+    return wins + (round.gangs || []).map((gang, i) => describe(gang, transferLabel(i))).join('');
   }
   if (game.mode === 'custom') return '<small>' + esc(round.itemName || '得分') + '</small>';
   return '';
@@ -188,11 +257,23 @@ function skullSoloRounds(game, editable = false) {
   }).join('');
   return '<ol class="sco-round-list" role="list" aria-label="记分记录">' + rows + '</ol>';
 }
+function mahjongSettlement(game) {
+  const payments = settlementTransfers(gameTotals(game));
+  const list = payments === null ? '<p>累计分数有误，请核对得分明细。</p>' :
+    payments.length === 0 ? '<p>四家净分均为 0，无需收付。</p>' :
+    payments.map(({from, to, amount}) =>
+      '<div class="mj-payment"><span>' + esc(game.players[from]) + '</span><span role="img" aria-label="付给">' + icon('arrow', 17) + '</span>' +
+      '<span>' + esc(game.players[to]) + '</span><b>' + amount + ' 分</b></div>'
+    ).join('');
+  return '<section class="mj-settlement"><h3>结算清单</h3>' + list + '</section>';
+}
 function ledger(game) {
   const rounds = game.sheet.rounds;
   if (game.skullScoring === 'solo' && rounds.length) return skullSoloRounds(game, true);
   const totals = game.players.map(() => 0);
-  return formTitle('得分明细', rounds.length + ' 笔记录') + (rounds.length ? rounds.map((round, i) => {
+  const mahjong = game.mode === 'mahjong';
+  const settlement = mahjong && game.status === 'finished' && rounds.length ? mahjongSettlement(game) : '';
+  return settlement + formTitle('得分明细', rounds.length + (mahjong ? ' 局' : ' 笔记录')) + (rounds.length ? rounds.map((round, i) => {
     round.scores.forEach((n, player) => { totals[player] += n || 0; });
     return roundDetails(game, round, i, totals, i === rounds.length - 1);
   }).reverse().join('') : '<div class="empty-panel"><span class="empty-ico">' + tableArt('book') + candyOrbit(4, 0) + '</span><p>还没有得分记录</p></div>');
@@ -200,36 +281,22 @@ function ledger(game) {
 function draftFromRound(game, round) {
   if (game.mode === 'mahjong') {
     const copy = transfer => ({ from: [...transfer.from], to: transfer.to, amount: String(transfer.amount) });
-    return { ...(round.to === null ? blankTransfer() : copy(round)), gangs: (round.gangs || []).map(copy) };
+    const draft = { ...(round.to == null ? blankTransfer() : copy(round)), gangs: (round.gangs || []).map(copy) };
+    if (round.draw) draft.draw = true;
+    if (round.extraWins?.length) draft.extraWins = round.extraWins.map(w => ({ to: w.to, amount: String(w.amount) }));
+    return draft;
   }
   if (game.mode === 'skull') return { scores: [...round.scores] };
   return { item: round.item, amounts: round.scores.map(n => n === null ? '' : String(Math.abs(n))), signs: round.scores.map(n => n < 0 ? -1 : 1) };
 }
 function draftChanged(game) {
   const d = game.sheet.draft;
-  if (game.mode === 'mahjong') return hasTransfer(d) || !!d.gangs?.length;
+  if (game.mode === 'mahjong') return !!d.draw || hasMahjongWin(d) || !!d.gangs?.length;
   if (game.mode === 'custom') return d.amounts.some(n => n !== '');
   return false;
 }
 function parseRound(game, d) {
-  if (game.mode === 'mahjong') {
-    const gangs = d.gangs || [];
-    const recordWin = hasTransfer(d);
-    if (!recordWin && !gangs.length) throw Error('请填写胡牌分或添加杠分。');
-    const scores = game.players.map(() => 0);
-    const record = (transfer, index) => {
-      const label = transferLabel(index) + '，';
-      if (transfer.to === null) throw Error(label + '请选择一位收分玩家。');
-      if (!transfer.from.length) throw Error(label + '请至少选择一位付分玩家。');
-      const points = mahjongScores(game, transfer);
-      if (!points) throw Error(label + '请输入有效的每人支付分数，至少 1 分。');
-      points.forEach((score, i) => { scores[i] += score; });
-      if (!scores.every(Number.isSafeInteger)) throw Error('本局分数超出可记录范围。');
-      return { from: [...transfer.from], to: transfer.to, amount: Number(transfer.amount) };
-    };
-    const win = recordWin ? record(d, -1) : { from: [], to: null, amount: 0 };
-    return { ...win, gangs: gangs.map(record), scores };
-  }
+  if (game.mode === 'mahjong') return parseMahjongRound(game, d);
   if (game.mode === 'skull') {
     // Earlier drafts used null for untouched scores.
     const scores = game.players.map((_, i) => d.scores[i] ?? 0);
@@ -263,6 +330,27 @@ export function renderGame(root, game, ctx) {
   let confirming = false;
   let receiverClick = null;
   const save = () => ctx.save(game);
+  function endActions() {
+    const mahjong = game.mode === 'mahjong';
+    if (!confirming) {
+      const editLast = mahjong && state.panel !== 'history' && state.rounds.length
+        ? action(icon('edit', 15) + '修改上局', 'edit', 'data-i="' + (state.rounds.length - 1) + '"', 'sco-link') : '';
+      return editLast + action('结束对局', 'finish', '', 'sco-end-button');
+    }
+    const dirty = draftChanged(game);
+    const offerSave = mahjong && dirty;
+    const prompt = !dirty ? '结算后仍可在明细中修改已保存的分数。' : offerSave
+      ? '本局还没保存。是否把这局计入最终得分？' : '当前有尚未提交的记分。你可以返回保存，或舍弃这笔草稿并结算。';
+    return '<div class="sco-end-confirm"><b>结束这场对局？</b><p>' + prompt + '</p><div class="sco-actions">' +
+      action('继续记分', 'no-finish') + action(dirty ? '舍弃草稿并结算' : '确认结算', 'yes-finish', '', offerSave ? 'sco-button' : 'sco-primary') +
+      (offerSave ? action('保存并结算', 'commit-finish', '', 'sco-primary') : '') + '</div></div>';
+  }
+  function cancelConfirmation() {
+    if (!confirming) return;
+    confirming = false;
+    const end = root.querySelector('.sco-end');
+    if (end) end.innerHTML = endActions();
+  }
   function repaint() {
     receiverClick = null;
     const finished = game.status === 'finished';
@@ -286,10 +374,7 @@ export function renderGame(root, game, ctx) {
         action(icon('list', 16) + '得分明细', 'panel-history', 'aria-pressed="' + showLedger + '"', showLedger ? 'is-active' : '') + '</div>' : '') +
       '<section class="sco-card sco-editor">' + panel + '<div class="sco-error" role="alert" ' + (issue ? '' : 'hidden') + '>' + esc(issue) + '</div></section>' +
       (showSoloRounds ? '<div class="sco-card sco-rounds">' + skullSoloRounds(game) + '</div>' : '') +
-      (canFinish ? '<div class="sco-end">' + (confirming ? '<div class="sco-end-confirm"><b>结束这场对局？</b><p>' +
-        (draftChanged(game) ? '当前有尚未提交的记分。你可以返回保存，或舍弃这笔草稿并结算。' : '结算后仍可在明细中修改已保存的分数。') +
-        '</p><div class="sco-actions">' + action('继续记分', 'no-finish') + action(draftChanged(game) ? '舍弃草稿并结算' : '确认结算', 'yes-finish', '', 'sco-primary') +
-        '</div></div>' : action('结束对局', 'finish', '', 'sco-end-button')) + '</div>' : '') + '</div>' +
+      (canFinish ? '<div class="sco-end">' + endActions() + '</div>' : '') + '</div>' +
       (solo ? '' : '<aside class="sco-card sco-totals">' + formTitle(finished ? '最终排名' : '累计得分', icon('award', 30)) +
         '<div data-rankings>' + scoreList(game) + '</div></aside>') + '</div></div>';
     const board = root.querySelector('.sco-board');
@@ -350,19 +435,37 @@ export function renderGame(root, game, ctx) {
     field.focus();
     field.select();
   }
-  function redrawAndSave() { save(); repaint(); }
+  function redrawAndSave() {
+    const saved = save();
+    repaint();
+    return saved;
+  }
   function activeDraft() { return state.editing ? state.editing.draft : state.draft; }
-  function alertIssue(message) {
+  function alertIssue(message, problem) {
     issue = message;
     const box = root.querySelector('.sco-error');
+    const section = problem && root.querySelector('[data-transfer="' + problem.transfer + '"]');
+    if (section) {
+      const selector = { to: '[data-act="receiver"]:enabled', from: '[data-act="payer"]:enabled', amount: 'input' }[problem.field];
+      const field = section.querySelector(selector);
+      section.append(box);
+      field?.setAttribute('aria-invalid', 'true');
+      field?.focus({preventScroll:true});
+    }
     box.textContent = message;
     box.hidden = false;
-    box.scrollIntoView?.({ block: 'nearest' });
+    (section || box).scrollIntoView?.({ block: 'nearest' });
   }
   function clearIssue() {
+    if (!issue) return;
     issue = '';
     const box = root.querySelector('.sco-error');
-    if (box) { box.textContent = ''; box.hidden = true; }
+    if (box) {
+      box.textContent = '';
+      box.hidden = true;
+      root.querySelector('.sco-editor').append(box);
+    }
+    root.querySelector('[aria-invalid="true"]')?.removeAttribute('aria-invalid');
   }
   function finish() {
     game.status = 'finished';
@@ -372,7 +475,8 @@ export function renderGame(root, game, ctx) {
     confirming = false;
   }
   function afterChange(message) {
-    redrawAndSave();
+    const saved = redrawAndSave();
+    if (saved === false) return;
     root.querySelector('.sco-board').classList.add('sco-updated');
     if (message) ctx.notify?.(message);
   }
@@ -383,6 +487,7 @@ export function renderGame(root, game, ctx) {
     const i = Number(b.dataset.i);
     const d = activeDraft();
     clearIssue();
+    if (!b.closest('.sco-end-confirm')) cancelConfirmation();
     if (act === 'rename') { editName(i, b); return; }
     if (act === 'first-player') { ctx.pickFirst(game.id); return; }
     if (act === 'panel-entry' || act === 'panel-history') {
@@ -392,17 +497,44 @@ export function renderGame(root, game, ctx) {
       if (event.detail > 1) return;
       const transfer = activeTransfer(d, b);
       receiverClick = event.detail === 1 ? { button: b, to: transfer.to, from: transfer.from } : null;
-      transfer.to = i;
-      transfer.from = transfer.from.filter(id => id !== i);
+      selectReceiver(game, transfer, i);
       updateReceiver(b, transfer);
       return;
     } else if (act === 'payer') {
       const transfer = activeTransfer(d, b);
       if (i === transfer.to) return;
-      transfer.from = transfer.from.includes(i) ? transfer.from.filter(id => id !== i) : [...transfer.from, i];
+      delete transfer.allPay;
+      if (transfer === d && d.extraWins?.length) transfer.from = [i];
+      else transfer.from = transfer.from.includes(i) ? transfer.from.filter(id => id !== i) : [...transfer.from, i];
     } else if (act === 'all-payers') {
       const transfer = activeTransfer(d, b);
-      transfer.from = game.players.map((_, idx) => idx).filter(idx => idx !== transfer.to);
+      transfer.allPay = !everyonePays(game, transfer);
+      transfer.from = transfer.allPay ? otherSeats(game, transfer.to) : [];
+    } else if (act === 'draw') {
+      d.draw = !d.draw;
+    } else if (act === 'quick-amount') {
+      const section = b.closest('[data-transfer]');
+      const transfer = activeTransfer(d, b);
+      const amount = Number(transfer.amount) + i;
+      if (!Number.isSafeInteger(amount)) {
+        alertIssue('分数过大，已保留原分数。', {transfer: Number(section.dataset.transfer), field: 'amount'});
+        return;
+      }
+      transfer.amount = String(amount);
+      section.querySelector('input').value = transfer.amount;
+      refreshAmounts(section, d);
+      save();
+      return;
+    } else if (act === 'add-win') {
+      (d.extraWins ??= []).push({ to: null, amount: d.amount });
+      redrawAndSave();
+      root.querySelector('[data-transfer="' + (-1 - d.extraWins.length) + '"] [data-act="receiver"]:enabled')?.focus();
+      return;
+    } else if (act === 'remove-win') {
+      d.extraWins.splice(i, 1);
+      redrawAndSave();
+      root.querySelector('[data-act="add-win"]')?.focus();
+      return;
     } else if (act === 'add-gang') {
       (d.gangs ??= []).push(blankTransfer());
       redrawAndSave();
@@ -439,23 +571,37 @@ export function renderGame(root, game, ctx) {
       d.signs[i] *= -1;
     } else if (act === 'edit') {
       state.editing = { index: i, draft: draftFromRound(game, state.rounds[i]) };
+      if (game.mode === 'mahjong') {
+        state.editing.returnToEntry = game.status !== 'finished' && state.panel !== 'history';
+        redrawAndSave();
+        root.querySelector('.sco-editor').scrollIntoView?.({block: 'start'});
+        return;
+      }
     } else if (act === 'cancel-edit') {
+      state.panel = state.editing.returnToEntry ? 'entry' : 'history';
       delete state.editing;
-      state.panel = 'history';
-    } else if (act === 'commit') {
+    } else if (act === 'commit' || act === 'commit-finish') {
       let round;
-      try { round = parseRound(game, d); } catch (err) { alertIssue(err.message); return; }
+      try { round = parseRound(game, d); } catch (err) {
+        if (act === 'commit-finish') {
+          confirming = false;
+          state.panel = 'entry';
+          repaint();
+        }
+        alertIssue(err.message, err);
+        return;
+      }
       if (state.editing) {
         state.rounds[state.editing.index] = round;
+        state.panel = state.editing.returnToEntry ? 'entry' : 'history';
         delete state.editing;
-        state.panel = 'history';
         afterChange('修改已保存，累计得分已更新'); return;
       }
       if (game.status === 'finished' || (game.mode === 'skull' && state.rounds.length >= 9)) return;
       state.rounds.push(round);
       state.draft = blankDraft(game);
-      if (game.mode === 'skull' && state.rounds.length === 9) finish();
-      afterChange(game.status === 'finished' ? '九轮已完成，对局已结算' : '得分已保存');
+      if (act === 'commit-finish' || (game.mode === 'skull' && state.rounds.length === 9)) finish();
+      afterChange(act === 'commit-finish' ? '本局已保存，对局已结算' : game.status === 'finished' ? '九轮已完成，对局已结算' : '得分已保存');
       return;
     } else if (act === 'finish') {
       confirming = true; repaint(); return;
@@ -470,16 +616,34 @@ export function renderGame(root, game, ctx) {
     redrawAndSave();
     root.querySelectorAll(selector)[position]?.focus({preventScroll:true});
   }
+  function refreshAmounts(section, draft) {
+    const index = Number(section.dataset.transfer);
+    section.querySelector('[data-preview]').innerHTML = mahjongPreview(game, draft, index);
+    root.querySelector('.mj-summary').innerHTML = mahjongSummary(game, draft);
+  }
   function updateReceiver(button, transfer) {
+    const draft = activeDraft();
     const section = button.closest('[data-transfer]');
-    // Keep the receiver buttons mounted so a second click reaches the same label.
+    const index = Number(section.dataset.transfer);
+    // Leave the receiver buttons mounted, so double-click can still rename a player.
     section.querySelectorAll('[data-act="receiver"]').forEach(pick => {
       const selected = Number(pick.dataset.i) === transfer.to;
       pick.setAttribute('aria-pressed', String(selected));
       pick.classList.toggle('is-selected', selected);
     });
-    section.querySelector('[data-payers]').outerHTML = mahjongPayers(game, transfer);
-    section.querySelector('[data-preview]').innerHTML = mahjongPreview(game, transfer);
+    if (index < 0) {
+      root.querySelectorAll('[data-transfer^="-"] [data-act="receiver"]').forEach(pick => {
+        const target = Number(pick.closest('[data-transfer]').dataset.transfer);
+        pick.disabled = blockedWinner(draft, target, Number(pick.dataset.i));
+      });
+      root.querySelector('.mj-multi').innerHTML = addWinButton(game, draft);
+    }
+    const payerIndex = index < 0 ? -1 : index;
+    const panel = root.querySelector('[data-transfer="' + payerIndex + '"]');
+    panel.querySelector('[data-payers]').outerHTML = mahjongPayers(game, draft, payerIndex);
+    const all = panel.querySelector('[data-act="all-payers"]');
+    if (all) all.setAttribute('aria-pressed', String(everyonePays(game, transferAt(draft, payerIndex))));
+    refreshAmounts(section, draft);
     save();
   }
   function editReceiver(event) {
@@ -489,7 +653,7 @@ export function renderGame(root, game, ctx) {
     if (event.type === 'dblclick' && receiverClick?.button === button) {
       const transfer = activeTransfer(activeDraft(), button);
       transfer.to = receiverClick.to;
-      transfer.from = receiverClick.from;
+      if (receiverClick.from) transfer.from = receiverClick.from;
       updateReceiver(button, transfer);
     }
     receiverClick = null;
@@ -497,11 +661,12 @@ export function renderGame(root, game, ctx) {
   }
   function activeTransfer(draft, field) {
     const index = Number(field.closest('[data-transfer]').dataset.transfer);
-    return index < 0 ? draft : draft.gangs[index];
+    return transferAt(draft, index);
   }
   function input(event) {
     const field = event.target;
     if (!field.matches('input[data-field]')) return;
+    cancelConfirmation();
     const key = field.dataset.field;
     const i = Number(field.dataset.i);
     const d = activeDraft();
@@ -512,7 +677,7 @@ export function renderGame(root, game, ctx) {
     if (!valid || (original !== '' && original !== '-' && original !== '+' && !Number.isSafeInteger(Number(original)))) {
       const stored = key === 'amount' ? transfer.amount : d.amounts[i];
       field.value = stored ?? '';
-      alertIssue('请输入有效的整数分数。');
+      alertIssue('请输入有效的整数分数。', transfer && {transfer: Number(field.closest('[data-transfer]').dataset.transfer), field: 'amount'});
       return;
     }
     clearIssue();
@@ -520,7 +685,7 @@ export function renderGame(root, game, ctx) {
     field.value = raw;
     if (key === 'amount') {
       transfer.amount = raw;
-      field.closest('[data-transfer]').querySelector('[data-preview]').innerHTML = mahjongPreview(game, transfer);
+      refreshAmounts(field.closest('[data-transfer]'), d);
     } else if (key === 'custom') {
       if (/^[-+]/.test(original)) {
         d.signs[i] = original[0] === '-' ? -1 : 1;

@@ -1,5 +1,5 @@
-import { createMerge, moveMerge, canMove } from './merge-rules.js?v=1.10.2';
-import { createPlayBar, glyph, directionKey, onSwipe } from './arcade.js?v=1.10.2';
+import { createMerge, moveMerge, canMove } from './merge-rules.js?v=1.10.5';
+import { createPlayBar, glyph, directionKey, onSwipe } from './arcade.js?v=1.10.5';
 
 const saveKey = 'tongzhuo.merge.round.v1';
 

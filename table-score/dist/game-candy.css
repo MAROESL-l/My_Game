@@ -212,3 +212,80 @@
   65% { opacity: 1; transform: translateY(-.4rem) scale(1) rotate(2deg); }
   100% { opacity: 0; transform: translateY(1.6rem) scale(1.15) rotate(12deg); }
 }
+
+/* Mahjong transfers, live scores and final payments */
+[data-mode="mahjong"] .sco-transfer { row-gap: .75rem; padding-bottom: .85rem; }
+[data-mode="mahjong"] .sco-transfer-title, .mj-options {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .45rem;
+}
+.mj-options { margin-inline-start: auto; }
+.sco-board .mj-chip {
+  min-width: 0; min-height: 2.4rem; padding: .3rem .7rem;
+  border: 1px solid var(--sugar); border-radius: .85rem;
+  color: var(--edge); background: var(--cream); box-shadow: 0 2px var(--sugar);
+  font-size: .92rem; font-weight: 750; overflow-wrap: anywhere; touch-action: manipulation;
+}
+.sco-board .mj-chip[aria-pressed="true"] {
+  background: var(--flavor); border-color: var(--flavor); color: white; box-shadow: 0 2px var(--edge);
+}
+.mj-options .mj-chip:not([aria-pressed]) {
+  color: #a43c57; background: #fff5f6; border-color: #f2ccd4; box-shadow: none;
+}
+.sco-board .mj-chip:disabled { opacity: .55; box-shadow: none; }
+.mj-extra fieldset, .mj-amount, .mj-draw-note, [data-mode="mahjong"] .sco-transfer .sco-preview {
+  grid-column: 1 / -1; min-width: 0;
+}
+.mj-amount, .mj-amount .sco-field {
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; gap: .55rem;
+}
+.mj-amount .sco-field { grid-template-columns: auto minmax(0, 1fr); }
+.mj-amount .sco-amount { min-width: 0; gap: .35rem; }
+.sco-transfer .mj-amount .sco-amount input {
+  width: 100%; min-height: 2.65rem; padding: .45rem; text-align: center; font-weight: 800;
+}
+.mj-values, .mj-net { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; }
+.mj-values { grid-auto-flow: column; grid-auto-columns: minmax(0, 1.45fr); }
+.mj-values .mj-chip { padding-inline: .1rem; font-size: 1rem; font-variant-numeric: tabular-nums; }
+.mj-values .mj-chip:active { background: var(--flavor); color: white; box-shadow: 0 1px var(--edge); }
+@container (min-width: 23rem) {
+  .mj-amount { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .8rem; }
+}
+@container (max-width: 39rem) {
+  .mj-amount:has(.mj-values > :nth-child(5)) { grid-template-columns: minmax(0, 1fr); }
+}
+.mj-draw-note, .mj-settlement p { color: var(--edge); font-size: .92rem; line-height: 1.55; }
+.mj-multi { display: flex; justify-content: center; }
+.mj-multi:empty { display: none; }
+.mj-multi .sco-link { padding-inline: 1rem; }
+[data-mode="mahjong"] :is(.sco-editor, .sco-transfer) { scroll-margin-block: 5.5rem 1rem; }
+.sco-transfer .sco-error { grid-column: 1 / -1; margin: 0; }
+.sco-transfer [aria-invalid="true"] { outline: 2px solid #ab3155; outline-offset: 2px; }
+[data-mode="mahjong"] .sco-end {
+  display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap;
+}
+[data-mode="mahjong"] .sco-end-confirm { width: 100%; }
+[data-mode="mahjong"] .sco-end-confirm button { flex: 1 0 auto; min-width: 6rem; }
+.mj-summary, .mj-settlement {
+  padding: .75rem; border: 1px solid var(--sugar); border-radius: 1rem;
+  background: var(--cream); color: var(--edge); overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
+}
+.mj-summary { margin-top: .8rem; }
+.mj-summary:empty { display: none; }
+.mj-settlement { margin-bottom: 1rem; }
+.sco-board :is(.mj-summary, .mj-settlement) h3 { margin-bottom: .45rem; font-size: 1rem; }
+.mj-net > span {
+  display: grid; grid-template-rows: 1fr auto; gap: .1rem; padding: .35rem .12rem;
+  background: white; border-radius: .65rem; font-size: .85rem; text-align: center;
+}
+.mj-net b { font-size: 1.08rem; }
+.mj-payment {
+  display: grid; align-items: center; gap: .4rem;
+  grid-template-columns: minmax(0, 1fr) 1.1rem minmax(0, 1fr) minmax(0, .9fr);
+  padding-block: .45rem; font-size: .95rem;
+}
+.mj-payment + .mj-payment { border-top: 1px dashed var(--sugar); }
+.mj-payment svg { width: 1.1rem; height: 1.1rem; color: var(--flavor); }
+.mj-payment b { text-align: end; color: var(--flavor); }
+@media (prefers-reduced-motion: no-preference) {
+  .sco-board .mj-chip { transition: translate .14s, box-shadow .14s, background-color .16s, color .16s; }
+}

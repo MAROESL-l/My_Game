@@ -1,4 +1,4 @@
-import { candyPiece, tableArt } from './candy.js?v=1.10.2';
+import { candyPiece, tableArt } from './candy.js?v=1.10.5';
 
 const paths = {
   left: 'M20 12H4m7-7-7 7 7 7',

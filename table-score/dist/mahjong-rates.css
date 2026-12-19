@@ -1,0 +1,163 @@
+/* Keep the reference next to Back even while a room status is visible. */
+.page-top:has(#mahjong-rates-button:not([hidden])) {
+  display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: .7rem;
+}
+.page-top:has(#mahjong-rates-button:not([hidden])) .room-bar { margin-inline-start: auto; }
+#mahjong-rates-button:not([hidden]) {
+  display: inline-flex; align-items: center; gap: .4rem; min-height: var(--back-size, 2.75rem);
+  padding: .32rem 1rem .32rem .65rem; border-radius: 2rem;
+  background: linear-gradient(#fffefa, #effcf5); color: #175e4a;
+  border: 1px solid #a8d9c0; box-shadow: 0 3px #a7d8bf;
+  font-weight: 800; touch-action: manipulation;
+}
+#mahjong-rates-button:active { translate: 0 2px; box-shadow: 0 1px #a7d8bf; }
+html:has(#mahjong-rates[open]) { overflow: hidden; }
+#mahjong-rates {
+  --jade: #1b7059;
+  --pad: clamp(.85rem, 4vw, 1.4rem);
+  --rim: #cce6d9;
+  width: min(35rem, calc(100% - 1.5rem));
+  max-width: none; height: min(45rem, 86vh); height: min(45rem, 86dvh);
+  max-height: calc(100% - 1.5rem); padding: 0; margin: auto; overflow: hidden;
+  border: 1px solid #fff; border-radius: 1.55rem;
+  background: repeating-linear-gradient(120deg,#78d1ae 0 10px,#e3fff3 10px 20px) top / 100% 6px no-repeat,
+              linear-gradient(155deg,#ecfff4,transparent 16rem), #fffcf7;
+  box-shadow: 0 5px 0 #b3d9c6, 0 18px 64px #35172640; color: var(--ink);
+}
+#mahjong-rates[open] { display: flex; flex-direction: column; }
+#mahjong-rates [hidden] { display: none; }
+#mahjong-rates::backdrop { background: #29172573; backdrop-filter: blur(3px); }
+#mahjong-rates :is(h2, h3, p) { margin: 0; }
+#mahjong-rates button { border: 0; background: transparent; color: var(--jade); font-weight: 750; touch-action: manipulation; }
+#mahjong-rates button:active { translate: 0 1px; }
+#mahjong-rates :is(button, summary, input):focus-visible { outline-color: var(--jade); outline-offset: 1px; }
+#mahjong-rates > header {
+  display: flex; align-items: center; gap: .55rem; flex: none;
+  padding: 1rem var(--pad) .2rem;
+}
+.mj-rate-emblem { width: 2.9rem; flex: none; overflow: visible; transform-origin: 50% 80%; }
+#mj-rate-title { font-size: clamp(1.2rem, 5.5vw, 1.45rem); letter-spacing: -.025em; font-weight: 850; }
+#mahjong-rates .mj-rate-edit { margin-inline-start: auto; padding: .3rem; min-height: 42px; font-size: .91rem; }
+#mahjong-rates .mj-rate-close {
+  display: grid; place-items: center; flex: none; background: #fffefa;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid var(--rim);
+  box-shadow: 0 2px #cfe8da;
+}
+#mj-rate-title + [hidden] + .mj-rate-close { margin-inline-start: auto; }
+.mj-rate-rules { margin: 0 var(--pad); font-size: .86rem; line-height: 1.55; color: #52635a; }
+.mj-rate-rules summary {
+  display: flex; align-items: center; gap: .3rem; min-height: 2.35rem;
+  list-style: none; cursor: pointer; touch-action: manipulation;
+}
+.mj-rate-rules summary::-webkit-details-marker { display: none; }
+.mj-rate-rules summary b { margin-inline-start: auto; color: var(--jade); }
+.mj-rate-rules summary::after {
+  content: ""; width: .42rem; height: .42rem; margin: 0 .23rem .18rem .08rem;
+  border: solid var(--jade); border-width: 0 1.8px 1.8px 0; rotate: 45deg;
+}
+.mj-rate-rules[open] summary::after { rotate: 225deg; margin-block: .2rem 0; }
+.mj-rate-rules > div {
+  background: #e3f6ec; border-radius: .85rem; padding: .65rem .85rem;
+  max-height: 24dvh; overflow: auto; overscroll-behavior: contain;
+}
+#mahjong-rates .mj-rate-rules p + p { margin-top: .4rem; }
+.mj-rate-groups {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .2rem; padding: .2rem; margin: .3rem var(--pad) .65rem;
+  background: #e1f2e8; border-radius: 1rem;
+}
+#mahjong-rates .mj-rate-groups button {
+  padding: .4rem .05rem; min-height: 2.4rem; border-radius: .8rem; font-size: .94rem;
+}
+#mahjong-rates .mj-rate-groups button[aria-pressed="true"] {
+  background: var(--jade); color: white; box-shadow: 0 2px #104835;
+}
+.mj-rate-list, .mj-rate-fields {
+  min-height: 0; flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: #abd8c6 transparent;
+  padding: .12rem var(--pad) 1rem;
+}
+.mj-rate-list:focus-visible { outline-offset: -3px; outline-color: #8bcbb2; }
+.mj-rate-list article {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center;
+  gap: .24rem .45rem; background: #fff; border: 1px solid var(--rim);
+  box-shadow: 0 2px #dcecde; border-radius: 1.05rem;
+  padding: .78rem clamp(.62rem, 3vw, 1rem) .88rem;
+}
+.mj-rate-list article + article { margin-top: .78rem; }
+.mj-rate-list h3 { font-size: 1.09rem; font-weight: 800; line-height: 1.4; }
+.mj-rate-list h3 small { color: #75616a; font-size: .81rem; font-weight: 600; margin-left: .55rem; white-space: nowrap; }
+.mj-rate-list strong {
+  background: #def8e9; color: #146147; padding: .21rem .75rem; min-width: 4.5rem; text-align: center;
+  border-radius: .82rem; font-size: 1.06rem; line-height: 1.35; font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere; max-width: 9rem;
+}
+.mj-rate-list strong[data-tier="2"] { background: #e1f1ff; color: #235988; }
+.mj-rate-list strong[data-tier="3"] { background: #ffefce; color: #884711; }
+.mj-rate-list strong[data-tier="4"] { background: #ffe6ef; color: #992f58; }
+.mj-rate-list article p { grid-column: 1 / -1; color: #6a5360; font-size: .9rem; line-height: 1.5; }
+.mj-rate-list .mj-hand { display: block; grid-column: 1 / -1; width: 100%; height: auto; margin-top: .32rem; }
+
+#mahjong-rates form { display: flex; flex: 1; flex-direction: column; min-height: 0; }
+#mahjong-rates .mj-rate-note, #mahjong-rates .mj-rate-error {
+  font-size: .9rem; line-height: 1.55; color: #6a5360; padding: .45rem var(--pad) .6rem;
+}
+#mahjong-rates .mj-rate-error { color: #982344; background: #ffe6ed; }
+.mj-rate-fields { padding-bottom: .35rem; }
+.mj-rate-fields label {
+  display: grid; grid-template-columns: 1fr 6rem auto; align-items: center;
+  gap: .55rem; padding: .5rem .15rem; font-weight: 700;
+}
+.mj-rate-fields label + label { border-top: 1px dashed var(--rim); }
+.mj-rate-fields input {
+  min-width: 0; background: white; color: var(--jade); font-size: 1rem;
+  font-variant-numeric: tabular-nums; text-align: center; padding: .45rem .2rem;
+  border-radius: .7rem; border: 1px solid #99cfb5; min-height: 2.6rem;
+}
+#mahjong-rates footer { display: flex; gap: .55rem; padding: .8rem var(--pad) 1rem; border-top: 1px solid var(--rim); }
+#mahjong-rates footer button { min-height: 2.75rem; border-radius: .85rem; padding: .45rem .7rem; font-size: .93rem; }
+#mahjong-rates .mj-rate-reset { margin-right: auto; padding-inline: 0; color: #795467; }
+#mahjong-rates .mj-rate-cancel { background: #e1f2e8; }
+#mahjong-rates button[type="submit"] { background: var(--jade); color: #fff; box-shadow: 0 3px #104835; }
+
+@media (max-width: 365px) {
+  #mahjong-rates { --pad: .7rem; }
+  #mahjong-rates > header { gap: .3rem; }
+  #mahjong-rates .mj-rate-emblem { width: 2.2rem; }
+  #mahjong-rates footer { gap: .3rem; }
+  #mahjong-rates footer button { padding-inline: .45rem; }
+  .mj-rate-list h3 small { margin-left: .3rem; }
+}
+@media (max-height: 500px) {
+  #mahjong-rates { height: 94dvh; overflow: auto; }
+  #mahjong-rates > header { padding-top: .58rem; }
+  #mahjong-rates .mj-rate-emblem { width: 2rem; }
+  .mj-rate-list, #mahjong-rates form { flex: 1 0 8rem; }
+  .mj-rate-fields { min-height: 4rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #mahjong-rates[open] { animation: mj-rate-arrive .37s cubic-bezier(.2,.75,.23,1) both; }
+  #mahjong-rates[open]::backdrop { animation: mj-rate-shade .24s ease-out both; }
+  #mahjong-rates[open] .mj-rate-emblem { animation: mj-rate-flip .55s .08s ease-out backwards; }
+  .mj-rate-spark { transform-box: fill-box; transform-origin: center; animation: mj-rate-glint .54s .32s ease-out backwards; }
+  .mj-rate-list article { animation: mj-rate-deal .28s calc(.04s * var(--slot)) ease-out backwards; }
+  .mj-rate-rules summary::after { transition: rotate .2s; }
+  #mahjong-rates-button svg { transition: transform .22s var(--bounce); }
+  #mahjong-rates-button:hover svg { transform: translateY(-2px) rotate(-9deg); }
+}
+@keyframes mj-rate-arrive {
+  0% { opacity: 0; transform: translateY(2.5rem) scale(.93); }
+  70% { opacity: 1; transform: translateY(-.24rem) scale(1.008); }
+  100% { transform: none; }
+}
+@keyframes mj-rate-shade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mj-rate-flip {
+  0% { transform: rotate(-26deg) scale(.65); }
+  52% { transform: rotate(9deg) scale(1.1); }
+  80% { transform: rotate(-4deg) scale(1.02); }
+}
+@keyframes mj-rate-glint {
+  0% { opacity: 0; transform: rotate(-65deg) scale(.2); }
+  55% { opacity: 1; transform: rotate(12deg) scale(1.35); }
+}
+@keyframes mj-rate-deal { from { opacity: 0; transform: translateY(.75rem); } }

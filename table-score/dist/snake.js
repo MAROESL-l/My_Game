@@ -1,6 +1,6 @@
-import { SIZE, createSnake, turnSnake, stepSnake } from './snake-rules.js?v=1.10.2';
-import { tableArt } from './candy.js?v=1.10.2';
-import { createPlayBar } from './arcade.js?v=1.10.2';
+import { SIZE, createSnake, turnSnake, stepSnake } from './snake-rules.js?v=1.10.5';
+import { tableArt } from './candy.js?v=1.10.5';
+import { createPlayBar } from './arcade.js?v=1.10.5';
 
 const angles = {right:0, down:90, left:180, up:270};
 const keys = {ArrowUp:'up', ArrowLeft:'left', ArrowDown:'down', ArrowRight:'right', w:'up', a:'left', s:'down', d:'right'};

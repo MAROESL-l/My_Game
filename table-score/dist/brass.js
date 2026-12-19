@@ -1,4 +1,4 @@
-import { candyPiece } from './candy.js?v=1.10.2';
+import { candyPiece } from './candy.js?v=1.10.5';
 const colors = [
   { id: 'white', name: '白', piece: 1 },
   { id: 'red', name: '红', piece: 8 },

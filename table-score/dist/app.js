@@ -1,13 +1,13 @@
-import { initRooms } from './rooms.js?v=1.10.2';
-import { candyOrbit, catalogArt, catalogTrail, tableArt } from './candy.js?v=1.10.2';
-import { renderFirst, renderFirstSettings } from './first.js?v=1.10.2';
-import { renderSetup, renderPlayers } from './setup.js?v=1.10.2';
-import { renderGame, gameProgress } from './game.js?v=1.10.2';
-import { brassPlayers, createBrassState, renderBrassDetails } from './brass.js?v=1.10.2';
-import { bestScore } from './arcade.js?v=1.10.2';
-import { renderSnake } from './snake.js?v=1.10.2';
-import { renderMerge } from './merge.js?v=1.10.2';
-import { renderDrops } from './drops.js?v=1.10.2';
+import { initRooms } from './rooms.js?v=1.10.5';
+import { candyOrbit, catalogArt, catalogTrail, tableArt } from './candy.js?v=1.10.5';
+import { renderFirst, renderFirstSettings } from './first.js?v=1.10.5';
+import { renderSetup, renderPlayers } from './setup.js?v=1.10.5';
+import { renderGame, gameProgress } from './game.js?v=1.10.5';
+import { brassPlayers, createBrassState, renderBrassDetails } from './brass.js?v=1.10.5';
+import { bestScore } from './arcade.js?v=1.10.5';
+import { renderSnake } from './snake.js?v=1.10.5';
+import { renderMerge } from './merge.js?v=1.10.5';
+import { renderDrops } from './drops.js?v=1.10.5';
 
 const MODES = {
   mahjong: ['麻将', '多人收付，按局结算'],
@@ -191,10 +191,20 @@ function enterView(element) {
 const siteHeader = document.querySelector('.appbar');
 const pageTop = document.querySelector('.page-top');
 const pageBack = document.querySelector('#page-back');
+const ratesButton = document.querySelector('#mahjong-rates-button');
+ratesButton.addEventListener('click', async () => {
+  try {
+    const { showMahjongRates } = await import('./mahjong-rates.js?v=1.10.5');
+    if (!ratesButton.hidden) showMahjongRates();
+  } catch {
+    notify('倍率表暂时无法打开，请刷新后再试。', previousRoute);
+  }
+});
 let previousRoute;
 let leavePage;
 function navigate({scroll=true} = {}) {
   const route = location.hash.slice(1) || '/';
+  if (route !== previousRoute) document.querySelector('#mahjong-rates[open]')?.close();
   // Scorebook updates from another tab should not interrupt a mini-game.
   if (leavePage && route === previousRoute) return;
   leavePage?.();
@@ -208,6 +218,7 @@ function navigate({scroll=true} = {}) {
     return;
   }
   const game = (page === 'game' || page === 'first') ? data.games.find(g => g.id === id) : undefined;
+  ratesButton.hidden = page !== 'game' || game?.mode !== 'mahjong';
   if (page === 'setup' && id === 'mahjong') {
     const board = createGame({
       mode: 'mahjong',

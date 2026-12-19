@@ -1,6 +1,6 @@
-import { COLS, ROWS, createDrops, moveDrop, rotateDrop, dropDistance, lockDrop } from './drops-rules.js?v=1.10.2';
-import { createPlayBar, directionKey, glyph, onSwipe } from './arcade.js?v=1.10.2';
-import { tableArt } from './candy.js?v=1.10.2';
+import { COLS, ROWS, createDrops, moveDrop, rotateDrop, dropDistance, lockDrop } from './drops-rules.js?v=1.10.5';
+import { createPlayBar, directionKey, glyph, onSwipe } from './arcade.js?v=1.10.5';
+import { tableArt } from './candy.js?v=1.10.5';
 
 const labels = {ready:'开始游戏', playing:'暂停游戏', paused:'继续游戏', ended:'再来一局'};
 const controls = [

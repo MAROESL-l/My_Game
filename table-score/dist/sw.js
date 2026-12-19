@@ -9,17 +9,19 @@ if (localPreview) {
     })());
   });
 } else {
-  const CACHE = 'tongzhuo-shell-1.10.2';
+  const CACHE = 'tongzhuo-shell-1.10.5';
   const files = [
-    './?v=1.10.2', 'style.css?v=1.10.2', 'setup.css?v=1.10.2', 'game.css?v=1.10.2', 'first.css?v=1.10.2', 'first.js?v=1.10.2', 'app.js?v=1.10.2', 'rooms.js?v=1.10.2', 'rooms.css?v=1.10.2', 'game.js?v=1.10.2', 'setup.js?v=1.10.2', 'brass.js?v=1.10.2', 'club.css?v=1.10.2', 'score-theme.css?v=1.10.2', 'secondary-theme.css?v=1.10.2', 'candy.js?v=1.10.2', 'game-candy.css?v=1.10.2', 'mark.svg',
-    'snake.css?v=1.10.2', 'snake.js?v=1.10.2', 'snake-rules.js?v=1.10.2', 'art/snake.webp',
-    'arcade.css?v=1.10.2', 'arcade.js?v=1.10.2', 'art/sugar.svg',
-    'merge.js?v=1.10.2', 'merge-rules.js?v=1.10.2', 'art/merge.webp',
-    'drops.js?v=1.10.2', 'drops-rules.js?v=1.10.2', 'art/drops.webp',
+    'mahjong-rates.css?v=1.10.5', 'mahjong-rates.js?v=1.10.5', 'mahjong-tiles.js?v=1.10.5',
+    'mahjong-rules.js?v=1.10.5', 'mahjong-settlement.js?v=1.10.5',
+    './?v=1.10.5', 'style.css?v=1.10.5', 'setup.css?v=1.10.5', 'game.css?v=1.10.5', 'first.css?v=1.10.5', 'first.js?v=1.10.5', 'app.js?v=1.10.5', 'rooms.js?v=1.10.5', 'rooms.css?v=1.10.5', 'game.js?v=1.10.5', 'setup.js?v=1.10.5', 'brass.js?v=1.10.5', 'club.css?v=1.10.5', 'score-theme.css?v=1.10.5', 'secondary-theme.css?v=1.10.5', 'candy.js?v=1.10.5', 'game-candy.css?v=1.10.5', 'mark.svg',
+    'snake.css?v=1.10.5', 'snake.js?v=1.10.5', 'snake-rules.js?v=1.10.5', 'art/snake.webp',
+    'arcade.css?v=1.10.5', 'arcade.js?v=1.10.5', 'art/sugar.svg',
+    'merge.js?v=1.10.5', 'merge-rules.js?v=1.10.5', 'art/merge.webp',
+    'drops.js?v=1.10.5', 'drops-rules.js?v=1.10.5', 'art/drops.webp',
     'art/draw-candy.svg', 'art/table-kit.svg', 'art/hero.webp', 'art/mahjong.webp', 'art/skull.webp', 'art/brass.webp', 'art/custom.webp'
   ];
   const assetUrls = new Set(files.map(path => new URL(path, self.registration.scope).href));
-  const home = new URL('./?v=1.10.2', self.registration.scope).href;
+  const home = new URL('./?v=1.10.5', self.registration.scope).href;
   self.addEventListener('install', event => {
     event.waitUntil((async () => {
       const cache = await caches.open(CACHE);

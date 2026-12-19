@@ -1,5 +1,5 @@
-import {gameProgress, gameTotals} from './game.js?v=1.10.2';
-import {candyPiece, candyOrbit, tableArt} from './candy.js?v=1.10.2';
+import {gameProgress, gameTotals} from './game.js?v=1.10.5';
+import {candyPiece, candyOrbit, tableArt} from './candy.js?v=1.10.5';
 
 function roomArt() {
   return `<div class="room-art" aria-hidden="true"><img src="./art/hero.webp" alt="">${candyOrbit(1, 0)}</div>`;
