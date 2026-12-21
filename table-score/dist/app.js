@@ -1,14 +1,15 @@
-import { initRooms } from './rooms.js?v=1.12.0';
-import { identityModes } from './identity-rules.js?v=1.12.0';
+import { initRooms } from './rooms.js?v=1.16.0';
+import { roomModes } from './room-modes.js?v=1.15.0';
+import { renderSoloDice } from './dice-solo.js?v=1.16.1';
 import { candyOrbit, catalogArt, catalogTrail, tableArt } from './candy.js?v=1.10.5';
 import { renderFirst, renderFirstSettings } from './first.js?v=1.10.5';
-import { renderSetup, renderPlayers } from './setup.js?v=1.10.5';
+import { makeId, renderSetup, renderPlayers } from './setup.js?v=1.13.1';
 import { renderGame, gameProgress } from './game.js?v=1.10.5';
 import { brassPlayers, createBrassState, renderBrassDetails } from './brass.js?v=1.10.5';
-import { bestScore } from './arcade.js?v=1.10.5';
-import { renderSnake } from './snake.js?v=1.10.5';
-import { renderMerge } from './merge.js?v=1.10.5';
-import { renderDrops } from './drops.js?v=1.10.5';
+import { bestScore } from './arcade.js?v=1.13.2';
+import { renderSnake } from './snake.js?v=1.13.2';
+import { renderMerge } from './merge.js?v=1.13.2';
+import { renderDrops } from './drops.js?v=1.13.2';
 
 const MODES = {
   mahjong: ['麻将', '多人收付，按局结算'],
@@ -18,24 +19,24 @@ const MODES = {
 };
 const ACTIVITIES = {
   draw: ['抽取先手', '随机选出先手玩家', '#/first'],
-  killer: [identityModes.killer.title, '5–10 人，随机分身份', '#' + identityModes.killer.path],
-  sgs: [identityModes.sgs.title, '5–10 人，标准身份局', '#' + identityModes.sgs.path],
+  killer: [roomModes.killer.title, '5–10 人，随机分身份', '#' + roomModes.killer.path],
+  dice: [roomModes.dice.title, '单人摇骰或多人联机', '#' + roomModes.dice.path],
+  roles: [roomModes.roles.title, '自定人数和身份张数', '#' + roomModes.roles.path],
+  sgs: [roomModes.sgs.title, '5–10 人，标准身份局', '#' + roomModes.sgs.path],
   snake: ['贪吃蛇', '吃糖果，挑战最高分', '#/games/snake', renderSnake],
   merge: ['软糖 2048', '合并数字，凑出 2048', '#/games/2048', renderMerge],
   drops: ['软糖方块', '拼满一行就能消除', '#/games/blocks', renderDrops]
 };
 const CATALOG = [
   { id:'scores', title:'记分', art:'cards', items:['mahjong', 'skull', 'custom'] },
-  { id:'tools', title:'辅助', art:'wand', items:['brass', 'draw', 'sgs'] },
-  { id:'games', title:'游戏', art:'gamepad', items:['killer', 'snake', 'merge', 'drops'] }
+  { id:'tools', title:'辅助', art:'wand', items:['brass', 'draw', 'sgs', 'roles'] },
+  { id:'games', title:'游戏', art:'gamepad', items:['killer', 'dice', 'snake', 'merge', 'drops'] }
 ];
 const shapes = {
   dice: '<rect x="3" y="3" width="18" height="18" rx="3.5"/><g fill="currentColor" stroke="none"><circle cx="7.5" cy="7.5" r="1.55"/><circle cx="16.5" cy="7.5" r="1.55"/><circle cx="12" cy="12" r="1.55"/><circle cx="7.5" cy="16.5" r="1.55"/><circle cx="16.5" cy="16.5" r="1.55"/></g>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>',
   book: '<path d="M5 5a2 2 0 0 1 2-2h12v18H7a2 2 0 0 1-2-2V5Zm0 13a2 2 0 0 1 2-2h12M9 7h6M9 10h4"/>',
   players: '<circle cx="9" cy="8" r="3.2"/><path d="M2.5 20v-1.5a6.5 6.5 0 0 1 13 0V20M16 4.9a3.2 3.2 0 0 1 0 6.2m1.5 3a5.6 5.6 0 0 1 4 5.4"/>',
-  offline: '<path d="M7 17.5H6a4.5 4.5 0 0 1-.5-9 6.6 6.6 0 0 1 12.7-1.2A5.2 5.2 0 0 1 19 17.5"/><path d="m8.5 15.6 2.7 2.7 5.6-5.7"/>',
-  signal: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5m0 4h.01"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.3 15.3 5 5"/>',
   resume: '<circle cx="12" cy="12" r="9"/><path d="m10.3 8.4 5 3.6-5 3.6z"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>'
@@ -56,8 +57,6 @@ function restore(raw) {
   data.firstPlayer = saved.firstPlayer && Array.isArray(saved.firstPlayer.players) ? saved.firstPlayer : blankData().firstPlayer;
   data.setupDrafts = saved.setupDrafts && typeof saved.setupDrafts === 'object' ? saved.setupDrafts : {};
 }
-let storageFailed = false;
-try { restore(localStorage.getItem(key)); } catch { storageFailed = true; }
 const notice = document.querySelector('#notice');
 let timer, noticeRoute;
 function notify(message, route) {
@@ -67,16 +66,14 @@ function notify(message, route) {
   clearTimeout(timer);
   timer = setTimeout(() => { notice.hidden = true; }, 3500);
 }
+try { restore(localStorage.getItem(key)); } catch { notify('读取本机记录失败。'); }
 const rooms = initRooms({data, root, modes:MODES, groups:CATALOG, esc, notify, go, icon});
 function persist() {
   try {
     localStorage.setItem(key, JSON.stringify(data));
     rooms.publish();
-    if (storageFailed) {storageFailed = false; showOffline();}
     return true;
   } catch {
-    storageFailed = true;
-    showOffline();
     notify('浏览器未能保存这次变更。请保留本页，并检查浏览器存储空间。');
     return false;
   }
@@ -87,7 +84,7 @@ function go(path) {
 }
 function createGame({mode,title,players,items,skullScoring}) {
   const now = Date.now();
-  const game = {id:crypto.randomUUID(), mode, title, players:[...players], items:[...(items || [])], status:'active', createdAt:now, updatedAt:now};
+  const game = {id:makeId(), mode, title, players:[...players], items:[...(items || [])], status:'active', createdAt:now, updatedAt:now};
   if (mode === 'skull') game.skullScoring = skullScoring;
   if (mode === 'brass') game.brass = createBrassState();
   data.games.unshift(game);
@@ -134,10 +131,10 @@ function catalogCard(id, slot) {
   const badge = record ? `<span class="catalog-best" aria-label="最高分 ${record}">${tableArt('star')}${record}</span>` : '';
   const art = id === 'draw' ? tableArt('machine') + candyOrbit(1, 3)
     : `<img class="catalog-scene" src="./art/catalog-${id}.svg" width="180" height="144" alt=""
-        data-still="./art/${identityModes[id]?.image || id + '.webp'}" draggable="false">`;
+        data-still="./art/${roomModes[id]?.image || id + '.webp'}" draggable="false">`;
   return `<a class="catalog-game game-${id}" href="${href}" style="--slot:${slot}">
     <div class="catalog-art">${art}${badge}</div>
-    <div class="catalog-caption"><h3>${name}</h3><p>${description}</p>${icon(play || id === 'killer' ? 'resume' : 'arrow', 17)}</div>
+    <div class="catalog-caption"><h3>${name}</h3><p>${description}</p>${icon(href.startsWith('#/games/') ? 'resume' : 'arrow', 17)}</div>
   </a>`;
 }
 function dashboard() {
@@ -146,10 +143,10 @@ function dashboard() {
   const catalog = CATALOG.map(({id, title, art, items}) => `
     <nav class="catalog-group catalog-${id}" aria-labelledby="catalog-${id}">
       <h2 class="catalog-title" id="catalog-${id}">${catalogArt(art)}${title}${catalogTrail(id)}</h2>
-      <div class="club-catalog" style="--columns:${items.length}">${items.map(item => catalogCard(item, slot++)).join('')}</div>
+      <div class="club-catalog">${items.map(item => catalogCard(item, slot++)).join('')}</div>
     </nav>`).join('');
 
-  root.innerHTML = '<div class="club-home"><h1 class="home-title">同桌记分</h1>' + rooms.home() +
+  root.innerHTML = '<div class="club-home"><h1 class="home-title">同桌派对</h1>' + rooms.home() +
     '<div class="catalog-groups">' + catalog + '</div>' +
     '<section class="club-recent"><header><h2>' + catalogArt('book') + '最近对局</h2>' +
     '<a class="section-action" href="#/history">查看全部' + icon('arrow',16) + '</a></header>' +
@@ -201,7 +198,7 @@ function enterView(element) {
 }
 document.querySelector('#scan-room').addEventListener('click', async () => {
   try {
-    const {openScanner} = await import('./scan.js?v=1.12.0');
+    const {openScanner} = await import('./scan.js?v=1.15.0');
     if (!siteHeader.hidden) openScanner(go);
   } catch {
     notify('扫码工具未能加载，请刷新后再试。', previousRoute);
@@ -262,9 +259,14 @@ function navigate({scroll=true} = {}) {
   document.body.classList.toggle('first-settings-view', page === 'first' && !drawPage);
   let title = '记分台';
   let parent = '/';
-  if (identityModes[id]?.path === '/' + page + '/' + id) {
-    title = identityModes[id].title;
-    leavePage = rooms.identityPanel(id, code);
+  if (route === roomModes.dice.path + '/solo') {
+    title = '大话骰 · 单人模式';
+    parent = roomModes.dice.path;
+    leavePage = renderSoloDice(root);
+  }
+  else if (roomModes[id]?.path === '/' + page + '/' + id) {
+    title = roomModes[id].title;
+    leavePage = rooms.gamePanel(id, code);
   }
   else if (page === 'room') { title = '联机房间'; rooms.panel(id); }
   else if (arcade) { title = arcade[0]; leavePage = arcade[3](root, pageTop, title); }
@@ -298,7 +300,7 @@ function navigate({scroll=true} = {}) {
   siteHeader.hidden = detail;
   pageTop.hidden = !detail;
   document.body.classList.toggle('detail-view', detail);
-  document.title = title+' · 同桌记分';
+  document.title = title+' · 同桌派对';
   if (scroll) {
     window.scrollTo(0,0);
     if (detail && !drawPage && page !== 'first' && !game?.brass) enterView(root);
@@ -317,37 +319,4 @@ window.addEventListener('storage', e => {
     try { restore(localStorage.getItem(key)); navigate({scroll:false}); } catch { notify('读取本机记录失败。'); }
   }
 });
-const localPreview = ['localhost','127.0.0.1','[::1]'].includes(location.hostname);
-let cacheState = 'preparing';
-function showOffline() {
-  const badge = document.querySelector('#offline-state');
-  let label, warn = false;
-  if (storageFailed) {label='本机存储不可用'; warn=true;}
-  else if (localPreview) label = '本地预览';
-  else if (cacheState === 'ready') label = navigator.onLine ? '离线可用' : '离线记分中';
-  else if (cacheState === 'failed') {label='离线缓存未就绪';warn=true;}
-  else label='正在缓存';
-  badge.classList.toggle('warn',warn);
-  badge.innerHTML = icon(warn ? 'signal' : 'offline',16) + label;
-}
-async function prepareOffline() {
-  if (!('serviceWorker' in navigator)) {cacheState='failed';showOffline();return;}
-  try {
-    const registration = await navigator.serviceWorker.register('./sw.js');
-    if (registration.active) {cacheState='ready';showOffline();}
-    if (registration.installing) {
-      const installing = registration.installing;
-      installing.addEventListener('statechange', () => {
-        if (installing.state === 'redundant' && !registration.active) {cacheState='failed';showOffline();}
-      });
-    }
-    await navigator.serviceWorker.ready;
-    cacheState='ready';
-  } catch {cacheState='failed';}
-  showOffline();
-}
-window.addEventListener('online', () => {showOffline();if(cacheState==='failed') prepareOffline();});
-window.addEventListener('offline', showOffline);
-showOffline();
 navigate();
-if (!localPreview) prepareOffline();

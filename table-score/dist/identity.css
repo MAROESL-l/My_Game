@@ -218,3 +218,70 @@
   .sgs .k-distribution { grid-template-columns:1fr 1fr; }
   .sgs .k-distribution > div { gap:.38rem; padding:.55rem; }
 }
+
+/* Custom identity rooms */
+.identity.roles {
+  --plum:#155e55; --violet:#14786a; --lilac:#e5f6f1; --rim:#b8e3d9;
+  color:#214c48; box-shadow:0 5px #c4e6dd,0 14px 38px #23544310;
+}
+.roles .k-banner { background:linear-gradient(115deg,#e0faf0,#9ee5da); }
+.roles .k-banner img { object-fit:contain; mask:none; background:none; width:46%; padding:.4rem; }
+.roles .k-banner h1 { font-size:clamp(1.32rem,4vw,2.2rem); color:#104d47; }
+.roles .k-banner p,.roles .k-banner span,.roles .k-tabs button,.roles .k-seats small { color:var(--plum); }
+.roles .k-primary:enabled,.roles a.k-primary {
+  background:linear-gradient(#168676,#0c6a60); border-color:#0a655c;
+  box-shadow:inset 0 1px #70d9c0,0 3px #06483f;
+}
+.roles button:disabled { color:#658b83; background:#eff5f3; border-color:#d9e9e5; }
+.roles input:not([type=radio]) { border-color:#b5d9d1; box-shadow:inset 0 2px #eff6f4; }
+.roles .k-body > .k-entry { grid-column:1/-1; padding:0; }
+.roles .k-entry form:not(:has(.role-editor:enabled)) { width:min(100%,24rem); margin:auto; }
+.role-editor { min-width:0; padding:0; margin:0; border:0; }
+.role-capacity,.role-deck header,.role-settings form > div { display:flex; align-items:center; justify-content:space-between; gap:.6rem; }
+.role-capacity small { font-size:.8rem; font-weight:500; margin-left:.2rem; color:#476e64; }
+.role-deck,.role-rows { display:grid; gap:.66rem; min-width:0; }
+.role-deck { margin-top:1rem; }
+.role-deck header span { font-size:.88rem; color:var(--plum); background:var(--lilac); border-radius:1rem; padding:.32rem .8rem; font-weight:700; }
+.role-line { display:grid; grid-template-columns:minmax(0,1fr) auto auto; align-items:center; gap:.5rem; }
+.roles .role-editor input:not([type=radio]) { margin:0; padding:.62rem .7rem; min-width:0; height:44px; }
+.role-stepper { display:flex; background:var(--lilac); align-items:center; border-radius:.86rem; }
+.roles .role-stepper input[type=number] {
+  appearance:textfield; width:2.4rem; text-align:center; font-weight:760; background:white;
+  border:1px solid var(--rim); padding:.1rem; border-radius:.64rem; height:36px; color:#153f39;
+}
+.role-stepper input::-webkit-inner-spin-button,.role-stepper input::-webkit-outer-spin-button { appearance:none; margin:0; }
+.roles .role-stepper button,.roles .role-remove { background:none; border:0; font-size:1.15rem; padding:0; width:2.38rem; }
+.roles .role-stepper button:disabled,.roles .role-remove:disabled { opacity:.34; }
+.roles .role-remove { color:#9b3c56; width:2rem; }
+.roles .role-add { border:1.5px dashed #6ab1a1; background:#f3fffc; font-size:.95rem; }
+.roles .role-deck p { font-size:.88rem; color:#286c60; }
+.roles .role-deck p.invalid { color:#a22b48; }
+.role-summary { display:grid; gap:.68rem; }
+.role-summary ul { display:flex; flex-wrap:wrap; gap:.45rem; margin:0; padding:0; list-style:none; }
+.role-summary li { padding:.38rem .68rem; background:#fff1da; color:#80441f; border-radius:.78rem; font-size:.875rem; }
+.roles dialog { background:linear-gradient(#e0faf2,#fffdf8); box-shadow:0 5px #b1dfd3; }
+.roles dialog h2 { text-align:center; }
+.roles dialog.role-settings { width:min(27rem,100% - 1.5rem); padding:var(--pad); background:#fffdfc; }
+.roles .role-settings h2 { margin:0; font-size:1.25rem; }
+.roles .role-settings p { margin:0; font-size:.88rem; }
+.roles .role-settings form > div button { flex:1; }
+@media (min-width:721px) {
+  .roles .k-entry form:has(.role-editor:enabled) {
+    display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);
+    align-items:start; grid-template-rows:repeat(4,auto) 1fr; column-gap:var(--pad);
+  }
+  .roles .k-entry .role-editor:enabled { display:contents; }
+  .roles .k-entry .role-deck { grid-column:2; grid-row:1/6; margin:0; padding-left:var(--pad); border-left:2px dashed var(--rim); }
+}
+@media (max-width:720px) {
+  .roles .k-banner { min-height:7.5rem; padding:.9rem; }
+  .roles .k-banner h1 { font-size:clamp(1.12rem,5.4vw,1.55rem); }
+  .roles .k-banner p { font-size:.8rem; }
+}
+@media (max-width:365px) {
+  .role-line { gap:.26rem; }
+  .roles .role-stepper button { width:2rem; }
+  .roles .role-remove { width:1.65rem; }
+  .roles .role-editor input[type=text] { padding-inline:.45rem; }
+  .roles .k-banner p { font-size:.72rem; }
+}

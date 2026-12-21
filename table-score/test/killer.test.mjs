@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {deal, view} from '../killer.mjs';
-import {roleCounts} from '../dist/identity-rules.js';
+import {roleCounts, validateRoles} from '../dist/identity-rules.js';
 
 const names = ['__proto__', 'constructor', 'toString', '🎲', '茶', '0', 'A', 'B', 'C', 'D'];
 
@@ -53,4 +53,42 @@ test('恢复对局后每位玩家只能看到自己的身份，特殊昵称照�
     }
     assert.throws(() => view(restored, '旁观者'), {status:403});
   }
+});
+
+test('自定义身份按设定张数发牌，支持特殊名称、清理空白并隔离私密信息', () => {
+  const roles = [{name:' __proto__ ', count:2, extra:1}, {name:'<侦探>', count:1}, {name:'constructor', count:1}];
+  assert.deepEqual(validateRoles(4, roles)[0], {name:'__proto__', count:2});
+  const seats = names.slice(0, 4);
+  const state = JSON.parse(JSON.stringify(deal(seats, 'roles', roles)));
+  assert.deepEqual(state.players.map(p => p.name), seats);
+  assert.deepEqual(state.players.map(p => p.role).sort(), ['__proto__','__proto__','<侦探>','constructor'].sort());
+  for (const {name, role} of state.players) {
+    assert.deepEqual(view(state, name), {phase:'dealt', role});
+  }
+  assert.throws(() => view(state, '未入座'), {status:403});
+});
+
+test('自定义身份支持 2 至 32 人，允许同一种身份或每人不同身份', () => {
+  for (const size of [2, 32]) {
+    const seats = Array.from({length:size}, (_, i) => '玩家' + i);
+    const same = deal(seats, 'roles', [{name:'村民', count:size}]);
+    assert.equal(same.players.filter(p => p.role === '村民').length, size);
+    const unique = deal(seats, 'roles', seats.map(name => ({name, count:1})));
+    assert.equal(new Set(unique.players.map(p => p.role)).size, size);
+  }
+});
+
+test('自定义身份拒绝无效配置，发牌时也按实际人数核对牌数', () => {
+  const roles = [{name:'村民', count:4}];
+  for (const capacity of [1, 33, 4.5, '4', null]) {
+    assert.throws(() => validateRoles(capacity, roles), {status:400});
+  }
+  for (const invalid of [undefined, {}, [], [null], Array(2), Array(33),
+    [{name:'村民', count:1}, {name:' 村民 ', count:3}],
+    ...['', '  ', 0, '名'.repeat(17)].map(name => [{name, count:4}]),
+    ...[undefined, '4', -1, 0, 1.5, 33].map(count => [{name:'村民', count}])]) {
+    assert.throws(() => validateRoles(4, invalid), {status:400});
+  }
+  assert.throws(() => deal(names.slice(0, 5), 'roles', roles), {status:400, message:/还差 1 张/});
+  assert.throws(() => deal(names.slice(0, 2), 'roles', roles), {status:400, message:/多了 2 张/});
 });

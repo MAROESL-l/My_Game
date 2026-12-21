@@ -3,11 +3,8 @@ import { candyPiece, tableArt } from './candy.js?v=1.10.5';
 const paths = {
   left: 'M20 12H4m7-7-7 7 7 7',
   right: 'M4 12h16m-7-7 7 7-7 7',
-  up: 'M12 20V4m-7 7 7-7 7 7',
   down: 'M12 4v16m-7-7 7 7 7-7',
   rotate: 'M20 4v6h-6M20 10a8 8 0 1 0-.6 6',
-  restart: 'M4 4v6h6M4 10a8 8 0 1 1 .6 6',
-  undo: 'M9 4 3 10l6 6M4 10h10a7 7 0 0 1 7 7v2',
   drop: 'M12 3v13m-6-6 6 6 6-6M4 21h16'
 };
 
@@ -33,8 +30,9 @@ export function createPlayBar(pageTop, id, title) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const toolbar = document.createElement('div');
   toolbar.className = 'play-toolbar ' + id + '-toolbar';
+  const scoresOnly = id === 'merge';
   toolbar.innerHTML = `
-    <h1>${tableArt('arcade-' + id)}${title}</h1>
+    ${scoresOnly ? '' : `<h1>${tableArt('arcade-' + id)}${title}</h1>`}
     <div class="play-scores ${id}-scores">
       <div class="play-current">
         <span>${tableArt('sweet')}本局得分</span>
@@ -43,10 +41,10 @@ export function createPlayBar(pageTop, id, title) {
       </div>
       <div class="play-record"><span>${tableArt('star')}最高分</span><strong data-best></strong></div>
     </div>
-    <button type="button" class="play-action ${id}-action"></button>
-    ${id === 'snake' ? '' : `<div class="play-sprinkles" aria-hidden="true">
-      ${candyPiece(id === 'merge' ? 0 : 1)}${candyPiece(4)}${candyPiece(3)}${candyPiece(id === 'merge' ? 8 : 6)}
-    </div>`}`;
+    ${scoresOnly ? '' : `<button type="button" class="play-action ${id}-action"></button>`}
+    ${id === 'drops' ? `<div class="play-sprinkles" aria-hidden="true">
+      ${candyPiece(1)}${candyPiece(4)}${candyPiece(3)}${candyPiece(6)}
+    </div>` : ''}`;
   pageTop.append(toolbar);
   const score = toolbar.querySelector('[data-score]');
   const best = toolbar.querySelector('[data-best]');

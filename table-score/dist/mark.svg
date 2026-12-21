@@ -1,7 +1,91 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
-<rect width="48" height="48" rx="14" fill="#962c59"/>
-<g transform="rotate(-12 24 24)">
-<rect x="9" y="13" width="24" height="24" rx="5" fill="#ff94aa"/>
-<rect x="15" y="8" width="24" height="24" rx="5" fill="#fff2c9" stroke="#962c59" stroke-width="2"/>
-<g fill="#962c59"><circle cx="21" cy="14" r="2.35"/><circle cx="33" cy="14" r="2.35"/><circle cx="27" cy="20" r="2.35"/><circle cx="21" cy="26" r="2.35"/><circle cx="33" cy="26" r="2.35"/></g>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 96 80">
+  <title>同桌派对 · 软糖骰子</title>
+  <defs>
+    <linearGradient id="mint" x1=".25" y1="0" x2=".56" y2="1">
+      <stop stop-color="#bcffdf"/>
+      <stop offset=".5" stop-color="#64e4cc"/>
+      <stop offset="1" stop-color="#23b4ac"/>
+    </linearGradient>
+    <linearGradient id="berry" x1=".2" y1="0" x2=".7" y2="1">
+      <stop stop-color="#ff9fb7"/>
+      <stop offset=".45" stop-color="#ff698c"/>
+      <stop offset="1" stop-color="#ed3868"/>
+    </linearGradient>
+    <g id="wrapper" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M30 38 10 23Q5 20 5 27l2 9-4 5q-1 2 1 4l4 3-2 8q-1 6 5 3l19-13Z" fill="url(#mint)" stroke="#512849" stroke-width="3"/>
+      <path d="m11 30 11 9-11-4Z" fill="#efffdb"/>
+      <path d="m10 45 14-3-12 8Z" fill="#1a8590"/>
+    </g>
+    <path id="spark" d="M0-9Q1-1 8 0 1 1 0 9-1 1-8 0-1-1 0-9" fill="#ffca43" stroke="#ee9423" stroke-width="1.5" stroke-linejoin="round"/>
+    <clipPath id="front"><rect x="26" y="21" width="44" height="38" rx="10"/></clipPath>
+  </defs>
+  <style>
+    #still:target * { animation:none }
+    .bounce { transform-origin:48px 66px }
+    .roll, .shadow { transform-origin:48px 41px }
+    .eyes { transform-origin:48px 38px }
+    @media (prefers-reduced-motion:no-preference) {
+      .bounce { animation:bounce 5s ease-in-out infinite }
+      .shadow { animation:shadow 5s ease-in-out infinite }
+      .roll { animation:roll 5s ease-in-out infinite }
+      .eyes { animation:blink 5s ease-in-out infinite }
+      .faces { animation:flip 5s ease-in-out infinite }
+      .spark { animation:glint 2.5s ease-in-out infinite }
+      .small { animation-delay:-1.3s }
+    }
+    @keyframes bounce {
+      0%,8%,28%,46%,66%,100% { transform:none }
+      11%,24%,49%,62% { transform:scale(1.06,.91) }
+      17%,55% { transform:translateY(-8px) scale(.97,1.04) }
+    }
+    @keyframes shadow {
+      0%,10%,25%,48%,63%,100% { transform:none; opacity:1 }
+      17%,55% { transform:scaleX(.64); opacity:.42 }
+    }
+    @keyframes roll {
+      0%,10%,64%,100% { transform:none }
+      22%,48% { transform:rotate(22deg) }
+    }
+    @keyframes flip {
+      0%,12%,60%,100% { transform:none }
+      22%,50% { transform:translateY(-46px) }
+    }
+    @keyframes blink {
+      0%,71%,76%,100% { transform:none }
+      73%,74% { transform:scaleY(.08) }
+    }
+    @keyframes glint {
+      0%,65%,100% { transform:scale(.65) rotate(-12deg) }
+      78% { transform:scale(1.08) rotate(15deg) }
+    }
+  </style>
+  <ellipse class="shadow" cx="48" cy="71" rx="24" ry="3.7" fill="#a0365e" fill-opacity=".16"/>
+  <g class="bounce">
+    <g transform="rotate(-11 48 41)">
+      <g class="roll">
+        <use href="#wrapper"/>
+        <use href="#wrapper" transform="translate(96) scale(-1 1)"/>
+        <rect x="23" y="17" width="50" height="52" rx="14" fill="#c62b64" stroke="#512849" stroke-width="3.2"/>
+        <rect x="23" y="14" width="50" height="49" rx="14" fill="url(#berry)" stroke="#512849" stroke-width="3.2"/>
+        <path d="M29 29q0-9 9-9h7m6 0h1" stroke="#ffe2cd" stroke-width="3.6" fill="none" stroke-linecap="round"/>
+        <g clip-path="url(#front)">
+          <g class="faces" fill="#51203f">
+            <g class="eyes">
+              <rect x="34" y="33" width="6" height="10" rx="3"/>
+              <rect x="56" y="33" width="6" height="10" rx="3"/>
+            </g>
+            <path d="M43 45q5 7 10 0" fill="none" stroke="#51203f" stroke-linecap="round" stroke-width="3.5"/>
+            <path d="M32 46h4m24 0h4" stroke="#ffb8b5" stroke-width="4" stroke-linecap="round"/>
+            <g transform="translate(0 46)" fill="#fff8de">
+              <circle cx="36" cy="28" r="4.4"/><circle cx="60" cy="28" r="4.4"/>
+              <circle cx="48" cy="39" r="4.4"/>
+              <circle cx="36" cy="50" r="4.4"/><circle cx="60" cy="50" r="4.4"/>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(13 16)"><use class="spark" href="#spark"/></g>
+  <g transform="translate(85 60) scale(.69)"><use class="spark small" href="#spark"/></g>
+</svg>

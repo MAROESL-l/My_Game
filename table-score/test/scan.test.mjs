@@ -9,7 +9,9 @@ const invite = base + '#/games/killer/123456';
 
 test('扫一扫仅提取当前站点的六位游戏房号', () => {
   assert.equal(invitationPath(invite, base + 'index.html#/'), '/games/killer/123456');
+  assert.equal(invitationPath(base + '#/games/dice/456789', base), '/games/dice/456789');
   assert.equal(invitationPath(base + '#/tools/sgs/234567', base), '/tools/sgs/234567');
+  assert.equal(invitationPath(base + '#/tools/roles/345678', base), '/tools/roles/345678');
   assert.equal(invitationPath('http://192.168.1.4:4187/#/games/killer/999999', 'http://192.168.1.4:4187/'), '/games/killer/999999');
   for (const text of ['123456', 'javascript:void(0)', invite + '7', invite + '?join=1',
     invite.replace('123456','012345'), invite.replace('killer','other'),

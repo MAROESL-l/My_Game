@@ -2,9 +2,11 @@
   <title>青苹果软糖蛇卷起草莓糖</title>
   <style>
     @media (prefers-reduced-motion:no-preference) {
-      .tail { transform-origin:33px 88px; animation:curl 4.8s ease-in-out infinite }
-      .coil { transform-origin:53px 98px; animation:wave 4.8s ease-in-out infinite }
-      .neck { transform-origin:75px 117px; animation:gulp 4.8s ease-in-out infinite }
+      .snake { transform-origin:76px 127px; animation:gulp 4.8s ease-in-out infinite }
+      @supports (d:path("M0 0")) {
+        .body { animation:slither 4.8s ease-in-out infinite }
+        .crest { animation:follow 4.8s ease-in-out infinite }
+      }
       .head { transform-origin:96px 74px; animation:hunt 4.8s ease-in-out infinite }
       .eyes { transform-origin:108px 56px; animation:blink 4.8s ease-in-out infinite }
       .look { animation:watch 4.8s ease-in-out infinite }
@@ -13,23 +15,27 @@
       .treat { transform-origin:149px 102px; animation:catch 4.8s ease-in-out infinite }
       .shadow { transform-origin:148px 119px; animation:shade 4.8s ease-in-out infinite }
       .taste { transform-origin:138px 76px; animation:yum 4.8s ease-in-out infinite }
-      @keyframes curl {
-        0%,100% { transform:rotate(-7deg) }
-        15% { transform:rotate(9deg) }
-        35% { transform:rotate(-5deg) }
-        50% { transform:rotate(14deg) }
-        64% { transform:rotate(-8deg) }
-        83% { transform:rotate(4deg) }
+      /* Keep the neck and lower bend anchored while the wave travels up the tail. */
+      @keyframes slither {
+        14%,66% {
+          d:path("M9 104 C17 100 11 60 33 60 C52 60 58 81 67 91 C76 101 84 95 84 74 C84 62 91 55 101 56 C119 58 125 83 114 104 C106 120 92 127 76 127 C52 127 42 107 36 88 C33 79 29 82 26 92 C23 104 18 112 9 111 C5 111 5 106 9 104 Z");
+        }
+        29%,84% {
+          d:path("M7 87 C17 82 17 52 38 52 C57 52 60 73 68 88 C75 101 84 95 84 74 C84 62 91 55 101 56 C119 58 125 83 114 104 C106 120 92 127 76 127 C52 127 42 107 36 88 C33 77 31 74 27 81 C21 92 15 98 7 94 C3 92 3 89 7 87 Z");
+        }
+        48% {
+          d:path("M9 96 C17 95 11 55 33 55 C52 55 58 76 66 90 C74 104 84 95 84 74 C84 62 91 55 101 56 C119 58 125 83 114 104 C106 120 92 127 76 127 C52 127 42 107 36 88 C33 78 29 77 26 87 C23 98 17 106 9 103 C5 102 5 97 9 96 Z");
+        }
       }
-      @keyframes wave {
-        0%,100% { transform:rotate(-2deg) }
-        21%,64% { transform:rotate(5deg) scaleY(.94) }
-        45%,88% { transform:rotate(-4deg) scaleY(1.06) }
+      @keyframes follow {
+        14%,66% { transform:translate(-2px,4px) }
+        29%,84% { transform:translate(3px,-4px) }
+        48% { transform:translate(-2px,-1px) }
       }
       @keyframes gulp {
         0%,41%,59%,100% { transform:none }
-        48% { transform:scale(1.04,.94) }
-        54% { transform:scale(.98,1.035) }
+        48% { transform:scale(1.02,.965) }
+        54% { transform:scale(.99,1.02) }
       }
       @keyframes hunt {
         0%,100% { transform:rotate(-5deg) }
@@ -89,9 +95,9 @@
     <radialGradient id="floor">
       <stop stop-color="#a57525" stop-opacity=".35"/><stop offset="1" stop-color="#ad6e29" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="peel" x2=".32" y2="1">
-      <stop stop-color="#f5ffad"/><stop offset=".32" stop-color="#b8ed67"/>
-      <stop offset=".7" stop-color="#80ca41"/><stop offset=".91" stop-color="#5caf43"/><stop offset="1" stop-color="#b8df6a"/>
+    <linearGradient id="peel" gradientUnits="userSpaceOnUse" x1="50" y1="52" x2="48" y2="127">
+      <stop stop-color="#dcff88"/><stop offset=".29" stop-color="#b1eb58"/>
+      <stop offset=".7" stop-color="#84d545"/><stop offset="1" stop-color="#53ad44"/>
     </linearGradient>
     <radialGradient id="lime" cx=".36" cy=".2" r=".8">
       <stop stop-color="#eaffac"/><stop offset=".34" stop-color="#c1f46b"/><stop offset=".76" stop-color="#86d443"/>
@@ -127,58 +133,63 @@
   <ellipse cx="68" cy="122" rx="64" ry="12" fill="url(#floor)"/>
   <ellipse class="shadow" cx="148" cy="119" rx="23" ry="5" fill="url(#floor)"/>
 
-  <g class="tail">
-    <path d="M29 93C9 83 2 56 16 38C23 29 38 28 40 35C42 43 29 42 27 53C24 66 35 70 48 76Q47 99 29 93Z" fill="url(#peel)" stroke="#80bf4a" stroke-width="1"/>
-    <path d="M27 85C12 74 7 56 19 41" stroke="#f1f899" stroke-width="5" opacity=".8"/>
-    <path d="M18 41q7-8 16-7" stroke="#ffffe3" stroke-width="3.2"/>
-    <ellipse cx="21" cy="61" rx="4.2" ry="3.2" transform="rotate(65 21 61)" fill="#69b333"/>
-  </g>
-  <g class="coil">
-    <path d="M25 79C29 57 45 37 64 41C87 45 93 68 91 92L72 108C65 99 69 70 55 72C43 75 51 102 38 103Q16 101 25 79Z" fill="url(#peel)" stroke="#72ba46" stroke-width="1.5"/>
-    <path d="M35 67Q49 38 69 50" stroke="#f3ffbc" stroke-width="4" opacity=".81"/>
-    <path d="M39 59q4-6 10-8" stroke="#fff" stroke-width="3"/>
-    <ellipse cx="56" cy="61" rx="5.7" ry="4" fill="#77c244"/>
-    <circle cx="65" cy="55" r="3" fill="#99db4d"/>
-    <path d="M47 84q19-14 30 9" stroke="#4d9631" stroke-width="6" opacity=".36"/>
-  </g>
-  <g class="neck">
-    <path d="M33 77C46 74 53 95 67 94C81 93 75 75 82 61C92 43 119 48 120 68C122 97 107 125 76 127C48 130 25 111 24 93Q23 81 33 77Z" fill="url(#lime)" stroke="#73b948" stroke-width="1.4"/>
-    <path d="M32 107C46 120 73 118 86 103C97 90 91 77 102 69L120 69C119 99 105 123 76 126C57 128 41 120 32 107Z" fill="url(#belly)"/>
-    <path d="M57 118q1 4 5 7m11-11q4 8 9 10m2-17q4 7 15 9m-7-19q7 6 18 6m-15-16q9 5 20 4" stroke="#d8b35a" stroke-width="2.2" opacity=".62"/>
-    <path d="M30 89q2-12 14-5m7 7 3 2" stroke="#fffccd" stroke-width="4.2"/>
-    <path d="M64 99q18 5 19-13" stroke="#f3ffb5" opacity=".66" stroke-width="3.7"/>
-    <ellipse cx="40" cy="99" rx="6.1" ry="4.5" fill="#75c13c" transform="rotate(32 40 99)"/>
-    <circle cx="51" cy="105" r="3.5" fill="#6bb339"/>
-    <circle cx="33" cy="94" r="2" fill="#84cc39"/>
-    <ellipse cx="99" cy="81" rx="17" ry="9.5" fill="#578e30" opacity=".24"/>
-  </g>
+  <g class="snake">
+    <!-- A single tapered silhouette, from the tail tip to beneath the chin and back. -->
+    <path class="body" d="M8 99
+      C16 95 13 56 35 56
+      C54 56 60 78 67 90
+      C74 102 84 95 84 74
+      C84 62 91 55 101 56
+      C119 58 125 83 114 104
+      C106 120 92 127 76 127
+      C52 127 42 107 36 88
+      C33 78 30 78 27 88
+      C24 99 18 109 8 106
+      C4 105 4 101 8 99Z"
+      fill="url(#peel)" stroke="#71b943" stroke-width="1.4"/>
+    <path d="M40 97C53 115 75 120 88 104C97 93 94 79 99 69L115 69
+      C120 76 119 92 113 103C105 119 92 126 76 126C58 126 46 112 40 97Z"
+      fill="url(#belly)"/>
+    <path d="M56 113q1 5 5 9M70 115q1 5 6 9M83 110q3 6 10 11M92 100q4 7 14 10M97 90q7 5 17 6"
+      stroke="#d8b35a" stroke-width="2.2" opacity=".58"/>
+    <g class="crest">
+      <path d="M21 76C25 60 35 56 45 65" stroke="#f3ffb3" stroke-width="4.5"/>
+      <path d="M24 68Q28 61 35 61" stroke="#fff" stroke-width="3.1"/>
+      <ellipse cx="40" cy="74" rx="4.8" ry="3.5" fill="#80c845" transform="rotate(32 40 74)"/>
+      <circle cx="47" cy="81" r="2.3" fill="#83cd3f"/>
+    </g>
+    <path d="M59 91C63 99 69 103 76 102Q85 101 88 89" stroke="#e8ff97" opacity=".78" stroke-width="4"/>
+    <ellipse cx="57" cy="101" rx="5.6" ry="3.8" fill="#65b339" transform="rotate(39 57 101)"/>
+    <circle cx="67" cy="107" r="2.5" fill="#66b73d"/>
+    <ellipse cx="101" cy="81" rx="16" ry="8" fill="#578e30" opacity=".21"/>
 
-  <g class="head">
-    <path d="M77 61C75 40 90 23 111 24C132 23 145 39 144 59C147 76 134 87 114 87C94 88 78 79 77 61Z" fill="url(#lime)" stroke="#8dcc51" stroke-width="1.4"/>
-    <path d="M80 68C85 73 97 70 104 67Q118 60 131 65Q142 68 144 62C145 76 132 86 114 86C96 86 84 79 80 68Z" fill="url(#face)"/>
-    <path d="M83 48q5-18 25-19" stroke="#eaffbc" stroke-width="5.8" opacity=".9"/>
-    <path d="M87 40q4-7 15-10m7-1h2" stroke="white" stroke-width="3.3"/>
-    <path d="M136 39q4 5 5 11" stroke="#e1fd84" stroke-width="2.7"/>
-    <path d="M120 29q5 1 8 5" stroke="#f4ffba" stroke-width="2" opacity=".74"/>
-    <g fill="#81c93c" opacity=".76">
-      <ellipse cx="104" cy="41" rx="5" ry="3.2" transform="rotate(-17 104 41)"/>
-      <circle cx="113" cy="36" r="2.5"/><circle cx="96" cy="43" r="1.9"/>
-    </g>
-    <ellipse cx="92" cy="68" rx="10" ry="6.4" fill="url(#blush)"/>
-    <ellipse cx="137" cy="66" rx="7" ry="5" fill="url(#blush)"/>
-    <g class="eyes">
-      <g class="look">
-        <use href="#eye" x="98" y="57"/>
-        <use href="#eye" transform="translate(129 55) scale(.92)"/>
+    <g class="head">
+      <path d="M77 61C75 40 90 23 111 24C132 23 145 39 144 59C147 76 134 87 114 87C94 88 78 79 77 61Z" fill="url(#lime)" stroke="#8dcc51" stroke-width="1.4"/>
+      <path d="M80 68C85 73 97 70 104 67Q118 60 131 65Q142 68 144 62C145 76 132 86 114 86C96 86 84 79 80 68Z" fill="url(#face)"/>
+      <path d="M83 48q5-18 25-19" stroke="#eaffbc" stroke-width="5.8" opacity=".9"/>
+      <path d="M87 40q4-7 15-10m7-1h2" stroke="white" stroke-width="3.3"/>
+      <path d="M136 39q4 5 5 11" stroke="#e1fd84" stroke-width="2.7"/>
+      <path d="M120 29q5 1 8 5" stroke="#f4ffba" stroke-width="2" opacity=".74"/>
+      <g fill="#81c93c" opacity=".76">
+        <ellipse cx="104" cy="41" rx="5" ry="3.2" transform="rotate(-17 104 41)"/>
+        <circle cx="113" cy="36" r="2.5"/><circle cx="96" cy="43" r="1.9"/>
       </g>
-    </g>
-    <path d="m114 64 .7 1m7-1-.6 1" stroke="#689639" stroke-width="2.4"/>
-    <path class="mouth" d="M107 73Q118 77 131 72Q129 83 120 83Q111 84 107 73Z" fill="#9b4259"/>
-    <path d="M106 73q12 6 25-1" stroke="#703c33" stroke-width="2.3"/>
-    <g class="tongue">
-      <path d="M120 76C135 75 134 93 143 95" stroke="#ed4c7b" stroke-width="4.6"/>
-      <path d="M120 75C136 74 135 93 144 94" stroke="#ff9da2" stroke-width="1.4"/>
-      <path d="m142 95 9-2m-9 2 4 7" stroke="#ed4c7b" stroke-width="2.7"/>
+      <ellipse cx="92" cy="68" rx="10" ry="6.4" fill="url(#blush)"/>
+      <ellipse cx="137" cy="66" rx="7" ry="5" fill="url(#blush)"/>
+      <g class="eyes">
+        <g class="look">
+          <use href="#eye" x="98" y="57"/>
+          <use href="#eye" transform="translate(129 55) scale(.92)"/>
+        </g>
+      </g>
+      <path d="m114 64 .7 1m7-1-.6 1" stroke="#689639" stroke-width="2.4"/>
+      <path class="mouth" d="M107 73Q118 77 131 72Q129 83 120 83Q111 84 107 73Z" fill="#9b4259"/>
+      <path d="M106 73q12 6 25-1" stroke="#703c33" stroke-width="2.3"/>
+      <g class="tongue">
+        <path d="M120 76C135 75 134 93 143 95" stroke="#ed4c7b" stroke-width="4.6"/>
+        <path d="M120 75C136 74 135 93 144 94" stroke="#ff9da2" stroke-width="1.4"/>
+        <path d="m142 95 9-2m-9 2 4 7" stroke="#ed4c7b" stroke-width="2.7"/>
+      </g>
     </g>
   </g>
 

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 50">
+  <title>同桌派对</title>
+  <defs>
+    <!-- Round terminals and a gently uneven baseline echo the wrapped die. -->
+    <g id="tongzhuo" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(3 4) rotate(-4 19 20)" stroke-width="5.3">
+        <path d="M3 37V7q0-4 4-4h25q4 0 4 4v26q0 4-4 4h-3M11 12h17"/>
+        <rect x="12" y="20" width="15" height="10" rx="2.5" stroke-width="4.8"/>
+      </g>
+      <g transform="translate(47 2) rotate(2 19 20)" stroke-width="4.6">
+        <path d="M19 2v8m1-6h13"/>
+        <rect x="6" y="10.5" width="26" height="13.5" rx="2.5" stroke-width="4.2"/>
+        <path d="M7 17.2h24" stroke-width="3.5"/>
+        <path d="M2 29.9h34M19 25v15M16 30q-4 6-13 9m19-9q5 6 14 9"/>
+      </g>
+    </g>
+    <g id="party" fill="none" stroke-width="5.1" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="translate(91 3) rotate(-3 19 20)">
+        <path d="m4 5 5 3M2 16l5 3M3 35l5-8M33 3Q25 6 15 7v14q0 11-4 16"/>
+        <path d="M35 12q-7 3-13 3v23l6-4M28 16q1 14 10 21m-8-11 7-6" stroke-width="4.7"/>
+      </g>
+      <g transform="translate(136 4) rotate(4 19 20)">
+        <path d="M3 8h14Q16 26 2 36M4 16l14 16M22 12h16M32 2v31q0 4-4 4h-4M21 20l3 5"/>
+      </g>
+    </g>
+  </defs>
+  <g transform="translate(0 2)" stroke="#edbdc5">
+    <use href="#tongzhuo"/><use href="#party"/>
+  </g>
+  <use href="#tongzhuo" stroke="#512849"/>
+  <use href="#party" stroke="#dc3668"/>
+</svg>

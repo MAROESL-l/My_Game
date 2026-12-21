@@ -1,4 +1,4 @@
-import {identityModes} from './identity-rules.js?v=1.12.0';
+import {roomModes} from './room-modes.js?v=1.15.0';
 import {decodeQR} from './qr-reader.js?v=1.11.2';
 
 // Never navigate to a scanned URL. Only take the room number from our own invitations.
@@ -8,7 +8,7 @@ export function invitationPath(text, base) {
     if (url.username || url.password || url.href.split('#')[0] !== new URL('./', base).href) return '';
     const code = url.hash.split('/').at(-1);
     if (!/^[1-9]\d{5}$/.test(code)) return '';
-    const mode = Object.values(identityModes).find(m => url.hash === '#' + m.path + '/' + code);
+    const mode = Object.values(roomModes).find(m => url.hash === '#' + m.path + '/' + code);
     return mode ? mode.path + '/' + code : '';
   } catch { return ''; }
 }
