@@ -1,0 +1,7 @@
+@import "../records.wxss";
+.filters { background: #f8e4e9; border-radius: 26rpx; padding: 9rpx; }
+.filter { font-size: 27rpx; line-height: 72rpx; color: #82586d; border-radius: 20rpx; }
+.current { background: #fffefd; color: #973259; box-shadow: 0 4rpx 9rpx #a039601c; font-weight: 750; }
+.search { margin: 22rpx 0 30rpx; padding: 0 24rpx; height: 88rpx; border: 2rpx solid #efdce1; border-radius: 26rpx; background: white; }
+.search input { height: 72rpx; }
+.clear { padding-left: 22rpx; font-size: 38rpx; color: #97516c; }

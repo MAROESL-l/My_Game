@@ -1,19 +1,31 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {deal, view} from '../killer.mjs';
+import {deal, gestures, view} from '../killer.mjs';
 import {roleCounts, validateRoles} from '../dist/identity-rules.js';
 
 const names = ['__proto__', 'constructor', 'toString', '🎲', '茶', '0', 'A', 'B', 'C', 'D'];
 
+test('笨蛋杀手有 50 个不重复的互认动作', () => {
+  assert.equal(gestures.length, 50);
+  assert.ok(gestures.every(gesture => gesture.trim().length > 0));
+  assert.equal(new Set(gestures.map(gesture => gesture.trim())).size, gestures.length);
+});
+
 test('5 至 10 人均分配一名老板、一名杀手和其余好人，保留座次', () => {
   for (let size = 5; size <= 10; size++) {
     const seats = Object.freeze(names.slice(0, size));
-    const {players} = deal(seats);
+    const state = deal(seats);
+    const {players} = state;
     assert.deepEqual(roleCounts('killer', size), {老板:1, 杀手:1, 好人:size - 2});
     assert.deepEqual(players.map(p => p.name), seats);
     assert.equal(players.filter(p => p.role === '老板').length, 1);
     assert.equal(players.filter(p => p.role === '杀手').length, 1);
     assert.equal(players.filter(p => p.role === '好人').length, size - 2);
+    const boss = view(state, players.find(p => p.role === '老板').name);
+    const assassin = view(state, players.find(p => p.role === '杀手').name);
+    assert.equal(players.find(p => p.name === boss.target)?.role, '好人');
+    assert.ok(gestures.includes(boss.gesture));
+    assert.deepEqual(assassin, {phase:'dealt', role:'杀手', gesture:boss.gesture});
   }
 });
 
@@ -44,14 +56,26 @@ test('人数超出范围、昵称重复或无效时不可开局', () => {
   }
 });
 
-test('恢复对局后每位玩家只能看到自己的身份，特殊昵称照常匹配，旁观者无权查看', () => {
+test('恢复对局保留任务，按身份隔离信息，特殊昵称照常匹配，旁观者无权查看', () => {
   for (const mode of ['killer', 'sgs']) {
     const state = deal(names, mode);
     const restored = JSON.parse(JSON.stringify(state));
     for (const {name, role} of state.players) {
-      assert.deepEqual(view(restored, name), {phase:'dealt', role});
+      const expected = {phase:'dealt', role};
+      if (role === '老板' || role === '杀手') expected.gesture = state.mission.gesture;
+      if (role === '老板') expected.target = state.mission.target;
+      assert.deepEqual(view(restored, name), expected);
     }
     assert.throws(() => view(restored, '旁观者'), {status:403});
+  }
+});
+
+test('自定义同名身份不会收到笨蛋杀手的目标或动作', () => {
+  const roles = ['老板', '杀手', '好人'].map(name => ({name, count:1}));
+  const state = deal(names.slice(0, 3), 'roles', roles);
+  assert.ok(!state.mission);
+  for (const {name, role} of state.players) {
+    assert.deepEqual(view(state, name), {phase:'dealt', role});
   }
 });
 

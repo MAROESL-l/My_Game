@@ -1,0 +1,19 @@
+<import src="../records.wxml"/>
+<view class="page">
+  <view class="filters row">
+    <button wx:for="{{filters}}" wx:key="id" class="flex-one filter {{filter===item.id?'current':''}}" bindtap="select" data-id="{{item.id}}">{{item.name}} {{item.count}}</button>
+  </view>
+  <view class="row search">
+    <image class="shortcut" src="/art/ico-search.png"/>
+    <input class="flex-one" type="text" value="{{keyword}}" bindinput="search" placeholder="搜索游戏或玩家" confirm-type="search"/>
+    <button wx:if="{{keyword}}" class="clear" bindtap="clear" aria-label="清除搜索">×</button>
+  </view>
+  <template wx:if="{{records.length}}" is="record-list" data="{{records:records}}"/>
+  <view wx:else class="card empty-block">
+    <image mode="aspectFit" src="/art/book.png"/>
+    <view>{{total?'没有匹配的对局':'还没有对局记录'}}</view>
+    <view class="muted">{{total?'试试其他游戏名、玩家名或对局状态。':'开局后，对局会自动保存在本机。'}}</view>
+    <button wx:if="{{!total}}" bindtap="home" class="btn primary">去开局</button>
+  </view>
+  <button wx:if="{{more}}" class="link" bindtap="onReachBottom">加载更多</button>
+</view>

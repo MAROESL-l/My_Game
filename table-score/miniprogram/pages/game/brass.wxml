@@ -1,0 +1,37 @@
+<view wx:if="{{view.showDetails}}" class="card brass-sheet">
+  <view class="section-title">得分详情</view>
+  <view class="muted field-gap">总分包含正在进行的第 {{view.round}} 轮。</view>
+  <view wx:if="{{view.earliest > 1}}" class="muted">第 {{view.earliest}} 轮起有得分记录。</view>
+  <view class="row table-line">
+    <text class="round-label">轮次</text>
+    <view wx:for="{{players}}" wx:key="index" class="flex-one swatch color-{{index}}">{{item}}色</view>
+  </view>
+  <view class="row table-line brass-total">
+    <text class="round-label">总分</text>
+    <text wx:for="{{view.totals}}" wx:key="index" class="flex-one">{{item}}</text>
+  </view>
+  <view wx:for="{{view.history}}" wx:for-item="row" wx:key="round" class="row table-line">
+    <text class="round-label">第 {{row.round}} 轮</text>
+    <text wx:for="{{row.scores}}" wx:key="index" class="flex-one">{{item}}</text>
+  </view>
+  <button class="btn save" bindtap="toggleBrass">回到记分</button>
+</view>
+<view wx:else class="card paper brass-paper">
+  <view class="section-title">第 {{view.round}} 轮</view>
+  <view class="muted field-gap">从左往右依次行动，下轮按本轮得分从低到高排列。</view>
+  <view class="row brass-grid">
+    <view wx:for="{{view.cards}}" wx:key="seat" wx:for-item="card" class="flex-one column color-{{card.seat}}">
+      <view class="seat-number">{{index + 1}}</view>
+      <image class="brass-icon" mode="aspectFit" src="/art/candy-{{card.seat === 0 ? 1 : card.seat === 1 ? 8 : card.seat}}.png" />
+      <text class="subheading">{{card.name}}色</text>
+      <view class="brass-n">{{card.score}}</view>
+      <button wx:for="{{brassSteps}}" wx:key="*this" data-seat="{{card.seat}}" data-step="{{item}}" class="brass-step" bindtap="adjust"
+        aria-label="{{card.name}}色{{item > 0 ? '加' : '减'}}{{item > 0 ? item : 1}}分">{{item > 0 ? '+' + item : item}}</button>
+    </view>
+  </view>
+  <button class="btn save" bindtap="nextBrass">下一轮　→</button>
+  <view class="between brass-footer">
+    <button class="link" bindtap="toggleBrass">查看详情</button>
+    <button class="link" bindtap="restartBrass">重新开始</button>
+  </view>
+</view>

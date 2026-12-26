@@ -1,0 +1,416 @@
+<!-- 由 scripts/catalog-motion.mjs 从网页版插画生成 -->
+<template name="scene-brass">
+  <view class="plane">
+    <image class="paint" src="/art/motion/brass-0.png" style="left:1.1111%;top:76.3889%;width:98.8889%;height:19.4444%"/>
+    <view class="plane rail-window">
+    <view class="plane layer-brass-0">
+      <image class="paint" src="/art/motion/brass-1.png" style="left:3.8889%;top:86.1111%;width:107.7778%;height:5.5556%"/>
+    </view>
+    </view>
+    <image class="paint" src="/art/motion/brass-2.png" style="left:5%;top:84.0278%;width:90%;height:4.8611%"/>
+    <view class="plane layer-brass-1">
+      <view class="plane layer-brass-2">
+        <image class="paint" src="/art/motion/brass-3.png" style="left:-7.2222%;top:-6.9444%;width:15%;height:11.8056%"/>
+      </view>
+      <view class="plane layer-brass-3">
+        <image class="paint" src="/art/motion/brass-3.png" style="left:-7.2222%;top:-6.9444%;width:15%;height:11.8056%"/>
+      </view>
+      <view class="plane layer-brass-4">
+        <image class="paint" src="/art/motion/brass-3.png" style="left:-7.2222%;top:-6.9444%;width:15%;height:11.8056%"/>
+      </view>
+    </view>
+    <view class="plane layer-brass-5">
+      <image class="paint" src="/art/motion/brass-4.png" style="left:16.6667%;top:16.6667%;width:75%;height:52.7778%"/>
+      <view class="plane layer-brass-6">
+        <image class="paint" src="/art/motion/brass-5.png" style="left:40.5556%;top:27.0833%;width:13.3333%;height:14.5833%"/>
+      </view>
+      <image class="paint" src="/art/motion/brass-6.png" style="left:5.5556%;top:37.5%;width:86.1111%;height:45.1389%"/>
+    </view>
+    <view class="plane layer-brass-7">
+      <image class="paint" src="/art/motion/brass-7.png" style="left:-12.2222%;top:-15.2778%;width:24.4444%;height:31.25%"/>
+      <view class="plane layer-brass-8">
+        <image class="paint" src="/art/motion/brass-8.png" style="left:-10%;top:-12.5%;width:20%;height:25%"/>
+      </view>
+    </view>
+    <view class="plane layer-brass-9">
+      <image class="paint" src="/art/motion/brass-7.png" style="left:-12.2222%;top:-15.2778%;width:24.4444%;height:31.25%"/>
+      <view class="plane layer-brass-10">
+        <image class="paint" src="/art/motion/brass-8.png" style="left:-10%;top:-12.5%;width:20%;height:25%"/>
+      </view>
+    </view>
+    <view class="plane layer-brass-11">
+      <image class="paint" src="/art/motion/brass-7.png" style="left:-12.2222%;top:-15.2778%;width:24.4444%;height:31.25%"/>
+      <view class="plane layer-brass-12">
+        <image class="paint" src="/art/motion/brass-8.png" style="left:-10%;top:-12.5%;width:20%;height:25%"/>
+      </view>
+    </view>
+    <view class="plane layer-brass-13">
+      <view class="plane layer-brass-14">
+        <image class="paint" src="/art/motion/brass-9.png" style="left:-2.7778%;top:-3.4722%;width:31.1111%;height:6.9444%"/>
+      </view>
+    </view>
+  </view>
+</template>
+<template name="scene-custom">
+  <view class="plane">
+    <view class="plane layer-custom-0">
+      <view class="plane layer-custom-1">
+        <view class="plane layer-custom-2">
+          <image class="paint" src="/art/motion/custom-0.png" style="left:-28.8889%;top:-9.7222%;width:57.7778%;height:19.4444%"/>
+        </view>
+      </view>
+      <view class="plane layer-custom-3">
+        <view class="plane layer-custom-4">
+          <view class="plane layer-custom-5">
+            <image class="paint" src="/art/motion/custom-1.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:44.4444%"/>
+          </view>
+          <view class="plane layer-custom-6">
+            <image class="paint" src="/art/motion/custom-2.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:44.4444%"/>
+          </view>
+          <view class="plane layer-custom-7">
+            <image class="paint" src="/art/motion/custom-3.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:44.4444%"/>
+          </view>
+          <view class="plane layer-custom-8">
+            <image class="paint" src="/art/motion/custom-4.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:44.4444%"/>
+          </view>
+          <view class="plane layer-custom-9">
+            <image class="paint" src="/art/motion/custom-5.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:44.4444%"/>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="plane layer-custom-10">
+      <view class="plane layer-custom-11">
+        <view class="plane layer-custom-12">
+          <image class="paint" src="/art/motion/custom-6.png" style="left:-28.8889%;top:-9.7222%;width:57.7778%;height:19.4444%"/>
+        </view>
+      </view>
+      <view class="plane layer-custom-13">
+        <view class="plane layer-custom-14">
+          <view class="plane layer-custom-15">
+            <image class="paint" src="/art/motion/custom-7.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:44.4444%"/>
+          </view>
+          <view class="plane layer-custom-16">
+            <image class="paint" src="/art/motion/custom-8.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:44.4444%"/>
+          </view>
+          <view class="plane layer-custom-17">
+            <image class="paint" src="/art/motion/custom-9.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:44.4444%"/>
+          </view>
+          <view class="plane layer-custom-18">
+            <image class="paint" src="/art/motion/custom-10.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:44.4444%"/>
+          </view>
+          <view class="plane layer-custom-19">
+            <image class="paint" src="/art/motion/custom-11.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:44.4444%"/>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+<template name="scene-dice">
+  <view class="plane">
+    <image class="paint" src="/art/motion/dice-0.png" style="left:13.8889%;top:80.5556%;width:77.7778%;height:12.5%"/>
+    <view class="plane layer-dice-0">
+      <image class="paint" src="/art/motion/dice-1.png" style="left:10%;top:6.25%;width:60%;height:77.7778%"/>
+    </view>
+    <view class="plane layer-dice-1">
+      <image class="paint" src="/art/motion/dice-2.png" style="left:58.3333%;top:46.5278%;width:30.5556%;height:36.1111%"/>
+    </view>
+    <view class="plane layer-dice-2">
+      <image class="paint" src="/art/motion/dice-3.png" style="left:32.2222%;top:56.25%;width:32.7778%;height:37.5%"/>
+    </view>
+    <image class="paint" src="/art/motion/dice-4.png" style="left:8.3333%;top:12.5%;width:80.5556%;height:65.2778%"/>
+  </view>
+</template>
+<template name="scene-drops">
+  <view class="plane">
+    <image class="paint" src="/art/motion/drops-0.png" style="left:0.5556%;top:81.25%;width:98.8889%;height:15.2778%"/>
+    <view class="plane layer-drops-0">
+      <view class="plane layer-drops-1">
+        <image class="paint" src="/art/motion/drops-1.png" style="left:-22.7778%;top:-4.8611%;width:45.5556%;height:9.7222%"/>
+      </view>
+    </view>
+    <view class="plane layer-drops-2">
+      <image class="paint" src="/art/motion/drops-2.png" style="left:9.4444%;top:37.5%;width:81.1111%;height:35.4167%"/>
+    </view>
+    <view class="plane layer-drops-3">
+      <view class="plane layer-drops-4">
+        <image class="paint" src="/art/motion/drops-3.png" style="left:-40.5556%;top:-9.7222%;width:81.1111%;height:18.75%"/>
+      </view>
+    </view>
+    <view class="plane layer-drops-5">
+      <view class="plane layer-drops-6">
+        <image class="paint" src="/art/motion/drops-4.png" style="left:-26.1111%;top:-25%;width:52.2222%;height:50%"/>
+      </view>
+    </view>
+    <view class="plane layer-drops-7">
+      <view class="plane layer-drops-8">
+        <image class="paint" src="/art/motion/drops-5.png" style="left:-20.5556%;top:-9.7222%;width:41.1111%;height:18.75%"/>
+        <view class="plane layer-drops-9">
+          <view class="plane layer-drops-10">
+            <image class="paint" src="/art/motion/drops-6.png" style="left:-7.2222%;top:-9.7222%;width:14.4444%;height:18.75%"/>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="plane layer-drops-11">
+      <view class="plane layer-drops-12">
+        <image class="paint" src="/art/motion/drops-7.png" style="left:-42.7778%;top:-12.5%;width:85.5556%;height:25%"/>
+      </view>
+    </view>
+  </view>
+</template>
+<template name="scene-killer">
+  <view class="plane">
+    <image class="paint" src="/art/motion/killer-0.png" style="left:4.4444%;top:50%;width:84.4444%;height:47.2222%"/>
+    <view class="plane layer-killer-0">
+      <image class="paint" src="/art/motion/killer-1.png" style="left:13.3333%;top:17.3611%;width:57.7778%;height:45.8333%"/>
+      <view class="plane layer-killer-1">
+        <view class="plane layer-killer-2">
+          <image class="paint" src="/art/motion/killer-2.png" style="left:33.3333%;top:34.0278%;width:26.1111%;height:13.1944%"/>
+        </view>
+      </view>
+      <image class="paint" src="/art/motion/killer-3.png" style="left:37.7778%;top:43.0556%;width:17.7778%;height:16.6667%"/>
+      <view class="plane layer-killer-3">
+        <image class="paint" src="/art/motion/killer-4.png" style="left:13.8889%;top:-0.6944%;width:58.8889%;height:40.2778%"/>
+      </view>
+    </view>
+    <view class="plane layer-killer-4">
+      <image class="paint" src="/art/motion/killer-5.png" style="left:21.1111%;top:50.6944%;width:19.4444%;height:27.0833%"/>
+    </view>
+    <image class="paint" src="/art/motion/killer-6.png" style="left:52.2222%;top:59.7222%;width:15.5556%;height:15.2778%"/>
+    <view class="plane layer-killer-5">
+      <image class="paint" src="/art/motion/killer-7.png" style="left:75%;top:16.6667%;width:14.4444%;height:18.0556%"/>
+    </view>
+    <view class="plane layer-killer-6">
+      <image class="paint" src="/art/motion/killer-8.png" style="left:53.8889%;top:27.7778%;width:37.2222%;height:54.8611%"/>
+      <view class="plane layer-killer-7">
+        <image class="paint" src="/art/motion/killer-9.png" style="left:65%;top:30.5556%;width:23.3333%;height:29.1667%"/>
+        <view class="plane layer-killer-8">
+          <view class="plane layer-killer-9">
+            <view class="plane layer-killer-10">
+              <image class="paint" src="/art/motion/killer-10.png" style="left:50.5556%;top:34.0278%;width:8.8889%;height:12.5%"/>
+            </view>
+          </view>
+        </view>
+      </view>
+      <image class="paint" src="/art/motion/killer-11.png" style="left:55%;top:26.3889%;width:36.1111%;height:50.6944%"/>
+    </view>
+  </view>
+</template>
+<template name="scene-mahjong">
+  <view class="plane">
+    <image class="paint" src="/art/motion/mahjong-0.png" style="left:30.5556%;top:64.5833%;width:66.6667%;height:25%"/>
+    <view class="plane layer-mahjong-0">
+      <view class="plane layer-mahjong-1">
+        <image class="paint" src="/art/motion/mahjong-1.png" style="left:-27.7778%;top:-31.9444%;width:52.7778%;height:72.2222%"/>
+      </view>
+    </view>
+    <view class="plane layer-mahjong-2">
+      <view class="plane layer-mahjong-3">
+        <image class="paint" src="/art/motion/mahjong-2.png" style="left:-31.6667%;top:-9.7222%;width:63.3333%;height:19.4444%"/>
+      </view>
+    </view>
+    <view class="plane layer-mahjong-4">
+      <view class="plane layer-mahjong-5">
+        <view class="plane layer-mahjong-6">
+          <view class="plane layer-mahjong-7">
+            <image class="paint" src="/art/motion/mahjong-3.png" style="left:-19.4444%;top:-27.7778%;width:38.8889%;height:67.3611%"/>
+          </view>
+          <view class="plane layer-mahjong-8">
+            <image class="paint" src="/art/motion/mahjong-4.png" style="left:-20%;top:-32.6389%;width:40%;height:65.2778%"/>
+            <view class="plane layer-mahjong-9">
+              <image class="paint" src="/art/motion/mahjong-5.png" style="left:-20%;top:-32.6389%;width:40%;height:65.2778%"/>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="plane layer-mahjong-10">
+      <view class="plane layer-mahjong-11">
+        <image class="paint" src="/art/motion/mahjong-6.png" style="left:-13.8889%;top:-14.5833%;width:10.5556%;height:20.1389%"/>
+      </view>
+    </view>
+  </view>
+</template>
+<template name="scene-merge">
+  <view class="plane">
+    <view class="plane layer-merge-0">
+      <view class="plane layer-merge-1">
+        <image class="paint" src="/art/motion/merge-0.png" style="left:-46.6667%;top:-8.3333%;width:93.3333%;height:16.6667%"/>
+      </view>
+    </view>
+    <view class="plane">
+      <view class="plane layer-merge-2">
+        <view class="plane layer-merge-3">
+          <image class="paint" src="/art/motion/merge-1.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:45.1389%"/>
+        </view>
+      </view>
+      <view class="plane layer-merge-4">
+        <view class="plane layer-merge-5">
+          <image class="paint" src="/art/motion/merge-2.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:45.1389%"/>
+        </view>
+      </view>
+      <view class="plane layer-merge-6">
+        <view class="plane layer-merge-7">
+          <view class="plane layer-merge-8">
+            <image class="paint" src="/art/motion/merge-2.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:45.1389%"/>
+          </view>
+          <view class="plane layer-merge-9">
+            <image class="paint" src="/art/motion/merge-2.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:45.1389%"/>
+          </view>
+        </view>
+        <view class="plane layer-merge-10">
+          <image class="paint" src="/art/motion/merge-3.png" style="left:-17.7778%;top:-22.2222%;width:35.5556%;height:45.1389%"/>
+        </view>
+        <view class="plane layer-merge-11">
+          <image class="paint" src="/art/motion/merge-4.png" style="left:-35%;top:-17.3611%;width:70%;height:33.3333%"/>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+<template name="scene-roles">
+  <view class="plane">
+    <image class="paint" src="/art/motion/roles-0.png" style="left:13.3333%;top:82.6389%;width:70%;height:11.1111%"/>
+    <view class="plane layer-roles-0">
+      <image class="paint" src="/art/motion/roles-1.png" style="left:10%;top:5.5556%;width:65%;height:87.5%"/>
+    </view>
+    <view class="plane layer-roles-1">
+      <image class="paint" src="/art/motion/roles-2.png" style="left:54.4444%;top:23.6111%;width:37.7778%;height:57.6389%"/>
+    </view>
+    <image class="paint" src="/art/motion/roles-3.png" style="left:6.6667%;top:6.25%;width:82.2222%;height:77.0833%"/>
+  </view>
+</template>
+<template name="scene-seasons">
+  <view class="plane">
+    <image class="paint" src="/art/motion/seasons-0.png" style="left:7.2222%;top:9.0278%;width:85.5556%;height:88.8889%"/>
+    <view class="plane layer-seasons-0">
+      <image class="paint" src="/art/motion/seasons-1.png" style="left:16.1111%;top:6.9444%;width:68.3333%;height:65.9722%"/>
+      <view class="plane layer-seasons-1">
+        <view class="plane layer-seasons-2">
+          <image class="paint" src="/art/motion/seasons-2.png" style="left:-6.1111%;top:-9.0278%;width:12.2222%;height:18.0556%"/>
+        </view>
+      </view>
+    </view>
+    <view class="plane layer-seasons-3">
+      <view class="plane layer-seasons-4">
+        <image class="paint" src="/art/motion/seasons-3.png" style="left:-6.6667%;top:-9.7222%;width:13.3333%;height:19.4444%"/>
+      </view>
+    </view>
+    <view class="plane layer-seasons-5">
+      <view class="plane layer-seasons-6">
+        <image class="paint" src="/art/motion/seasons-3.png" style="left:-6.6667%;top:-9.7222%;width:13.3333%;height:19.4444%"/>
+      </view>
+    </view>
+  </view>
+</template>
+<template name="scene-sgs">
+  <view class="plane">
+    <view class="plane layer-sgs-0">
+      <image class="paint" src="/art/motion/sgs-0.png" style="left:8.3333%;top:75.6944%;width:83.3333%;height:19.4444%"/>
+    </view>
+    <view class="plane">
+      <view class="plane layer-sgs-1">
+        <image class="paint" src="/art/motion/sgs-1.png" style="left:-16.6667%;top:-58.3333%;width:33.3333%;height:63.1944%"/>
+      </view>
+      <view class="plane layer-sgs-2">
+        <image class="paint" src="/art/motion/sgs-2.png" style="left:-16.6667%;top:-58.3333%;width:33.3333%;height:63.1944%"/>
+      </view>
+      <view class="plane layer-sgs-3">
+        <image class="paint" src="/art/motion/sgs-3.png" style="left:-16.6667%;top:-58.3333%;width:33.3333%;height:63.1944%"/>
+      </view>
+      <view class="plane layer-sgs-4">
+        <view class="plane layer-sgs-5">
+          <image class="paint" src="/art/motion/sgs-4.png" style="left:-16.6667%;top:-58.3333%;width:33.3333%;height:63.1944%"/>
+          <view class="plane layer-sgs-6">
+            <image class="paint" src="/art/motion/sgs-5.png" style="left:-16.6667%;top:-58.3333%;width:33.3333%;height:63.1944%"/>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+<template name="scene-skull">
+  <view class="plane">
+    <image class="paint" src="/art/motion/skull-0.png" style="left:1.6667%;top:65.2778%;width:86.6667%;height:25%"/>
+    <view class="plane layer-skull-0">
+      <view class="plane layer-skull-1">
+        <view class="plane layer-skull-2">
+          <image class="paint" src="/art/motion/skull-1.png" style="left:8.8889%;top:8.3333%;width:73.3333%;height:58.3333%"/>
+          <view class="plane layer-skull-3">
+            <image class="paint" src="/art/motion/skull-2.png" style="left:58.8889%;top:7.6389%;width:36.1111%;height:39.5833%"/>
+          </view>
+          <image class="paint" src="/art/motion/skull-3.png" style="left:2.2222%;top:19.4444%;width:88.8889%;height:63.1944%"/>
+          <view class="plane layer-skull-4">
+            <image class="paint" src="/art/motion/skull-4.png" style="left:-15%;top:-13.8889%;width:30%;height:40.2778%"/>
+            <view class="plane">
+              <image class="paint" src="/art/motion/skull-5.png" style="left:-7.2222%;top:-6.9444%;width:6.6667%;height:9.7222%"/>
+              <view class="plane layer-skull-5">
+                <image class="paint" src="/art/motion/skull-6.png" style="left:0.5556%;top:-6.9444%;width:6.6667%;height:9.7222%"/>
+              </view>
+              <image class="paint" src="/art/motion/skull-7.png" style="left:-2.7778%;top:-0.6944%;width:5.5556%;height:6.9444%"/>
+            </view>
+            <image class="paint" src="/art/motion/skull-8.png" style="left:-3.3333%;top:6.9444%;width:6.6667%;height:6.25%"/>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="plane layer-skull-6">
+      <view class="plane layer-skull-7">
+        <image class="paint" src="/art/motion/skull-9.png" style="left:-18.8889%;top:-6.9444%;width:37.7778%;height:13.8889%"/>
+      </view>
+    </view>
+    <view class="plane layer-skull-8">
+      <view class="plane layer-skull-9">
+        <view class="plane layer-skull-10">
+          <image class="paint" src="/art/motion/skull-10.png" style="left:-2.7778%;top:-15.9722%;width:5.5556%;height:31.9444%"/>
+          <view class="plane layer-skull-11">
+            <image class="paint" src="/art/motion/skull-11.png" style="left:-13.3333%;top:-16.6667%;width:28.3333%;height:33.3333%"/>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+</template>
+<template name="scene-snake">
+  <view class="plane">
+    <image class="paint" src="/art/motion/snake-0.png" style="left:1.6667%;top:75.6944%;width:72.2222%;height:18.0556%"/>
+    <view class="plane layer-snake-0">
+      <image class="paint" src="/art/motion/snake-1.png" style="left:68.8889%;top:78.4722%;width:26.6667%;height:8.3333%"/>
+    </view>
+    <view class="plane layer-snake-1">
+      <image class="paint" src="/art/motion/snake-2.png" style="left:1.6667%;top:37.5%;width:66.1111%;height:52.0833%"/>
+      <view class="plane layer-snake-2">
+        <image class="paint" src="/art/motion/snake-3.png" style="left:1.6667%;top:37.5%;width:66.1111%;height:52.0833%"/>
+      </view>
+      <image class="paint" src="/art/motion/snake-4.png" style="left:21.6667%;top:47.2222%;width:45%;height:40.9722%"/>
+      <view class="plane layer-snake-3">
+        <image class="paint" src="/art/motion/snake-5.png" style="left:9.4444%;top:39.5833%;width:18.8889%;height:19.4444%"/>
+      </view>
+      <image class="paint" src="/art/motion/snake-6.png" style="left:28.3333%;top:50%;width:37.2222%;height:27.0833%"/>
+      <view class="plane layer-snake-4">
+        <image class="paint" src="/art/motion/snake-7.png" style="left:41.6667%;top:15.2778%;width:40%;height:46.5278%"/>
+        <view class="plane layer-snake-5">
+          <view class="plane layer-snake-6">
+            <image class="paint" src="/art/motion/snake-8.png" style="left:50%;top:31.25%;width:26.1111%;height:15.2778%"/>
+          </view>
+        </view>
+        <image class="paint" src="/art/motion/snake-9.png" style="left:61.6667%;top:42.3611%;width:7.2222%;height:4.8611%"/>
+        <view class="plane layer-snake-7">
+          <image class="paint" src="/art/motion/snake-10.png" style="left:58.8889%;top:49.3056%;width:14.4444%;height:9.7222%"/>
+        </view>
+        <image class="paint" src="/art/motion/snake-11.png" style="left:57.2222%;top:47.9167%;width:17.2222%;height:7.6389%"/>
+        <view class="plane layer-snake-8">
+          <image class="paint" src="/art/motion/snake-12.png" style="left:64.4444%;top:50%;width:21.1111%;height:22.9167%"/>
+        </view>
+      </view>
+    </view>
+    <view class="plane layer-snake-9">
+      <image class="paint" src="/art/motion/snake-13.png" style="left:72.7778%;top:57.6389%;width:20%;height:26.3889%"/>
+    </view>
+    <view class="plane layer-snake-10">
+      <image class="paint" src="/art/motion/snake-14.png" style="left:73.8889%;top:47.9167%;width:12.2222%;height:21.5278%"/>
+    </view>
+  </view>
+</template>

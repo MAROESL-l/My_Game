@@ -1,0 +1,23 @@
+<view class="between field-gap">
+  <view class="label">游玩人数 <text class="muted">含房主</text></view>
+  <view class="stepper">
+    <button data-action="capacity" data-step="-1" bindtap="changeRole" disabled="{{draft.capacity === 2}}">−</button>
+    <text>{{draft.capacity}} 人</text>
+    <button data-action="capacity" data-step="1" bindtap="changeRole" disabled="{{draft.capacity === 32}}">＋</button>
+  </view>
+</view>
+<view class="between top">
+  <view class="label">身份牌</view>
+  <view class="label">{{draft.total}} 张 / {{draft.capacity}} 人</view>
+</view>
+<view class="row role-line" wx:for="{{draft.roles}}" wx:key="index">
+  <input class="input flex-one" value="{{item.name}}" maxlength="16" placeholder="身份名称" data-index="{{index}}" data-action="name" bindinput="changeRole"/>
+  <view class="stepper">
+    <button data-index="{{index}}" data-action="count" data-step="-1" bindtap="changeRole" disabled="{{item.count === 1}}">−</button>
+    <text>{{item.count}}</text>
+    <button data-index="{{index}}" data-action="count" data-step="1" bindtap="changeRole" disabled="{{item.count === 32}}">＋</button>
+  </view>
+  <button class="remove" data-index="{{index}}" data-action="remove" bindtap="changeRole" disabled="{{draft.roles.length === 1}}" aria-label="删除{{item.name}}">×</button>
+</view>
+<button class="link" data-action="add" bindtap="changeRole" disabled="{{draft.roles.length === 32}}">＋ 添加身份</button>
+<view class="{{draft.reason ? 'error' : 'muted'}}">{{draft.reason || '张数和人数一致，每人随机抽取一张。'}}</view>

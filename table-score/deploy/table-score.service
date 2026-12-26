@@ -1,0 +1,49 @@
+# systemd 服务文件 —— 同桌记分(table-score)
+#
+# 使用方法:
+# 1. 把 table-score 整个项目目录上传到服务器,例如 /opt/table-score
+#    (把下面 ExecStart 和 WorkingDirectory 里的路径改成实际路径)
+# 2. 确认服务器已安装 Node.js 24+:node -v
+# 3. 把这个文件复制到 /etc/systemd/system/table-score.service
+#      sudo cp table-score.service /etc/systemd/system/table-score.service
+# 4. 重新加载并启动:
+#      sudo systemctl daemon-reload
+#      sudo systemctl enable --now table-score
+# 5. 查看状态 / 日志:
+#      sudo systemctl status table-score
+#      sudo journalctl -u table-score -f
+# 6. 以后更新代码后重启:
+#      sudo systemctl restart table-score
+
+[Unit]
+Description=Tongzhuo Table Score (table-score)
+After=network.target
+
+[Service]
+Type=simple
+# TODO: 改成服务器上项目的实际路径
+WorkingDirectory=/opt/table-score
+ExecStart=/usr/bin/env node /opt/table-score/server.mjs
+
+# 监听配置:HOST=0.0.0.0 才能接受外部连接(配合反向代理时也可以保持 127.0.0.1,只让 Nginx/Caddy 对外)
+Environment=PORT=4187
+Environment=HOST=0.0.0.0
+# 数据库放在持久化路径,不要用默认的家目录,方便备份和容器迁移
+Environment=ROOM_DB=/opt/table-score/data/tongzhuo-rooms.sqlite
+# 如果反向代理会转发真实客户端 IP(例如 Nginx 设置了 X-Real-IP),取消下一行注释,
+# 这样限流逻辑统计的是真实访客 IP 而不是反代自己的 IP
+# Environment=TRUST_PROXY=1
+
+Restart=always
+RestartSec=3
+
+# 以普通用户运行,不要用 root;需要先创建这个用户或换成服务器上已有的部署账号
+User=www-data
+Group=www-data
+
+# 基本加固(可按需调整)
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

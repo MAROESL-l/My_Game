@@ -1,0 +1,12 @@
+.profile { padding-top: 32rpx; }
+.profile .card { padding: 34rpx 30rpx 38rpx; }
+.avatar-picker { margin: 0 auto 16rpx; width: 208rpx; text-align: center; }
+.portrait { width: 156rpx; height: 156rpx; border: 6rpx solid #ffdce6; background: #fff4ed; border-radius: 50%; margin: 0 auto; }
+.field { border-top: 2rpx solid #f5e7ea; min-height: 96rpx; padding: 18rpx 0; font-size: 28rpx; font-weight: 600; }
+.label { min-width: 140rpx; color: #82586a; }
+.input { font-weight: 500; text-align: right; height: 80rpx; font-size: 28rpx; }
+.note { font-size: 24rpx; margin: 4rpx 0 28rpx; }
+.error { font-size: 26rpx; color: #b12c52; margin: 0 0 20rpx; }
+.profile .import { margin-top: 30rpx; text-align: left; width: 100%; font-weight: 650; padding: 28rpx 30rpx; }
+.arrow { width: 34rpx; height: 34rpx; }
+.logout { margin: 32rpx auto 0; padding: 22rpx 60rpx; color: #b12c52; font-weight: 600; }

@@ -1,0 +1,38 @@
+<view class="page">
+  <view class="card picker" wx:if="{{!players.length}}">
+    <view class="between sheet-head">
+      <view><view class="sheet-title">选择人数</view><view class="muted">抽到谁，谁先手</view></view>
+      <image mode="aspectFit" src="/art/catalog-draw.png"/>
+    </view>
+    <view class="choices">
+      <button wx:for="{{quick}}" wx:key="*this" class="row choose {{count===item?'chosen':''}}" bindtap="choose" data-n="{{item}}">
+        <image src="/art/candy-{{index}}.png" mode="aspectFit"/>{{item}}
+      </button>
+    </view>
+    <view class="row other">
+      <input type="number" maxlength="3" class="flex-one input" placeholder="自定义人数，2 到 100 人" value="{{custom}}" bindinput="enter" bindconfirm="choose" confirm-type="done"/>
+      <button class="btn primary" bindtap="choose">确定</button>
+    </view>
+    <view class="error" wx:if="{{error}}">{{error}}</view>
+    <button wx:if="{{last}}" class="link" bindtap="resume">上次先手　{{last}}　›</button>
+  </view>
+  <view wx:else class="card stage">
+    <view class="between">
+      <text class="section-title">{{count}} 人抽取先手</text>
+      <button class="link" wx:if="{{!locked}}" bindtap="reset">重选人数</button>
+    </view>
+    <view class="result {{winner?'revealed':''}}">
+      <image mode="aspectFit" src="/art/candy-1.png"/>
+      <text class="flex-one">{{drawing?'正在抽取…':winner?'先手 · '+winner:'谁先开始？'}}</text>
+      <image mode="aspectFit" src="/art/candy-0.png"/>
+    </view>
+    <view class="board {{drawing?'toss':''}} {{columns>5?'dense':''}}" style="grid-template-columns:repeat({{columns}},minmax(0,1fr))">
+      <button wx:for="{{players}}" wx:key="index" bindtap="inspect" data-i="{{index}}" aria-label="{{item}}" class="seat {{active===index?'spot':''}}">
+        <image mode="aspectFit" src="/art/candy-{{index%10}}.png" style="animation-delay:-{{index*0.09}}s"/>
+        <text class="truncate">{{columns>5?index+1:item}}</text>
+      </button>
+    </view>
+    <view class="muted subtitle">{{inspected||'轻触糖果查看玩家名字'}}</view>
+    <button class="btn primary draw" disabled="{{drawing}}" bindtap="draw">{{drawing?'正在抽取':winner?'重新抽取':'抽取先手'}}</button>
+  </view>
+</view>

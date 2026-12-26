@@ -5,12 +5,14 @@ import { randomInt, createHash } from 'node:crypto';
 import { DatabaseSync } from 'node:sqlite';
 import { homedir } from 'node:os';
 import { join, extname } from 'node:path';
-import { deal, view } from './killer.mjs';
+import { deal, drawMission, view } from './killer.mjs';
 import { rollDice, playDice, diceView } from './dice.mjs';
 import { validateRoles } from './dist/identity-rules.js';
 import { roomModes } from './dist/room-modes.js';
+import { createWechatAuth } from './wechat-auth.mjs';
 
 const db = new DatabaseSync(process.env.ROOM_DB || join(homedir(), '.tongzhuo-rooms.sqlite'));
+const wechatAuth = createWechatAuth(db);
 db.exec(`
   PRAGMA journal_mode=WAL;
   CREATE TABLE IF NOT EXISTS rooms(
@@ -41,6 +43,20 @@ function cleanup() {
 }
 cleanup();
 setInterval(cleanup, 60000).unref();
+
+// Complete older rounds once, without reshuffling identities or extending room lifetime.
+const unfinished = db.prepare(`
+  SELECT code, killer FROM rooms
+  WHERE COALESCE(json_extract(killer, '$.mode'), 'killer') = 'killer'
+    AND json_type(killer, '$.state.players') = 'array'
+    AND json_extract(killer, '$.state.mission') IS NULL
+`).all();
+for (const {code, killer} of unfinished) {
+  const game = JSON.parse(killer);
+  if (!game.state.players.some(player => player.role === '好人')) continue;
+  game.state.mission = drawMission(game.state.players);
+  db.prepare('UPDATE rooms SET killer=?, revision=revision+1 WHERE code=?').run(JSON.stringify(game), code);
+}
 
 function send(res, status, body) {
   res.writeHead(status, {'Content-Type':'application/json; charset=utf-8'});
@@ -266,6 +282,7 @@ const server = createServer(async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   try {
     const path = req.url.split('?')[0];
+    if (path.startsWith('/api/wechat/')) return await wechatAuth(req, res);
     if (path === '/api/room') return await rooms(req, res);
     const file = path === '/' ? '/index.html' : path;
     const type = types[extname(file)];

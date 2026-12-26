@@ -1,0 +1,56 @@
+<view class="mask" bindtap="closeRates" />
+<view class="rates">
+  <view class="between toolbar">
+    <text class="section-title">{{rates.edit ? '修改倍率' : '和牌倍率'}}</text>
+    <view class="row">
+      <button wx:if="{{!rates.edit}}" class="link" bindtap="editRates">改倍率</button>
+      <button class="close" bindtap="closeRates" aria-label="关闭倍率表">×</button>
+    </view>
+  </view>
+  <block wx:if="{{!rates.edit}}">
+    <view class="row options">
+      <button wx:for="{{rates.groups}}" wx:key="*this" class="choice {{rates.group === item ? 'chosen' : ''}}" data-group="{{item}}" bindtap="filterRates">{{item}}</button>
+    </view>
+    <scroll-view class="rate-list" scroll-y>
+      <button class="between summary" bindtap="toggleHelp">
+        <text class="label">广东麻将 · {{rates.custom ? '自定倍率' : '鸡平胡'}}</text>
+        <text class="link">{{rates.custom ? '默认规则' : '加番规则'}} {{rates.help ? '−' : '＋'}}</text>
+      </button>
+      <view wx:if="{{rates.help}}" class="muted help">
+        <view>默认每加 1 番，倍率翻一倍。基础牌型最高 3 番（8 倍），4 至 6 番的牌型单独算，不再加番。</view>
+        <view>自摸加 1 番。门风、圈风凑成刻子各加 1 番。中、发、白每有一副刻子也加 1 番。</view>
+        <view>例如，碰碰胡是 2 番，自摸再加 1 番。底分为 2 时，每家付 2 × 8 = 16 分。</view>
+        <view>杠上开花、抢杠胡、海底捞月和一炮三响至少按 8 倍算。天和、地和、人和按 64 倍算。</view>
+      </view>
+      <block wx:for="{{rates.patterns}}" wx:key="name" wx:for-item="pattern">
+        <view wx:if="{{rates.group === '全部' || rates.group === pattern.group}}" class="pattern">
+          <view class="between">
+            <view class="subheading">{{pattern.name}} <text class="muted">　{{pattern.value === pattern.rate ? pattern.fan + ' 番' : '自定'}}</text></view>
+            <text class="value">{{pattern.value}} 倍</text>
+          </view>
+          <view class="muted">{{pattern.description}}</view>
+          <view class="row hand">
+            <view wx:for="{{pattern.hand}}" wx:key="index" class="tile suit-{{item.suit}} {{item.start ? 'new-group' : ''}}">
+              <text>{{item.glyph}}</text><text wx:if="{{item.unit}}">{{item.unit}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </scroll-view>
+  </block>
+  <block wx:else>
+    <view class="muted">仅保存在本机，不会变更对局得分。</view>
+    <scroll-view class="rate-fields" scroll-y>
+      <view wx:for="{{rates.patterns}}" wx:key="name" class="row rate-field">
+        <text class="flex-one">{{item.name}}</text>
+        <input type="digit" value="{{rates.values[index]}}" class="input amount" data-i="{{index}}" bindinput="setRate" cursor-spacing="24" />
+        <text>倍</text>
+      </view>
+    </scroll-view>
+    <view class="between">
+      <button class="link" bindtap="resetRates">恢复默认</button>
+      <button class="link" bindtap="cancelRates">取消</button>
+      <button class="btn save" bindtap="saveRates">保存倍率</button>
+    </view>
+  </block>
+</view>

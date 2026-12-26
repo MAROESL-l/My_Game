@@ -1,0 +1,18 @@
+<template name="brand-mark">
+  <view class="brand-mark" aria-hidden="true">
+    <view class="mark-animated mark-shadow"/>
+    <view class="mark-layer mark-animated mark-bounce">
+      <view class="mark-layer mark-animated mark-roll">
+        <image class="mark-layer" src="/art/motion/mark-body.png"/>
+        <view class="mark-window">
+          <view class="mark-layer mark-strip mark-animated">
+            <image class="mark-layer" src="/art/motion/mark-faces.png"/>
+            <image class="mark-layer mark-eyes mark-animated" src="/art/motion/mark-eyes.png"/>
+          </view>
+        </view>
+      </view>
+    </view>
+    <image class="mark-spark mark-animated" src="/art/motion/mark-spark.png"/>
+    <image class="mark-spark mark-small mark-animated" src="/art/motion/mark-spark.png"/>
+  </view>
+</template>

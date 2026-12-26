@@ -79,7 +79,7 @@ test('移除玩家撤销准备，原昵称再次加入也必须重新准备', as
   assert.deepEqual((await call(2, 'watch')).killer.ready, [name(0)]);
 });
 
-test('满员且全部准备后仅房主能发牌，身份按令牌隔离，重置与离开均清除身份和准备', async t => {
+test('仅房主能在全员准备后发牌，每局仅老板收到好人目标，老板与杀手共享互认动作', async t => {
   const call = await openRoom(t, {mode:'killer', capacity:5});
   const players = [0, 1, 2, 3, 4];
   const guests = players.slice(1);
@@ -106,32 +106,45 @@ test('满员且全部准备后仅房主能发牌，身份按令牌隔离，重�
   await call(1, 'start', {round:0}, 403);
   await call(0, 'start', {round:0, version:lobby.version}, 409);
   const started = await call(0, 'start', {round:0, version:updated.version});
-  assert.ok(!('killer' in started || 'roles' in started));
+  assert.deepEqual(Object.keys(started).sort(), ['code', 'mode', 'version']);
   await call(0, 'start', {round:1}, 409);
   await call(1, 'reset', {round:1}, 403);
   await call(2, 'ready', {round:1, ready:false}, 409);
   await call(5, 'join', {name:name(5)}, 409);
   await call(5, 'watch', {}, 410);
 
-  // A forged nickname must not select another member's card, even for the host.
-  const views = await Promise.all(players.map(i => call(i, 'watch', {name:name(0)})));
-  const roles = views.map(v => v.killer.role);
-  assert.deepEqual(roles.toSorted(), ['老板', '杀手', '好人', '好人', '好人'].sort());
-  for (const [i, result] of views.entries()) {
-    assert.deepEqual(Object.keys(result).sort(), ['host', 'killer', 'names', 'version']);
-    assert.equal(result.host, i === 0);
-    assert.deepEqual(result.names, players.map(name));
-    assert.deepEqual(result.killer, {
-      phase:'dealt', round:1, capacity:5, ready:updated.killer.ready, role:roles[i]
-    });
-    assert.equal((await call(i, 'watch')).killer.role, roles[i]);
+  async function checkCards(round) {
+    const views = await Promise.all(players.map(i => call(i, 'watch')));
+    const roles = views.map(v => v.killer.role);
+    assert.deepEqual(roles.toSorted(), ['老板', '杀手', '好人', '好人', '好人'].sort());
+    const names = players.map(name);
+    const boss = roles.indexOf('老板');
+    const {target, gesture, ready} = views[boss].killer;
+    assert.equal(roles[names.indexOf(target)], '好人', '老板的目标必须是本局的一名好人');
+    assert.match(gesture, /\S/);
+    assert.deepEqual(ready.toSorted(), names);
+    if (round === 1) assert.deepEqual(ready, updated.killer.ready);
+    for (const [i, result] of views.entries()) {
+      assert.deepEqual(Object.keys(result).sort(), ['host', 'killer', 'names', 'version']);
+      assert.equal(result.host, i === 0);
+      assert.deepEqual(result.names, names);
+      const role = roles[i];
+      const expected = {phase:'dealt', round, capacity:5, ready, role};
+      if (role === '老板') expected.target = target;
+      if (role === '老板' || role === '杀手') expected.gesture = gesture;
+      assert.deepEqual(result.killer, expected);
+      // Claiming the boss's nickname must not change the card selected by the token.
+      assert.deepEqual(await call(i, 'watch', {name:name(boss)}), result);
+    }
   }
+  await checkCards(1);
   await call(0, 'reset', {round:1});
   const waiting = {phase:'lobby', capacity:5, ready:[name(0)]};
   assert.deepEqual((await call(1, 'watch')).killer, {...waiting, round:1});
   await call(1, 'ready', {round:0, ready:true}, 409);
   await Promise.all(guests.map(i => call(i, 'ready', {round:1, ready:true})));
   await call(0, 'start', {round:1});
+  await checkCards(2);
   await call(0, 'reset', {round:1}, 409);
   await call(1, 'leave');
   assert.deepEqual((await call(0, 'watch')).killer, {...waiting, round:2});
@@ -179,7 +192,7 @@ test('自定义房仅房主能改人数和配牌，修改后需要重新准备�
   }
   const before = await call(1, 'watch');
   assert.deepEqual(before.roles.roles, initial);
-  const config = {round:0, capacity:4, roles:[{name:' 卧底 ', count:1}, {name:'平民', count:3}]};
+  const config = {round:0, capacity:4, roles:[{name:' 老板 ', count:1}, {name:'杀手', count:1}, {name:'好人', count:2}]};
   await call(1, 'configure', config, 403);
   await call(0, 'configure', {round:0, capacity:2, roles:[{name:'平民', count:2}]}, 400);
   await call(0, 'configure', {...config, roles:[{name:'平民', count:1}, {name:' 平民 ', count:3}]}, 400);
@@ -189,7 +202,7 @@ test('自定义房仅房主能改人数和配牌，修改后需要重新准备�
     call(1, 'watch', {version:before.version}),
     call(0, 'configure', config)
   ]);
-  const roles = [{name:'卧底', count:1}, {name:'平民', count:3}];
+  const roles = [{name:'老板', count:1}, {name:'杀手', count:1}, {name:'好人', count:2}];
   const lobby = {phase:'lobby', round:0, capacity:4, roles, ready:[name(0)]};
   assert.deepEqual(updated.roles, lobby);
   await call(1, 'ready', {round:0, ready:true, version:before.version}, 409);
@@ -200,7 +213,7 @@ test('自定义房仅房主能改人数和配牌，修改后需要重新准备�
   await call(0, 'start', {round:0});
   await call(0, 'configure', {...config, round:1}, 409);
   const views = await Promise.all([0, 1, 2, 3].map(i => call(i, 'watch', {name:name(0)})));
-  assert.deepEqual(views.map(v => v.roles.role).sort(), ['卧底', '平民', '平民', '平民'].sort());
+  assert.deepEqual(views.map(v => v.roles.role).sort(), ['老板', '杀手', '好人', '好人'].sort());
   for (const result of views) {
     assert.deepEqual(Object.keys(result).sort(), ['host', 'names', 'roles', 'version']);
     assert.deepEqual(result.roles, {phase:'dealt', round:1, capacity:4, roles,

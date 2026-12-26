@@ -77,6 +77,7 @@ body:not(.first-draw-view) #page-back:active { translate:0 2px; }
 .game-mahjong { --tint:#d5f4de; --edge:#bcdcca; --deep:#256c52; --stage:#97d9ba; }
 .game-skull { --tint:#f0e3fc; --edge:#ddc6e6; --deep:#78528e; --stage:#cba5e5; }
 .game-brass { --tint:#ffead1; --edge:#f0d2b7; --deep:#a55321; --stage:#f9be84; }
+.game-seasons { --tint:#e1e5ff; --edge:#c9cdec; --deep:#54438d; --stage:#b2bef5; }
 .game-custom { --tint:#d4f0ff; --edge:#bfdeec; --deep:#2c6686; --stage:#8dd3f3; }
 .game-draw { --tint:#ffe0ee; --edge:#efc9da; --deep:#993758; }
 .game-snake { --tint:#fff2c3; --edge:#f0d18b; --deep:#8c5010; --stage:#ffdc88; }
@@ -250,8 +251,8 @@ body:not(.first-draw-view) #page-back:active { translate:0 2px; }
   .catalog-caption svg { top:.7rem; right:.7rem; }
 }
 @media (min-width:540px) {
-  :is(.catalog-scores,.catalog-tools) .catalog-game:last-child:nth-child(odd) { grid-column:1/-1; }
-  :is(.catalog-scores,.catalog-tools) .catalog-game:last-child:nth-child(odd) .catalog-art {
+  :is(.catalog-scores,.catalog-tools) .catalog-game:where(:last-child:nth-child(odd)) { grid-column:1/-1; }
+  :is(.catalog-scores,.catalog-tools) .catalog-game:where(:last-child:nth-child(odd)) .catalog-art {
     width:calc((100% - var(--card-gap)) * .21);
   }
   .catalog-tools .catalog-caption h3 { font-size:clamp(1rem,2.4vw,1.2rem); }
@@ -307,6 +308,8 @@ body:not(.first-draw-view) #page-back:active { translate:0 2px; }
 
 .game-killer { --tint:#f1e2ff; --edge:#d6b8ee; --deep:#68338e; --stage:#d6b4f7; }
 .game-dice { --tint:#dcefff; --edge:#aecff5; --deep:#234e9d; --stage:#86befc; }
+.game-gems { --tint:#ffedc9; --edge:#f2c291; --deep:#a4423d; --stage:#ffc581; }
+.game-spirits { --tint:#c6f7f5; --edge:#7ad2c1; --deep:#096765; --stage:#81dfd0; }
 @media (min-width:540px) {
   .catalog-games .catalog-caption h3 { margin-right:0; font-size:clamp(1rem,1.55vw,1.16rem); }
   .catalog-games .catalog-caption svg { display:none; }
@@ -317,7 +320,15 @@ body:not(.first-draw-view) #page-back:active { translate:0 2px; }
 @media (min-width:768px) {
   .catalog-games .club-catalog { grid-template-columns:repeat(6,minmax(0,1fr)); }
   .catalog-games .catalog-game { grid-column:span 2; }
-  .catalog-games :is(.game-killer,.game-dice) { grid-column:span 3; }
+  .catalog-games :is(.game-killer,.game-dice,.game-gems,.game-spirits) { grid-column:span 3; }
+}
+@media (min-width:900px) {
+  .catalog-tools .club-catalog { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .catalog-tools :is(.game-brass,.game-seasons) { grid-column:span 3; }
+  .catalog-tools .catalog-game:nth-child(n+3) { grid-column:span 2; }
+  .catalog-tools .catalog-game:nth-child(n+3) .catalog-art { width:42%; }
+  .catalog-tools .catalog-game:nth-child(n+3) .catalog-caption h3 { margin-right:0; font-size:1.1rem; }
+  .catalog-tools .catalog-game:nth-child(n+3) .catalog-caption svg { display:none; }
 }
 
 .scan-room {

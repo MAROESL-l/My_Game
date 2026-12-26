@@ -1,0 +1,46 @@
+<view wx:for="{{view.fields}}" wx:key="id" wx:for-item="part" class="transfer" id="part-{{part.id}}">
+  <view class="between">
+    <text class="subheading">{{part.label}}</text>
+    <view class="row options">
+      <button wx:if="{{part.showAll}}" class="chip {{part.allPay ? 'chosen' : ''}}" data-action="all" data-i="{{part.id}}" bindtap="change">{{part.id === -1 ? '自摸' : '其余全付'}}</button>
+      <button wx:if="{{part.id === -1}}" class="chip {{part.draw ? 'chosen' : ''}}" data-action="draw" bindtap="change">流局</button>
+      <button wx:else class="chip remove" data-action="remove" data-i="{{part.id}}" bindtap="change">移除</button>
+    </view>
+  </view>
+  <view wx:if="{{part.draw}}" class="muted guide">流局只结算杠分，没有杠分则四家记 0 分。再次点击可恢复胡牌分。</view>
+  <block wx:else>
+    <view class="label field-gap">谁收分 <text class="muted">　长按名字修改</text></view>
+    <view class="row options">
+      <button wx:for="{{part.players}}" wx:key="index" class="choice {{item.receiver ? 'chosen' : ''}}" disabled="{{item.noReceive}}"
+        data-action="receiver" data-i="{{part.id}}" data-value="{{index}}" bindtap="change" bindlongpress="renameReceiver">{{item.name}}</button>
+    </view>
+    <block wx:if="{{!part.extra}}">
+      <view class="label field-gap">{{part.multi ? '谁点炮' : '谁付分'}} <text class="muted">　{{part.multi ? '所有胡牌人共用' : part.waiting ? '请先选收分人' : '可多选'}}</text></view>
+      <view class="row options">
+        <button wx:for="{{part.players}}" wx:key="index" class="choice {{item.payer ? 'chosen' : ''}}" disabled="{{item.noPay}}"
+          data-action="payer" data-i="{{part.id}}" data-value="{{index}}" bindtap="change">{{item.name}}</button>
+      </view>
+    </block>
+    <view class="between money">
+      <text class="label">每人支付</text>
+      <input type="number" maxlength="16" class="input amount" data-i="{{part.id}}" value="{{part.amount}}" placeholder="输入分数" bindinput="inputAmount" />
+      <text class="label">分</text>
+    </view>
+    <view class="row options">
+      <button wx:for="{{part.quick}}" wx:key="*this" class="chip quick" data-action="quick" data-i="{{part.id}}" data-value="{{item}}" bindtap="change">+{{item}}</button>
+    </view>
+    <view wx:if="{{part.preview}}" class="preview">{{part.preview}}</view>
+  </block>
+  <view wx:if="{{error && issue === part.id}}" class="warning">{{error}}</view>
+  <button wx:if="{{part.addWin}}" class="link" data-action="add-win" bindtap="change">{{part.extra ? '＋ 再加一位胡牌人' : '＋ 一炮多响'}}</button>
+</view>
+<button class="btn add" data-action="add-gang" bindtap="change">＋ 添加杠分</button>
+<view wx:if="{{view.net.length}}" class="net">
+  <view class="label">本局净分</view>
+  <view class="row options">
+    <view wx:for="{{view.net}}" wx:key="name" class="flex-one">
+      <view class="truncate">{{item.name}}</view>
+      <view class="value {{item.n > 0 ? 'positive' : item.n < 0 ? 'negative' : ''}}">{{item.score}}</view>
+    </view>
+  </view>
+</view>

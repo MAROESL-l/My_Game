@@ -1,0 +1,146 @@
+@import "./mark.wxss";
+@import "./catalog.wxss";
+page {
+  background: radial-gradient(ellipse 580rpx 650rpx at 0 0, #ffdee5, transparent),
+    radial-gradient(ellipse 450rpx 550rpx at 100% 0, #fff0cd, transparent),
+    radial-gradient(#f2dfdf 1.1rpx, transparent 1.5rpx) 0 0 / 32rpx 32rpx, #fff9f5;
+  background-repeat: no-repeat,no-repeat,repeat;
+}
+.foyer { padding: 1px 28rpx calc(48rpx + env(safe-area-inset-bottom)); max-width: 720px; margin: auto; }
+.brand { margin-bottom: 24rpx; }
+.brand-word { width: 234rpx; height: 66rpx; }
+.lobby {
+  position: relative; overflow: hidden;
+  background: #ffd2dd; border: 2rpx solid #f5beca;
+  border-radius: 36rpx; box-shadow: 0 7rpx #f3cbd5, 0 20rpx 34rpx -24rpx #9e507034;
+}
+.lobby-art { position: absolute; right: -12rpx; top: 0; width: 104%; height: 100%; }
+.lobby-body { position: relative; padding: 30rpx 28rpx 36rpx; background: linear-gradient(100deg, #ffe5dd 0%, #ffdedf 35%, transparent 65%); }
+.lobby-title { font-size: 43rpx; font-weight: 850; line-height: 1.2; }
+.lobby-sub { color: #81475a; font-weight: 550; font-size: 26rpx; margin: 6rpx 0 26rpx; }
+.lobby .btn { width: 170rpx; min-height: 72rpx; border-radius: 22rpx; padding: 12rpx 0; font-size: 27rpx; }
+.lobby .secondary { background: #fffdf9; margin-left: 16rpx; box-shadow: 0 6rpx #e5aabc; }
+.lobby .return { width: 260rpx; }
+.brand .scan {
+  margin-left: auto; justify-content: center; height: 32px; padding: 0 18rpx;
+  border-radius: 32px; border: 2rpx solid #f0d8d6; background: #ffffffc9;
+  font-size: 24rpx; color: #903354; font-weight: 650; white-space: nowrap;
+}
+.scan .shortcut { width: 32rpx; height: 32rpx; margin-right: 8rpx; }
+@media (max-width: 359px) {
+  .scan-label { display: none; }
+  .scan .shortcut { margin-right: 0; width: 36rpx; height: 36rpx; }
+}
+.group-head { margin: 38rpx 2rpx 20rpx; }
+.stitches { flex: 1; border-top: 3rpx dashed; margin: 0 16rpx 0 20rpx; }
+.trail { width: 148rpx; height: 48rpx; position: relative; }
+.badge { position: relative; }
+.part, .tiny, .trace { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.tiny { transform-origin: 83% 50%; }
+.tiles { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 20rpx; }
+.tiles + .tiles { margin-top: 20rpx; }
+.tile {
+  min-width: 0; overflow: hidden; border-radius: 28rpx;
+  border: 2rpx solid #eedde1; background: #fffffe;
+  box-shadow: 0 6rpx #efdee2, 0 15rpx 26rpx -17rpx rgba(102,45,66,.12);
+}
+.small { grid-column: span 2; flex-direction: column; text-align: center; }
+.art { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; background-image: radial-gradient(ellipse at 50% 20%, rgba(255,255,255,.8), transparent 78%); }
+.small .art { width: 100%; height: 148rpx; }
+.machine, .still { width: 100%; height: 93%; }
+.still { display: none; }
+.caption { padding: 14rpx 0 18rpx; }
+.caption-name { font-size: 30rpx; font-weight: 780; line-height: 1.4; }
+.caption-note { color: #806174; margin-top: 3rpx; font-size: 22rpx; line-height: 1.45; }
+.wide { grid-column: span 3; }
+.wide .art { width: 40%; height: 142rpx; margin-right: 16rpx; }
+.wide .caption { padding: 0; }
+.wide .caption-name { font-size: 28rpx; }
+
+/* 画布保持与网页插画相同的 180 × 144 坐标系。 */
+.scene { width: 100%; max-width: 172rpx; position: relative; pointer-events: none; }
+.scene::before { content: ""; display: block; padding-top: 80%; }
+.plane { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
+.paint { position: absolute; }
+.rail-window { clip-path: inset(0 6%); }
+.tile { animation: card-enter .36s ease-out backwards; }
+.machine { animation: machine-bob 4.8s ease-in-out infinite; }
+.orbit { position: absolute; width: 30rpx; height: 30rpx; animation: sugar-drift 5.6s ease-in-out infinite; }
+.mint { left: 8rpx; top: 10rpx; }
+.lemon { right: 6rpx; bottom: 14rpx; animation-duration: 7.3s; animation-delay: -3s; animation-direction: reverse; }
+.sweets { position: absolute; top: 0; right: 0; width: 48%; height: 100%; pointer-events: none; }
+.sweets .orbit { width: 46rpx; height: 46rpx; }
+.peppermint { left: 5%; top: 15%; }
+.swirl { right: 5%; bottom: 7%; animation-duration: 7.3s; animation-delay: -3s; animation-direction: reverse; }
+.glint { position: absolute; width: 30rpx; height: 30rpx; animation: candy-glint 3.5s ease-in-out infinite; }
+.near { top: 12%; right: 26%; }
+.far { left: 22%; bottom: 24%; animation-delay: -1.8s; }
+.card-back, .card-front { transform-origin: 50% 82%; animation: catalog-fan 7s ease-in-out infinite; }
+.card-front { animation-name: catalog-open; animation-delay: .08s; }
+.wand-stick { transform-origin: 16% 84%; animation: catalog-cast 7s 2.1s ease-in-out infinite; }
+.wand-mint { transform-origin: 17% 22%; animation: sugar-spark 7s 2.3s ease-in-out infinite; }
+.wand-berry { transform-origin: 73% 83%; animation: sugar-spark 7s 2.54s ease-in-out infinite; }
+.pad { animation: catalog-cast 7s 3.6s ease-in-out infinite; }
+.heading-cards .tiny { animation: sugar-roll 7s .8s ease-in-out infinite; }
+.heading-wand .tiny { animation: sugar-glide 7s 2.8s ease-in-out infinite; }
+.heading-gamepad .tiny { animation: sugar-spark 7s 4.3s ease-in-out infinite; }
+@keyframes card-enter {
+  from { opacity:0; transform:translateY(16rpx); }
+  to { opacity:1; transform:translateY(0); }
+}
+@keyframes catalog-fan {
+  0%,23%,100% { transform:none; }
+  6% { transform:rotate(15deg) translateY(3%); }
+  13% { transform:rotate(-10deg) translateY(-8%); }
+  19% { transform:translateY(2%); }
+}
+@keyframes catalog-open {
+  0%,23%,100% { transform:none; }
+  6% { transform:rotate(-12deg) translateY(3%); }
+  13% { transform:rotate(13deg) translateY(-8%); }
+  19% { transform:translateY(2%); }
+}
+@keyframes candy-glint {
+  0%,62%,100% { opacity:0; transform:rotate(-22deg) scale(.32); }
+  78% { opacity:1; transform:rotate(8deg) scale(1.06); }
+}
+@keyframes machine-bob {
+  0%,100% { transform: translateY(1%) rotate(-2deg); }
+  48% { transform: translateY(-2%) rotate(3deg); }
+}
+@keyframes sugar-drift {
+  0%,100% { transform: translate(-5%,10%) rotate(-12deg); }
+  34% { transform: translate(24%,-14%) rotate(15deg); }
+  70% { transform: translate(14%,24%) rotate(-5deg); }
+}
+@keyframes catalog-cast {
+  0%,23%,100% { transform: none; }
+  7% { transform: rotate(-22deg); }
+  12% { transform: rotate(13deg); }
+  17% { transform: rotate(-5deg); }
+}
+@keyframes sugar-roll {
+  0%,34%,100% { transform: rotate(12deg); }
+  4% { transform: translateY(6%) scale(1.08,.9); }
+  11% { transform: translate(-10%,-25%) rotate(-54deg); }
+  17% { transform: translate(-17%,3%) rotate(-90deg); }
+  23% { transform: translate(-7%,-18%) rotate(-45deg); }
+  29% { transform: translateY(3%) rotate(5deg); }
+}
+@keyframes sugar-glide {
+  0%,38%,100% { transform: rotate(12deg); }
+  10% { transform: translate(-7%,10%) rotate(12deg); }
+  23% { transform: translate(3%,-15%) rotate(-9deg); }
+}
+@keyframes sugar-spark {
+  0%,20%,100% { transform: none; opacity: 1; }
+  5% { transform: scale(.25) rotate(-30deg); opacity: .35; }
+  10% { transform: scale(1.38) rotate(25deg); opacity: 1; }
+}
+.motion-paused .plane, .motion-paused .machine, .motion-paused .orbit, .motion-paused .tile,
+.motion-paused .glint, .motion-paused .part, .motion-paused .group-head .tiny { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .scene { display:none; }
+  .still { display:block; }
+  .tile, .machine, .orbit, .glint, .part, .group-head .tiny { animation:none; }
+}

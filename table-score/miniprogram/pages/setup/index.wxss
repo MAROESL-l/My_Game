@@ -1,0 +1,15 @@
+.format { gap: 20rpx; }
+.format button { font-weight: 750; font-size: 32rpx; }
+.portraits { display: flex; justify-content: center; padding-bottom: 14rpx; }
+.portraits image { width: 84rpx; height: 94rpx; }
+.chosen { border-color: #d885a1; background:#ffe5ee; color:#942750; box-shadow:0 6rpx #e9bccc; }
+.settings, .roster { margin-bottom: 32rpx; }
+.field { margin: 16rpx 0; }
+.minus { width: 68rpx; height: 68rpx; margin-left: 14rpx; font-size: 38rpx; border-radius: 50%; background: #ffedf2; color: #ac3862; line-height: 68rpx; }
+.minus[disabled] { background:#f7f2f3; color:#886c72; }
+.chips { display: flex; gap: 12rpx; flex-wrap: wrap; margin: 18rpx 0 26rpx; }
+.chip { padding: 10rpx 21rpx; font-size: 26rpx; border: 2rpx solid #f2dae3; color: #983559; border-radius: 40rpx; background:#fffbfc; }
+.selected { color:#256254; background:#dbf6ea; border-color:#9bdebe; }
+.start { text-align: center; margin-top: 38rpx; }
+.start .btn { margin: 20rpx auto 8rpx; height: 98rpx; font-size: 32rpx; }
+.error { color:#b5244e; }

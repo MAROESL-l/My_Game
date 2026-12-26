@@ -1,0 +1,28 @@
+<view class="page">
+  <view class="between sheet-head">
+    <view><view class="sheet-title">常用玩家</view><view class="muted">保存常用姓名，开局时直接点选。</view></view>
+    <image src="/art/catalog-roles.png" mode="aspectFit"/>
+  </view>
+  <view class="card">
+    <view class="between"><text class="section-title">玩家名单</text><text class="muted">{{entries.length}} 人</text></view>
+    <view class="row add-player">
+      <input class="input flex-one" value="{{name}}" bindinput="edit" bindconfirm="add" maxlength="24" placeholder="输入玩家姓名" confirm-type="done"/>
+      <button class="btn primary" bindtap="add">＋ 添加</button>
+    </view>
+    <view wx:if="{{error}}" class="error">{{error}}</view>
+    <view wx:if="{{removed}}" class="between undo">
+      <text class="flex-one truncate">已移除「{{removed.name}}」</text>
+      <button class="link" bindtap="undo">撤销</button>
+    </view>
+    <view class="row member" wx:for="{{entries}}" wx:key="name">
+      <view class="avatar a{{index%4}}">{{item.initial}}<image src="/art/candy-{{index%10}}.png" mode="aspectFit"/></view>
+      <text class="flex-one name">{{item.name}}</text>
+      <button class="link" bindtap="remove" data-i="{{index}}">移除</button>
+    </view>
+    <view wx:if="{{!entries.length}}" class="empty-block">
+      <image mode="aspectFit" src="/art/catalog-draw.png"/>
+      <view>还没有常用玩家</view>
+      <view class="muted">也可以在开局时输入姓名。</view>
+    </view>
+  </view>
+</view>

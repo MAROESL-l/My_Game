@@ -1,0 +1,16 @@
+# Caddy 反向代理示例 —— 域名 + 自动 HTTPS
+#
+# 使用方法:
+# 1. 把 yourdomain.com 换成你自己的域名,并确保域名已解析到这台服务器的公网 IP
+# 2. 服务器安装 Caddy: https://caddyserver.com/docs/install
+# 3. 把这个文件内容放到 /etc/caddy/Caddyfile(去掉 .example 后缀)
+# 4. sudo systemctl reload caddy   (或 sudo systemctl enable --now caddy)
+# 5. 配合这种反向代理时,table-score 本身可以继续只监听 127.0.0.1(HOST=127.0.0.1),
+#    不需要直接对公网暴露 4187 端口
+
+yourdomain.com {
+    reverse_proxy 127.0.0.1:4187
+
+    # 让后端拿到真实访客 IP(配合 server.mjs 的 TRUST_PROXY=1 环境变量一起用)
+    header_up X-Real-IP {remote_host}
+}

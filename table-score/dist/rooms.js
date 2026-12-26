@@ -1,4 +1,4 @@
-import { renderGameRoom } from './identity.js?v=1.16.0';
+import { renderGameRoom } from './identity.js?v=1.17.0';
 import { roomModes } from './room-modes.js?v=1.15.0';
 import {gameProgress, gameTotals} from './game.js?v=1.10.5';
 import {candyPiece, candyOrbit, tableArt} from './candy.js?v=1.10.5';

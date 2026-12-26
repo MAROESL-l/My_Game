@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/mine/index",
+    "pages/profile/index",
+    "pages/setup/index",
+    "pages/game/index",
+    "pages/seasons/index",
+    "pages/first/index",
+    "pages/history/index",
+    "pages/players/index",
+    "pages/room/index",
+    "pages/arcade/index"
+  ],
+  "tabBar": {
+    "color": "#896679",
+    "selectedColor": "#ad365f",
+    "backgroundColor": "#fffdfa",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/index",
+        "text": "首页",
+        "iconPath": "art/tab-home.png",
+        "selectedIconPath": "art/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/mine/index",
+        "text": "我的",
+        "iconPath": "art/tab-mine.png",
+        "selectedIconPath": "art/tab-mine-active.png"
+      }
+    ]
+  },
+  "window": {
+    "navigationBarTitleText": "同桌派对",
+    "navigationBarTextStyle": "black",
+    "navigationBarBackgroundColor": "#fff8f4",
+    "backgroundColor": "#fff8f4",
+    "backgroundTextStyle": "dark"
+  },
+  "networkTimeout": { "request": 30000 },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

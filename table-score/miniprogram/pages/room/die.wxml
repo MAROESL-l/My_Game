@@ -1,0 +1,5 @@
+<template name="die">
+  <view class="die die-{{face}}" aria-label="{{face}} 点">
+    <view wx:for="{{dots}}" wx:key="*this" class="pip p{{item}}" />
+  </view>
+</template>

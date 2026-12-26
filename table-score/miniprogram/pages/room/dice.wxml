@@ -1,0 +1,81 @@
+<import src="die.wxml"/>
+<view class="card">
+  <view class="between">
+    <view class="label">第 {{round}} 局 · 共 {{table.max}} 颗</view>
+    <view class="seat-tag {{table.wild ? 'ready' : ''}}">{{table.wild ? '1 点万能' : '1 点只算 1'}}</view>
+  </view>
+  <block wx:if="{{phase === 'playing'}}">
+    <view class="section-title center top">{{table.mine ? '轮到你了' : '轮到 ' + table.turn + ' 叫骰'}}</view>
+    <view class="center muted">{{table.last ? table.last.name + ' 叫了 ' + table.last.count + ' 个 ' + table.last.face + ' 点' : '本局还没有人叫骰'}}</view>
+    <button class="peek top" bindtap="peek">
+      <view class="row dice-row">
+        <block wx:if="{{hand.length}}">
+          <template wx:for="{{hand}}" wx:key="index" is="die" data="{{...item}}"/>
+        </block>
+        <block wx:else>
+          <view class="die covered" wx:for="{{5}}" wx:key="index">?</view>
+        </block>
+      </view>
+      <view class="peek-hint">{{hand.length ? '收起骰子' : '查看我的骰子'}}</view>
+    </button>
+    <block wx:if="{{table.mine}}">
+      <view wx:if="{{table.full}}" class="muted top center">已叫到最大数量和点数，请开骰。</view>
+      <block wx:else>
+        <view class="between top">
+          <view class="label">叫骰数量</view>
+          <view class="stepper">
+            <button bindtap="changeCount" data-step="-1" disabled="{{table.bid.count === table.bid.minimum}}">−</button>
+            <text>{{table.bid.count}} 个</text>
+            <button bindtap="changeCount" data-step="1" disabled="{{table.bid.count === table.max}}">＋</button>
+          </view>
+        </view>
+        <view class="between top faces">
+          <button wx:for="{{table.faces}}" wx:key="face" class="{{table.bid.face === item.face ? 'picked' : ''}}" data-face="{{item.face}}" bindtap="pickFace" disabled="{{item.blocked}}" aria-label="选择 {{item.face}} 点">
+            <template is="die" data="{{...item}}"/>
+          </button>
+        </view>
+        <view class="center muted bid-hint">{{table.bid.face === 1 && table.wild ? '叫 1 点后，本局的 1 不再万能。' : table.bid.face + ' 点至少叫 ' + table.bid.minimum + ' 个'}}</view>
+      </block>
+      <view class="row gap top">
+        <button wx:if="{{table.last}}" class="btn secondary flex-one" bindtap="act" data-action="challenge" disabled="{{busy}}">开骰</button>
+        <button wx:if="{{!table.full}}" class="btn primary flex-one" bindtap="act" data-action="bid" disabled="{{busy}}">叫 {{table.bid.count}} 个 {{table.bid.face}} 点</button>
+      </view>
+    </block>
+    <view wx:else class="muted center top">等上家叫完，你可以加叫或开骰。</view>
+    <view class="label top">叫骰顺序</view>
+    <view class="chips">
+      <text class="chip {{item.name === table.turn ? 'current' : ''}}" wx:for="{{people}}" wx:key="name">{{item.name}}{{item.me ? '（我）' : ''}}</text>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view class="center top">
+      <view class="muted">{{table.last.name}} 叫了 {{table.last.count}} 个 {{table.last.face}} 点，{{table.result.challenger}} 开骰</view>
+      <view class="section-title verdict">{{table.result.loser}} 输了</view>
+      <view>全桌有 {{table.result.actual}} 个 {{table.last.face}} 点{{table.wild ? '（含 1 点）' : ''}}，{{table.result.actual >= table.last.count ? '叫骰成立' : '数量不足'}}。</view>
+    </view>
+    <view class="hands">
+      <view wx:for="{{table.hands}}" wx:for-item="player" wx:key="name" class="row seat">
+        <view class="flex-one player-name">{{player.name}}{{player.name === room.name ? '（我）' : ''}}</view>
+        <view class="row dice-row">
+          <view wx:for="{{player.dice}}" wx:key="index" class="result-face {{item.hit ? 'hit' : ''}}">
+            <template is="die" data="{{...item}}"/>
+          </view>
+        </view>
+        <view class="label hit-count">{{player.hits}} 个</view>
+      </view>
+    </view>
+    <button wx:if="{{room.host}}" class="btn primary top" bindtap="act" data-action="next" disabled="{{busy}}">再来一局</button>
+    <view class="muted top center">下一局由 {{table.result.loser}} 先叫{{room.host ? '' : '，等待房主开始'}}</view>
+  </block>
+</view>
+
+<view class="card">
+  <view class="section-title">叫骰记录</view>
+  <view class="row seat" wx:for="{{table.history}}" wx:key="index">
+    <view class="flex-one truncate">{{item.name}}</view>
+    <view class="label">{{item.count}} 个 {{item.face}} 点</view>
+  </view>
+  <view wx:if="{{!table.history.length}}" class="muted top">首局房主先叫，之后输家先叫。</view>
+  <button wx:if="{{room.host}}" class="link top" data-action="reset" bindtap="act" disabled="{{busy}}">返回大厅</button>
+</view>

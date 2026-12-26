@@ -1,0 +1,77 @@
+<view class="arcade arcade-{{mode}}">
+  <view class="scorebar">
+    <view class="ticket">
+      <view class="ticket-half">
+        <view class="score-label"><image src="/art/candy-1.png" mode="aspectFit"/>本局得分</view>
+        <text class="points {{best >= 100000 ? 'smaller' : ''}}">{{score}}</text>
+        <text wx:for="{{gains}}" wx:key="id" class="gain">+{{item.delta}}</text>
+      </view>
+      <view class="ticket-half record">
+        <view class="score-label"><text class="star">★</text>最高分</view>
+        <text class="points {{best >= 100000 ? 'smaller' : ''}}">{{best}}</text>
+      </view>
+    </view>
+    <button class="arc-btn major" bindtap="toggle" hover-class="pushed" disabled="{{missingCanvas}}">{{action}}</button>
+  </view>
+  <view wx:if="{{mode === 'drops'}}" class="block-info">
+    <view class="metric">下一块
+      <view class="preview">
+        <view wx:for="{{next}}" wx:key="id" class="preview-cell" style="transform:translate({{item.x * 100}}%,{{item.y * 100}}%)">
+          <view class="jelly tone-{{item.color}}"></view>
+        </view>
+      </view>
+    </view>
+    <view class="metric">消行<text class="metric-value">{{lines}}</text></view>
+    <view class="metric">等级<text class="metric-value">{{level}}</text></view>
+  </view>
+  <view class="stage">
+    <view class="ribbon" style="--board-width:{{boardWidth}}px;--board-height:{{boardHeight}}px">
+      <view class="mat" bindtouchstart="touchStart" catchtouchmove="touchMove" bindlongpress="softDrop" bindtouchend="touchEnd" bindtouchcancel="touchCancel">
+        <canvas wx:if="{{mode === 'snake'}}" id="snake" type="2d" class="snake-canvas"></canvas>
+        <block wx:elif="{{mode === 'merge'}}">
+          <view class="sockets">
+            <view class="socket" wx:for="{{sockets}}" wx:key="*this"><view class="inset"></view></view>
+          </view>
+          <view wx:for="{{tiles}}" wx:key="id" class="tile" style="transform:translate({{item.at % 4 * 100}}%,{{(item.at - item.at % 4) * 25}}%);">
+            <view class="jelly number tone-{{item.color}} digits-{{item.digits}} {{item.effect}}">{{item.value}}</view>
+          </view>
+        </block>
+        <block wx:elif="{{mode === 'drops'}}">
+          <view wx:for="{{settled}}" wx:key="id" class="unit" style="transform:translate({{item.x * 100}}%,{{item.y * 100}}%);">
+            <view class="jelly tone-{{item.color}}"></view>
+          </view>
+          <view wx:for="{{ghost}}" wx:key="id" class="unit" style="transform:translate({{item.x * 100}}%,{{item.y * 100}}%);">
+            <view class="outline tone-{{item.color}}"></view>
+          </view>
+          <view wx:for="{{active}}" wx:key="id" class="unit" style="transform:translate({{item.x * 100}}%,{{item.y * 100}}%);">
+            <view class="jelly tone-{{item.color}}"></view>
+          </view>
+          <view wx:for="{{flashes}}" wx:key="id" class="flash" style="top:{{item.y * 100 / 17}}%;"></view>
+        </block>
+      </view>
+    </view>
+    <view class="shade {{phase === 'ready' ? 'soft' : ''}}" wx:if="{{overlay || missingCanvas}}">
+      <view class="notice">
+        <image wx:if="{{phase === 'ready'}}" class="art" src="/art/{{mode}}.webp" mode="aspectFill" webp="{{true}}"/>
+        <image wx:else class="badge" src="/art/catalog-{{mode}}.png" mode="aspectFit"/>
+        <view class="headline">{{missingCanvas ? '请更新微信后再试' : overlay}}</view>
+        <block wx:if="{{!missingCanvas}}">
+          <view wx:if="{{phase === 'ready'}}" class="description">{{mode === 'snake' ? '每吃一颗糖得 1 分' : '拼满一行就能消除'}}</view>
+          <view wx:else class="description">本局 {{score}} 分<text wx:if="{{mode === 'drops'}}"> · 消除 {{lines}} 行</text></view>
+          <view class="choices">
+            <button wx:if="{{secondary}}" class="arc-btn" bindtap="secondaryAction" hover-class="pushed">{{secondary}}</button>
+            <button class="arc-btn major" bindtap="toggle" hover-class="pushed">{{action}}</button>
+          </view>
+        </block>
+      </view>
+    </view>
+  </view>
+  <view class="hint">{{hint}}</view>
+  <view wx:if="{{mode === 'snake' || mode === 'merge'}}" class="keypad">
+    <button wx:for="{{keys}}" wx:key="key" class="arc-btn key" hover-class="pushed"
+      disabled="{{missingCanvas || (mode === 'snake' && phase === 'ended')}}"
+      data-key="{{item.key}}" bindtap="keyTap" bindlongpress="keyTap" aria-label="{{item.label}}">
+      <text>{{item.icon}}</text>
+    </button>
+  </view>
+</view>

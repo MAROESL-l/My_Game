@@ -144,6 +144,27 @@
 .identity dialog .candy-piece { width:5rem; height:5rem; }
 .identity dialog p { text-align:center; margin-top:1rem; color:#58395d; font-size:1rem; }
 .identity dialog .k-primary { width:100%; }
+/* Keep the close button in the same place for all three roles. */
+.killer dialog[open] {
+  display:flex; flex-direction:column; min-height:min(30rem,calc(100dvh - 2.5rem));
+}
+.killer dialog h2 { flex:1; justify-content:center; margin:.85rem 0; }
+.killer-mission { display:grid; gap:.55rem; margin:0 0 1.25rem; }
+.killer-mission div {
+  display:grid; grid-template-columns:auto minmax(0,1fr); align-items:center; gap:.75rem;
+  padding:.8rem .9rem; border-radius:.9rem; color:var(--plum); background:var(--lilac);
+}
+.killer-mission .killer-target { color:#922546; background:#ffe6ec; }
+.killer-mission dt { font-size:.9rem; font-weight:660; }
+.killer-mission dd { margin:0; text-align:right; font-size:1.12rem; font-weight:800; }
+@media (max-height:500px) {
+  .killer dialog { padding:1rem; }
+  .killer dialog p { margin:0; }
+  .killer dialog h2 { flex-direction:row; justify-content:center; margin:.5rem 0; font-size:1.5rem; }
+  .killer dialog .candy-piece { width:2.5rem; height:2.5rem; }
+  .killer-mission { margin-bottom:.75rem; }
+  .killer-mission div { padding:.5rem .75rem; }
+}
 @media (hover:hover) {
   .identity button:enabled:hover { filter:brightness(.96); }
 }

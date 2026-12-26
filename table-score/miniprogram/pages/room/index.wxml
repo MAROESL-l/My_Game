@@ -1,0 +1,221 @@
+<import src="die.wxml"/>
+
+<view wx:if="{{solo}}" class="solo-stage">
+  <view class="solo-title">大话骰</view>
+  <view class="solo-sub">单人骰盅 · 5 颗骰子</view>
+  <button class="solo-cup {{rolling ? 'shaking' : ''}}" bindtap="peek">
+    <image wx:if="{{!hand.length}}" mode="aspectFit" src="/art/dice-cup.png"/>
+    <view wx:else class="solo-dice">
+      <template wx:for="{{hand}}" wx:key="index" is="die" data="{{...item}}"/>
+    </view>
+  </button>
+  <view class="solo-tip">{{rolling ? '摇骰中…' : hand.length ? '轻点收起骰子' : rolled ? '轻点骰盅查看' : '轻点骰盅或按钮摇骰'}}</view>
+  <button class="btn solo-roll" disabled="{{rolling}}" bindtap="roll">{{rolled ? '再摇一次' : '摇骰子'}}</button>
+</view>
+
+<view wx:else class="page room-page">
+  <view class="between sheet-head">
+    <view class="flex-one">
+      <view class="sheet-title">{{title}}</view>
+      <view wx:if="{{!room}}" class="muted">{{subtitle}}</view>
+      <view wx:else class="row">
+        <text class="truncate my-name">{{room.host ? '房主' : room.mode ? '玩家' : '观众'}} · {{room.name}}</text>
+        <text class="signal {{room.status === '已连接' ? 'online' : ''}}">{{room.status}}</text>
+      </view>
+    </view>
+    <image src="{{art}}" mode="aspectFit"/>
+  </view>
+
+  <block wx:if="{{!room}}">
+    <view class="card">
+      <view class="tabs row">
+        <button class="{{host ? 'selected' : ''}}" data-tab="create" bindtap="setHost" disabled="{{busy}}">创建房间</button>
+        <button class="{{!host ? 'selected' : ''}}" data-tab="join" bindtap="setHost" disabled="{{busy}}">加入房间</button>
+      </view>
+      <block wx:if="{{!host}}">
+        <view class="label field-gap">房间号</view>
+        <view class="row gap">
+          <input class="input flex-one code-field" type="number" value="{{code}}" placeholder="6 位数字" maxlength="6" data-field="code" bindinput="type" disabled="{{busy}}" />
+          <button class="btn secondary" bindtap="scan" disabled="{{busy}}"><image class="shortcut" src="/art/ico-scan.png"/>扫码</button>
+        </view>
+      </block>
+      <view class="label field-gap">你的昵称</view>
+      <input class="input" placeholder="让同桌认出你" value="{{name}}" maxlength="12" data-field="name" bindinput="type" disabled="{{busy}}"/>
+      <block wx:if="{{host && mode}}">
+        <block wx:if="{{mode === 'roles'}}">
+          <include src="roles.wxml"/>
+        </block>
+        <block wx:elif="{{mode === 'dice'}}">
+          <view class="between field-gap">
+            <view class="label">游玩人数 <text class="muted">含房主</text></view>
+            <view class="stepper">
+              <button data-step="-1" bindtap="setCapacity" disabled="{{capacity === 2}}">−</button>
+              <text>{{capacity}} 人</text>
+              <button data-step="1" bindtap="setCapacity" disabled="{{capacity >= 10}}">＋</button>
+            </view>
+          </view>
+        </block>
+        <block wx:else>
+          <view class="label field-gap">游玩人数 <text class="muted">含房主</text></view>
+          <view class="numbers between">
+            <button wx:for="{{numbers}}" wx:key="*this" data-number="{{item}}" class="{{item === capacity ? 'chosen' : ''}}" bindtap="setCapacity">{{item}}</button>
+          </view>
+        </block>
+      </block>
+      <view class="muted entry-help" wx:if="{{!mode}}">{{host ? '由你记分，其他人可凭房间号查看比分。' : '可加入记分、身份分配或大话骰房间。'}}</view>
+      <view wx:if="{{error}}" class="error">{{error}}</view>
+      <button class="btn primary top" loading="{{busy}}" disabled="{{busy || (host && mode === 'roles' && draft.reason)}}" bindtap="connect">{{host ? '创建房间' : '加入房间'}}</button>
+      <button wx:if="{{mode === 'dice'}}" class="btn secondary top" bindtap="solo">单人摇骰</button>
+    </view>
+
+    <view wx:if="{{preview.length && host}}" class="card">
+      <view class="section-title">身份一览</view>
+      <view class="chips">
+        <view wx:for="{{preview}}" wx:key="name" class="chip chip-{{index}}">
+          <image class="piece" src="/art/candy-{{index}}.png"/>{{item.name}} × {{item.count}}
+        </view>
+      </view>
+      <view class="muted top">{{mode === 'killer' ? '老板和杀手用相同的动作互认。只有老板能看见击杀目标。' : '全员准备后，房主开始发牌。每个人只能看自己的身份。'}}</view>
+    </view>
+  </block>
+
+  <block wx:else>
+    <view wx:if="{{mismatch}}" class="notice">你已在 {{room.code}}。请先退出当前房间，再加入 {{mismatch}}。</view>
+    <view wx:if="{{phase === 'score' || phase === 'lobby' || phase === 'loading'}}" class="card ticket">
+      <view class="between">
+        <button class="copy" bindtap="copy" aria-label="复制房间号 {{room.code}}">
+          <view class="muted">房间号 · 点击复制</view>
+          <view class="code">{{room.code}}</view>
+        </button>
+        <view class="row gap">
+          <button class="btn secondary small" bindtap="invite">{{inviting ? '收起' : '房间码'}}</button>
+          <button class="btn primary small" open-type="share">邀请好友</button>
+        </view>
+      </view>
+      <view wx:if="{{inviting}}" class="invite">
+        <canvas type="2d" id="inviteQR" class="qr"/>
+        <view class="muted">在「同桌派对」里扫一扫，或输入上方房间号</view>
+      </view>
+    </view>
+
+    <view wx:if="{{phase === 'loading'}}" class="muted center top">正在同步房间…</view>
+
+    <view wx:elif="{{phase === 'score'}}">
+      <view class="card">
+        <view class="section-title">同桌成员 · {{people.length}}</view>
+        <view class="chips">
+          <view class="chip" wx:for="{{people}}" wx:key="name">
+            <image class="piece" src="/art/candy-{{index % 10}}.png"/>
+            <text class="truncate">{{item.name}}{{item.me ? '（我）' : ''}}</text>
+          </view>
+        </view>
+        <block wx:if="{{room.host}}">
+          <button wx:if="{{room.gameId}}" class="btn primary top" bindtap="openGame">打开记分台</button>
+          <block wx:else>
+            <view class="label top">选择记分方式</view>
+            <view class="score-grid">
+              <button class="row" wx:for="{{modes}}" wx:key="mode" bindtap="chooseScore" data-mode="{{item.mode}}">
+                <image mode="aspectFit" src="/art/catalog-{{item.mode}}.png"/>{{item.label}}
+              </button>
+            </view>
+          </block>
+        </block>
+        <view wx:elif="{{!board}}" class="muted top">等待房主开局…</view>
+      </view>
+      <view wx:if="{{board}}" class="card">
+        <view class="section-title">{{board.title}}</view>
+        <view class="muted board-hint">{{board.finished ? '已结算 · ' : ''}}{{board.progress}}{{board.first ? ' · 先手 ' + board.first : ''}}</view>
+        <scroll-view scroll-x="{{true}}" class="board">
+          <view class="board-inner">
+            <view class="board-row headers">
+              <view>玩家</view>
+              <view wx:for="{{board.players}}" wx:key="index">{{item}}</view>
+            </view>
+            <view class="board-row totals">
+              <view>累计</view>
+              <view wx:for="{{board.totals}}" wx:key="index">{{item === null ? '—' : item}}</view>
+            </view>
+            <view class="board-row" wx:for="{{board.rounds}}" wx:for-item="row" wx:key="id">
+              <view>第 {{row.id}} {{board.unit || '轮'}}</view>
+              <view wx:for="{{row.scores}}" wx:key="index">{{item === null ? '—' : item}}</view>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+    </view>
+
+    <block wx:elif="{{phase === 'lobby'}}">
+      <view wx:if="{{editing}}" class="card">
+        <view class="section-title">修改身份和人数</view>
+        <include src="roles.wxml"/>
+        <view class="muted">保留当前房间号，修改后同桌玩家需重新准备。</view>
+        <view wx:if="{{error}}" class="error">{{error}}</view>
+        <view class="row top gap">
+          <button class="btn secondary flex-one" bindtap="cancelEdit" disabled="{{busy}}">取消</button>
+          <button class="btn primary flex-one" data-action="configure" bindtap="act" loading="{{busy}}" disabled="{{busy || draft.reason}}">保存设置</button>
+        </view>
+      </view>
+
+      <view wx:else class="card">
+        <view class="section-title">已入座 {{people.length}} / {{occupied}}</view>
+        <view class="seat row" wx:for="{{people}}" wx:key="name">
+          <image class="piece" src="/art/candy-{{index % 10}}.png"/>
+          <text class="truncate flex-one">{{item.name}}{{item.me ? '（我）' : ''}}</text>
+          <text class="seat-tag {{item.ready ? 'ready' : ''}}">{{item.host ? '房主' : item.ready ? '已准备' : '未准备'}}</text>
+          <button wx:if="{{room.host && !item.host}}" class="remove" aria-label="移除{{item.name}}" data-name="{{item.name}}" data-action="remove" bindtap="act" disabled="{{busy}}">×</button>
+        </view>
+        <block wx:if="{{lineup.length}}">
+          <view class="between top">
+            <text class="label">本局身份牌</text>
+            <button wx:if="{{room.host && mode === 'roles'}}" class="link" bindtap="editRoles">修改身份和人数</button>
+          </view>
+          <view class="chips">
+            <view wx:for="{{lineup}}" wx:key="name" class="chip">{{item.name}} × {{item.count}}</view>
+          </view>
+        </block>
+        <button wx:if="{{room.host}}" class="btn primary top" data-action="start" bindtap="act" loading="{{busy}}" disabled="{{busy || missing > 0 || waiting > 0}}">{{missing ? '还差 ' + missing + ' 人入座' : waiting ? '等待 ' + waiting + ' 人准备' : '开始游戏'}}</button>
+        <block wx:else>
+          <button class="btn top {{ready ? 'secondary' : 'primary'}}" data-action="ready" bindtap="act" loading="{{busy}}" disabled="{{busy}}">{{ready ? '取消准备' : '准备'}}</button>
+          <view class="muted center top" wx:if="{{ready}}">准备好了，等待房主开始游戏。</view>
+        </block>
+        <button wx:if="{{mode === 'dice'}}" class="btn secondary top" bindtap="solo">单人摇骰</button>
+      </view>
+    </block>
+
+    <view wx:elif="{{phase === 'dealt'}}" class="card center">
+      <image class="dealt-art" src="/art/cards.png" mode="aspectFit"/>
+      <view class="section-title">第 {{round}} 局 · 身份已分配</view>
+      <view class="muted top">请遮挡屏幕，查看后记得收起身份。</view>
+      <button class="btn primary top" bindtap="showRole">查看我的身份</button>
+      <button wx:if="{{room.host}}" class="link top" data-action="reset" bindtap="act" disabled="{{busy}}">返回大厅再来一局</button>
+      <view class="veil" wx:if="{{secrets}}" catchtap="hideRole">
+        <view class="card identity-card">
+          <view class="muted">你的身份是</view>
+          <view class="role-title">{{secrets.role}}</view>
+          <view class="mission" wx:if="{{secrets.target}}"><view class="muted">击杀目标</view>{{secrets.target}}</view>
+          <view class="mission" wx:if="{{secrets.gesture}}"><view class="muted">互认动作</view>{{secrets.gesture}}</view>
+          <button class="btn primary top">收起身份</button>
+        </view>
+      </view>
+    </view>
+
+    <block wx:elif="{{table}}">
+      <include src="dice.wxml"/>
+    </block>
+  </block>
+
+  <view wx:if="{{mode === 'dice'}}" class="card">
+    <button class="between rules-toggle" bindtap="toggleRules">玩法说明<text class="link">{{(room ? rulesOpen : !rulesOpen) ? '收起' : '展开'}}</text></button>
+    <view class="rules" wx:if="{{room ? rulesOpen : !rulesOpen}}">
+      <view><text>看骰</text>每人 5 颗骰子。首局房主先叫，之后输家先叫。</view>
+      <view><text>叫骰</text>猜全桌至少有几个相同点数。{{!room && host ? '首叫至少 ' + (capacity + 1) + ' 个，叫 1 点可从 ' + capacity + ' 个起。' : '首叫至少比人数多 1 个，叫 1 点可从人数起叫。'}}下家加数量，或保持数量加点数。</view>
+      <view><text>万能点</text>1 点可以当任意点。叫过 1 点后，本局 1 只算 1。</view>
+      <view><text>开骰</text>不信上家就开骰。数量够，开骰的人输。数量不足，上家输。</view>
+    </view>
+  </view>
+  <view wx:if="{{room}}" class="room-foot">
+    <view class="muted">{{room.code}} · 闲置 24 小时后自动关闭</view>
+    <button class="link" bindtap="exit" disabled="{{busy}}">{{room.host ? '关闭房间' : '退出房间'}}</button>
+  </view>
+  <button class="link home" bindtap="home">回到同桌派对</button>
+</view>

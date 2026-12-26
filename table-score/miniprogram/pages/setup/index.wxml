@@ -1,0 +1,64 @@
+<view class="page">
+  <view class="between sheet-head">
+    <view class="flex-one">
+      <view class="sheet-title">{{title}}</view>
+      <view class="muted">{{room?'联机房间 '+room:mode==='skull'?'共九轮，选择本局记分方式。':'自定义计分项，随时加减分。'}}</view>
+    </view>
+    <image src="/art/catalog-{{mode}}.png" mode="aspectFit"/>
+  </view>
+  <block wx:if="{{waiting}}">
+    <view wx:if="{{error}}" class="card">
+      <view>{{error}}</view><button class="btn secondary field-gap" bindtap="home">返回首页</button>
+    </view>
+    <view wx:else class="muted">正在打开记分台…</view>
+  </block>
+  <block wx:elif="{{draft}}">
+    <view wx:if="{{mode==='skull'}}" class="row format">
+      <button class="card flex-one {{draft.skullScoring==='solo'?'chosen':''}}" data-type="solo" bindtap="choose">
+        <view class="portraits"><image src="/art/candy-2.png"/></view>单人记分
+      </button>
+      <button class="card flex-one {{draft.skullScoring==='multi'?'chosen':''}}" data-type="multi" bindtap="choose">
+        <view class="portraits"><image src="/art/candy-1.png"/><image src="/art/candy-2.png"/><image src="/art/candy-3.png"/></view>多人记分
+      </button>
+    </view>
+    <view wx:else class="card settings">
+      <view class="between">
+        <text class="section-title">游戏设置</text>
+        <picker wx:if="{{templates.length>1}}" range="{{templates}}" value="{{selected}}" bindchange="template">
+          <view class="link">使用模板 ⌄</view>
+        </picker>
+      </view>
+      <view class="label field-gap">游戏名称</view>
+      <input class="input" placeholder="例如，卡卡颂" maxlength="40" value="{{draft.title}}" data-field="title" bindinput="edit"/>
+      <view class="label field-gap">计分项</view>
+      <view wx:for="{{draft.items}}" wx:key="index" class="row field">
+        <input class="input flex-one" placeholder="计分项 {{index+1}}" maxlength="24" value="{{item}}" data-field="items" data-i="{{index}}" bindinput="edit"/>
+        <button class="minus" disabled="{{draft.items.length===1}}" aria-label="移除计分项" data-field="items" data-i="{{index}}" bindtap="resize">×</button>
+      </view>
+      <view class="between">
+        <button class="link" data-field="items" bindtap="resize">＋ 添加计分项</button>
+        <button class="link" bindtap="saveTemplate">{{existing?'更新同名模板':'存为模板'}}</button>
+      </view>
+    </view>
+    <view class="card roster" wx:if="{{mode!=='skull'||draft.skullScoring==='multi'}}">
+      <view class="between">
+        <view class="section-title">参与玩家 <text class="muted">· {{draft.players.length}} 人</text></view>
+        <button class="link" bindtap="manage">常用玩家 ›</button>
+      </view>
+      <view class="chips" wx:if="{{playerOptions.length}}">
+        <button wx:for="{{playerOptions}}" wx:key="name" class="chip {{item.selected?'selected':''}}" data-name="{{item.name}}" bindtap="favorite">{{item.selected?'✓':'＋'}} {{item.name}}</button>
+      </view>
+      <view wx:for="{{draft.players}}" wx:key="index" class="row field">
+        <image class="sticker" src="/art/candy-{{index%10}}.png" mode="aspectFit"/>
+        <input class="input flex-one" placeholder="{{suggested[index]}}" value="{{item}}" data-field="players" data-i="{{index}}" maxlength="24" bindinput="edit"/>
+        <button class="minus" aria-label="移除座位" data-field="players" data-i="{{index}}" disabled="{{draft.players.length<=minimum}}" bindtap="resize">×</button>
+      </view>
+      <button class="link" data-field="players" bindtap="resize">＋ 添加玩家</button>
+    </view>
+    <view wx:if="{{mode==='custom'||draft.skullScoring}}" class="start">
+      <view wx:if="{{error}}" class="error">{{error}}</view>
+      <view wx:else class="muted">{{draft.skullScoring==='solo'?'每次加减 10 或 20 分，零分也可以直接保存。':'姓名可留空，开局后轻触名字即可修改。'}}</view>
+      <button class="btn primary" bindtap="start">开始{{draft.skullScoring==='solo'?'记分':'对局'}}　→</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,372 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 水晶、果冻绒毛和金饰 -->
+    <radialGradient id="mint" cx=".36" cy=".22" r=".82">
+      <stop stop-color="#eeff8e"/><stop offset=".55" stop-color="#8eeb6e"/><stop offset=".86" stop-color="#3cc67e"/><stop offset="1" stop-color="#20a895"/>
+    </radialGradient>
+    <radialGradient id="lagoon" cx=".32" cy=".19" r=".88">
+      <stop stop-color="#aaffff"/><stop offset=".49" stop-color="#49dafa"/><stop offset=".84" stop-color="#358aee"/><stop offset="1" stop-color="#6368d6"/>
+    </radialGradient>
+    <radialGradient id="coral" cx=".4" cy=".17" r=".85">
+      <stop stop-color="#fff08d"/><stop offset=".5" stop-color="#ffab51"/><stop offset=".87" stop-color="#ff6965"/><stop offset="1" stop-color="#ed477a"/>
+    </radialGradient>
+    <radialGradient id="iris" cx=".35" cy=".18" r=".85">
+      <stop stop-color="#ffd6fe"/><stop offset=".48" stop-color="#d69bff"/><stop offset=".86" stop-color="#9a6eea"/><stop offset="1" stop-color="#7058c8"/>
+    </radialGradient>
+    <radialGradient id="amber" cx=".4" cy=".18" r=".89">
+      <stop stop-color="#fffccd"/><stop offset=".47" stop-color="#ffe854"/><stop offset=".82" stop-color="#ffbc27"/><stop offset="1" stop-color="#fc873c"/>
+    </radialGradient>
+    <radialGradient id="rainbow" cx=".37" cy=".21" r=".86">
+      <stop stop-color="#fffccb"/><stop offset=".28" stop-color="#ff9bb7"/><stop offset=".53" stop-color="#cf83ff"/><stop offset=".74" stop-color="#52b6ff"/><stop offset=".89" stop-color="#49f1cd"/><stop offset="1" stop-color="#e7f574"/>
+    </radialGradient>
+    <radialGradient id="silk" cx=".4" cy=".25" r=".84">
+      <stop stop-color="#fff"/><stop offset=".54" stop-color="#fffdf4"/><stop offset=".82" stop-color="#e3e6ff"/><stop offset="1" stop-color="#b4b9ec"/>
+    </radialGradient>
+    <radialGradient id="shell" cx=".4" cy=".25" r=".78">
+      <stop stop-color="#fffbd3"/><stop offset=".6" stop-color="#fff2cc"/><stop offset=".92" stop-color="#ffc196"/><stop offset="1" stop-color="#ff9b84"/>
+    </radialGradient>
+    <radialGradient id="velvet" cx=".4" cy=".2" r=".92">
+      <stop stop-color="#9178cd"/><stop offset=".6" stop-color="#614997"/><stop offset="1" stop-color="#332961"/>
+    </radialGradient>
+    <linearGradient id="petal" x2=".28" y2="1"><stop stop-color="#ffdfef"/><stop offset=".5" stop-color="#ff97b4"/><stop offset="1" stop-color="#ff5e86"/></linearGradient>
+    <linearGradient id="gold" x2=".28" y2="1"><stop stop-color="#ffdd56"/><stop offset=".38" stop-color="#ffffb0"/><stop offset=".55" stop-color="#ffce49"/><stop offset="1" stop-color="#ff852b"/></linearGradient>
+    <linearGradient id="glass" x2=".25" y2="1"><stop stop-color="#fff"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <!-- 六种灵珠 -->
+    <g id="luster">
+      <circle cx="24" cy="24" r="20.2" stroke="#fff" stroke-width="1.4" stroke-opacity=".73" fill="none"/>
+      <path d="M7 21C10 5 30 0 39 14Q19 11 7 21" fill="url(#glass)"/>
+      <path d="M11 17q3-6 9-7" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <circle cx="8.5" cy="22" r="1.5" fill="#fff"/>
+      <path d="M23 41q10 1 15-8" stroke="#fff" stroke-width="2.3" stroke-linecap="round" fill="none" opacity=".6"/>
+    </g>
+    <!-- 光泽双眼、莓果色腮红 -->
+    <g id="eye" stroke="none">
+      <ellipse rx="4.2" ry="6.3" fill="#382743"/>
+      <path d="M-3.3 2.5q3.5 2 6.5-1Q2.5 6 0 5.3q-2.7 0-3.3-2.8" fill="#a679b2"/>
+      <circle cx="-1.2" cy="-2.7" r="1.8" fill="#fff"/><circle cx="1.4" cy="1.3" r=".88" fill="#fff"/>
+    </g>
+    <g id="eyes">
+      <use href="#eye" x="-14"/><use href="#eye" x="14"/>
+      <g fill="#ff849b" stroke="none" opacity=".8"><ellipse cx="-20" cy="6" rx="5.2" ry="2.7"/><ellipse cx="20" cy="6" rx="5.2" ry="2.7"/></g>
+    </g>
+    <g id="happy" stroke="#46263f" stroke-width="2.1" stroke-linecap="round" fill="none">
+      <use href="#eyes"/><path d="M-4 4Q0 10 4 4"/>
+    </g>
+    <g id="muzzle" stroke="#442940" stroke-width="2" stroke-linecap="round" fill="none">
+      <use href="#eyes"/><path d="M-5 6Q-2 9 0 5Q2 9 5 6M0 5V3"/><path d="M-3 2Q0 0 3 2L0 5Z" stroke="none" fill="#442940"/>
+    </g>
+    <g id="gleam" fill="white" stroke="none">
+      <ellipse rx="5.5" ry="2.9" transform="rotate(-22)" opacity=".77"/>
+      <circle cx="-7.5" cy="5.5" r="1.75" opacity=".95"/>
+    </g>
+    <path id="shine" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#fffacf" stroke="#ffc13a" stroke-width="1.3"/>
+    <path id="leaf" d="M0 0C-15 3-19-4-24-16Q-22-15-14-16C-3-17 2-12 0 0Z" stroke="#278968" stroke-width="2" fill="url(#mint)"/>
+    <g id="bloom" stroke="#ce426e" stroke-width="1.6">
+      <path d="M0-7C-9-14-13-3-8 0C-14 7-4 12 0 7C6 12 14 5 8 0C14-5 7-13 0-7Z" fill="url(#petal)"/>
+      <circle r="4" stroke="#d97a37" fill="url(#amber)"/>
+    </g>
+    <g id="sprig" stroke-linejoin="round" stroke-linecap="round">
+      <use href="#leaf"/><use href="#leaf" transform="scale(-.87 1.22)"/>
+      <path d="M-14-9Q-5-5 0 0L12-12" fill="none" stroke="#268c64" stroke-width="1.8"/>
+    </g>
+    <g id="moon" stroke="#d97e35" stroke-width="1.9" stroke-linejoin="round">
+      <path d="M5-11Q-3 2 11 5C1 17-13 7-10-4Q-7-12 5-11Z" fill="url(#gold)"/>
+    </g>
+    <g id="diamond" stroke-linejoin="round" stroke="#c56c37" stroke-width="1.6">
+      <path d="M-8 0L0-11L8 0L0 11Z" fill="url(#gold)"/><path d="M-4 0L0-6L4 0L0 6Z" stroke="none" fill="#fff"/>
+    </g>
+    <g id="droplet" stroke="#2374b3" stroke-width="1.8">
+      <path d="M0-13C-20 10 6 14 7 2Q7-2 0-13Z" fill="url(#lagoon)"/>
+      <circle cx="-3" cy="-1" r="1.9" fill="white" stroke="none"/>
+    </g>
+    <g id="bubble"><circle fill="url(#lagoon)" stroke="#328cd6" stroke-width="1.7" r="6"/><circle cx="-2" cy="-2" r="2" fill="#fff"/></g>
+  </defs>
+  <symbol id="orb-0" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22" fill="url(#mint)" stroke="#198669" stroke-width="2"/>
+    <path d="M15 30Q13 16 34 14Q36 33 20 34L31 19Z" fill="#fff" stroke="#1e906d" stroke-width="1.3"/>
+    <use href="#luster"/>
+  </symbol>
+  <symbol id="orb-1" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22" fill="url(#lagoon)" stroke="#2c6ac0" stroke-width="2"/>
+    <path d="M24 11C19 19 14 23 15 28C18 39 34 37 33 26Q33 22 24 11Z" fill="white" stroke="#2881cf" stroke-width="1.4"/>
+    <path d="M21 30q7 2 9-5-2 10-9 5" fill="#55cafc"/><use href="#luster"/>
+  </symbol>
+  <symbol id="orb-2" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22" fill="url(#coral)" stroke="#db5053" stroke-width="2"/>
+    <path d="M22 35C9 31 16 20 18 18L20 23Q25 19 23 11Q31 15 29 24L33 19C38 27 34 33 27 35Q31 31 25 24Q20 30 22 35Z" fill="white" stroke="#e6623e" stroke-width="1.4"/>
+    <use href="#luster"/>
+  </symbol>
+  <symbol id="orb-3" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22" fill="url(#iris)" stroke="#7742ba" stroke-width="2"/>
+    <path d="M26 12C20 21 25 28 35 27C32 39 15 36 14 26C13 18 18 13 26 12Z" fill="white" stroke="#9263d4" stroke-width="1.4"/>
+    <use href="#luster"/>
+  </symbol>
+  <symbol id="orb-4" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22" fill="url(#amber)" stroke="#ce7b19" stroke-width="2"/>
+    <path d="M24 10L28 17L34 15L32 21L39 25L32 29L34 35L28 33L24 40L20 33L14 35L16 29L9 25L16 21L14 15L20 17Z" fill="#fff" stroke="#ea9114" stroke-width="1.4"/>
+    <circle cx="24" cy="25" r="5" fill="#ffc932"/><use href="#luster"/>
+  </symbol>
+  <symbol id="orb-5" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="22" fill="url(#rainbow)" stroke="#8263bf" stroke-width="2"/>
+    <path d="M24 11L28 20L38 21L30 27L32 37L24 31L16 37L18 27L10 21L20 20Z" stroke-width="1.5" stroke="#955fce" fill="white"/>
+    <use href="#luster"/>
+  </symbol>
+<!-- 叶芽羊 -->
+  <defs>
+    <g id="f0" stroke="#317863" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+<g id="hoof"><path d="M42 70Q29 91 45 90Q52 88 51 77" fill="url(#velvet)" stroke="#473c68"/></g><use href="#hoof" transform="translate(120) scale(-1 1)"/>
+      <path d="M24 56Q14 35 37 30Q46 15 61 25Q79 16 86 32Q104 35 97 55Q108 75 88 78Q79 92 63 83Q48 92 35 79Q13 77 24 56Z" fill="url(#mint)"/>
+      <g id="budear"><path d="M37 45Q27 33 10 41Q15 62 32 55Z" fill="url(#mint)"/><path d="M30 48L17 44" fill="none"/><path d="M38 35C26 15 5 33 22 42Q29 45 28 37" fill="url(#amber)" stroke="#b36725"/></g><use href="#budear" transform="translate(120) scale(-1 1)"/>
+      <path d="M28 53C28 23 90 22 92 52Q95 78 59 77Q25 77 28 53" fill="url(#silk)"/>
+      <path d="M33 41Q26 26 45 27Q55 17 65 25Q80 19 83 33Q96 40 85 46Q76 49 71 41Q58 51 47 41Q39 46 33 41" fill="url(#mint)"/>
+      <use href="#muzzle" x="60" y="57"/><use href="#sprig" transform="translate(59 28) scale(.94)"/><use href="#gleam" x="45" y="33"/>
+    </g>
+  </defs>
+  <symbol id="sp-0" viewBox="0 0 120 100"><use href="#f0"/></symbol>
+  <!-- 泡泡鳐 -->
+  <defs>
+    <g id="f1" stroke="#27639c" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+<path d="M66 62C82 29 73 5 46 18" stroke-width="6" fill="none"/><path d="M66 62C82 29 73 5 46 18" stroke-width="2" fill="none" stroke="#70ebff"/>
+      <use href="#bubble" x="47" y="18"/>
+      <g id="mfin"><path d="M46 44C10 46 5 13 4 35Q4 69 47 72" fill="url(#lagoon)"/><path d="M15 51L24 45L27 55L37 50" fill="none" stroke="#d6fffb" stroke-width="3"/></g><use href="#mfin" transform="translate(120) scale(-1 1)"/>
+      <path d="M36 54Q15 30 33 31Q40 32 47 42Q60 37 73 42Q81 29 89 32Q99 34 84 55" fill="url(#lagoon)"/>
+      <path d="M23 58C23 33 96 31 97 58Q98 81 60 85Q20 80 23 58Z" fill="url(#lagoon)"/>
+      <path d="M27 58Q40 67 47 62Q60 57 73 62Q80 67 93 58C93 89 29 89 27 58" fill="url(#silk)" stroke="none"/>
+      <use href="#happy" transform="translate(60 59) scale(1.13)"/><use href="#gleam" x="46" y="46"/>
+      <use href="#bubble" transform="translate(91 12) scale(.65)"/><use href="#bubble" transform="translate(103 22) scale(1.08)"/>
+    </g>
+  </defs>
+  <symbol id="sp-1" viewBox="0 0 120 100"><use href="#f1"/></symbol>
+  <!-- 灯火蛾 -->
+  <defs>
+    <g id="f2" stroke="#ab4255" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+<g id="redwing"><path d="M56 52C35-2-7 12 17 50C-1 80 35 89 53 64Z" fill="url(#coral)"/>
+        <path d="M44 53C15 49 12 16 21 26Q36 28 44 53M35 59Q13 61 22 72Q28 76 35 59" fill="#ffedb5" stroke="none"/>
+        <path d="M50 38Q49 20 40 15" stroke="#673649" stroke-width="3.2" fill="none"/>
+        <circle cx="40" cy="15" r="5" fill="url(#amber)"/></g><use href="#redwing" transform="translate(120) scale(-1 1)"/>
+      <ellipse cx="60" cy="69" rx="17" ry="20" fill="url(#amber)"/>
+      <path d="M45 75Q60 83 75 75" stroke="#ff9450" stroke-width="5" fill="none"/>
+      <path d="M33 51Q32 29 60 29Q89 29 87 52L91 58L83 59Q75 74 60 66Q49 74 37 60L29 59Z" fill="url(#shell)"/>
+      <use href="#happy" x="60" y="51"/><use href="#diamond" transform="translate(60 33) scale(.65)"/>
+      <use href="#gleam" x="23" y="23"/>
+    </g>
+  </defs>
+  <symbol id="sp-2" viewBox="0 0 120 100"><use href="#f2"/></symbol>
+  <!-- 月绒兔 -->
+  <defs>
+    <g id="f3" stroke="#6d4598" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+<path d="M41 54Q12 37 18 14C23-4 52 16 51 48M67 46C70-4 100-1 100 19Q98 42 75 50" fill="url(#iris)"/>
+      <path d="M44 41Q19 26 27 13Q39 13 44 41M77 42Q78 15 93 13Q97 27 77 42" fill="url(#petal)" stroke="none"/>
+      <circle cx="88" cy="72" r="11" fill="url(#silk)"/>
+      <ellipse cx="60" cy="73" rx="24" ry="17" fill="url(#iris)"/>
+      <g id="bunnyfoot"><ellipse cx="40" cy="83" rx="10" ry="8" fill="url(#silk)"/></g><use href="#bunnyfoot" transform="translate(120) scale(-1 1)"/>
+      <path d="M31 53Q34 32 60 32Q86 32 89 52Q108 77 61 77Q11 77 31 53Z" fill="url(#iris)"/>
+      <path d="M34 65Q39 53 50 59Q60 50 70 59Q86 53 86 66C78 78 41 78 34 65" stroke="none" fill="url(#silk)"/>
+      <use href="#muzzle" x="60" y="56"/><use href="#moon" transform="translate(59 38) scale(.64)"/>
+      <use href="#gleam" x="30" y="12"/>
+    </g>
+  </defs>
+  <symbol id="sp-3" viewBox="0 0 120 100"><use href="#f3"/></symbol>
+  <!-- 铃羽雀 -->
+  <defs>
+    <g id="f4" stroke="#aa581b" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+<path d="M85 60Q103 44 112 52Q114 61 102 65Q117 78 83 76Z" fill="url(#coral)"/>
+      <g id="feet"><path d="M43 74Q27 92 48 88L55 77" fill="url(#coral)"/></g><use href="#feet" transform="translate(120) scale(-1 1)"/>
+      <path d="M20 54Q23 21 56 21Q95 20 96 57Q94 89 56 85Q18 84 20 54Z" fill="url(#amber)"/>
+      <path d="M47 24Q27 12 36 8Q45 6 55 17Q66-1 70 13Q72 20 64 25" fill="url(#coral)"/>
+      <path d="M29 51C26 35 46 31 52 44C59 29 75 38 75 52C77 87 36 91 29 51" fill="url(#shell)" stroke="none"/>
+      <path d="M78 55Q91 47 98 74Q76 76 78 55Z" fill="url(#amber)"/>
+      <use href="#eyes" transform="translate(51 48) scale(.95)"/>
+      <path d="M44 53Q51 45 58 53L51 59Z" fill="url(#coral)"/>
+      <path d="M34 66Q52 74 76 65" fill="none" stroke="#bb4a32" stroke-width="4"/>
+      <circle cx="53" cy="74" r="7.5" fill="url(#gold)"/>
+      <path d="M50 75L56 75M53 76V81" stroke="#b8711d"/>
+      <use href="#gleam" x="39" y="30"/>
+    </g>
+  </defs>
+  <symbol id="sp-4" viewBox="0 0 120 100"><use href="#f4"/></symbol>
+<!-- 竹笋貘 -->
+  <defs>
+    <g id="f5" stroke="#23755d" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+<path d="M88 60Q108 31 102 50L112 49Q115 68 91 69Z" fill="url(#mint)"/>
+      <ellipse cx="62" cy="58" rx="37" ry="27" fill="url(#mint)"/>
+      <path d="M56 37C76 36 79 53 79 80Q66 86 50 82Z" fill="url(#silk)" stroke="none"/>
+      <g id="tapirfoot"><rect x="34" y="70" width="16" height="18" rx="7" fill="url(#mint)"/></g><use href="#tapirfoot" transform="translate(120) scale(-1 1)"/>
+      <path d="M28 41Q10 32 21 21Q32 13 41 33M59 36Q69 13 80 24Q90 35 71 46" fill="url(#mint)"/>
+      <path d="M21 56Q19 26 52 30Q79 31 77 57Q78 73 55 73Q55 81 40 82Q26 80 29 69Q21 67 21 56Z" fill="url(#shell)"/>
+      <path d="M27 50Q34 37 43 46Q48 57 33 60Q22 60 27 50M52 47Q62 38 70 50Q73 59 61 60Q50 60 52 47" fill="#70c077" stroke="none"/>
+      <use href="#eyes" transform="translate(48 52) scale(.91)"/>
+      <path d="M54 65Q56 88 30 81C18 73 24 61 31 66Q45 75 41 64" fill="url(#mint)"/>
+      <path d="M33 34Q33 23 47 6Q61 18 61 34Q48 41 33 34Z" fill="url(#mint)"/>
+      <path d="M37 23L55 31M57 20L39 33" fill="none" opacity=".7"/>
+      <use href="#gleam" x="86" y="44"/>
+    </g>
+  </defs>
+  <symbol id="sp-5" viewBox="0 0 120 100"><use href="#f5"/></symbol>
+  <!-- 潮汐獭 -->
+  <defs>
+    <g id="f6" stroke="#295990" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+<path d="M74 76Q98 80 101 51Q112 60 108 71Q99 91 72 87" fill="url(#lagoon)"/>
+      <ellipse cx="61" cy="69" rx="25" ry="21" fill="url(#lagoon)"/>
+      <g id="otter"><ellipse cx="38" cy="82" rx="10" ry="8" fill="url(#lagoon)"/>
+        <circle cx="30" cy="33" r="11" fill="url(#lagoon)"/><circle cx="30" cy="33" r="6" fill="#516aa0" stroke="none"/></g><use href="#otter" transform="translate(120) scale(-1 1)"/>
+      <path d="M25 46Q28 17 60 17Q93 17 95 46Q99 69 60 69Q21 69 25 46Z" fill="url(#lagoon)"/>
+      <path d="M28 51Q25 33 50 43L60 48Q96 28 92 52C85 73 35 73 28 51" fill="url(#silk)" stroke="none"/>
+      <use href="#muzzle" transform="translate(60 45) scale(1.1)"/>
+      <path d="M28 50L17 47M29 54L15 56M92 50L103 47M91 54L105 56" fill="none"/>
+      <use href="#gleam" x="47" y="26"/>
+      <g stroke="#ad6636">
+        <path d="M48 82Q32 73 44 67Q47 59 55 64Q62 57 67 65Q80 60 80 71Q84 74 72 83Q61 92 48 82Z" fill="url(#gold)"/>
+        <path d="M55 81L49 71M60 82L61 69M66 81L73 72" fill="none"/>
+      </g>
+      <g id="otterpaw"><ellipse cx="42" cy="73" rx="8" ry="6" fill="url(#lagoon)"/></g><use href="#otterpaw" transform="translate(120) scale(-1 1)"/>
+    </g>
+  </defs>
+  <symbol id="sp-6" viewBox="0 0 120 100"><use href="#f6"/></symbol>
+  <!-- 陶炉龟 -->
+  <defs>
+    <g id="f7" stroke="#97433d" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+<path d="M80 36Q66 24 75 14Q80 21 82 8Q94 17 89 28L96 22Q98 37 80 36" fill="url(#coral)"/>
+      <path d="M100 61Q112 63 115 54Q119 71 99 76Z" fill="url(#coral)"/>
+      <rect x="70" y="29" width="26" height="17" rx="6" fill="url(#shell)"/>
+      <rect x="67" y="25" width="31" height="8" rx="4" fill="url(#coral)"/>
+      <path d="M44 69Q45 35 76 35Q106 34 108 68L94 75H50Z" fill="url(#coral)"/>
+      <path d="M65 68C63 39 99 39 98 68Z" fill="url(#velvet)" stroke-width="3"/>
+      <path d="M74 65Q69 58 78 55Q76 60 86 51Q96 67 82 65Z" fill="url(#amber)" stroke="none"/>
+      <rect x="36" y="66" width="76" height="11" rx="5" fill="url(#shell)"/>
+      <path d="M37 70Q21 88 40 89Q50 90 55 76M77 77Q71 89 91 89Q105 88 92 76" fill="url(#coral)"/>
+      <ellipse cx="35" cy="54" rx="28" ry="23" fill="url(#coral)"/>
+      <path d="M9 55Q29 48 60 57C54 79 12 82 9 55" stroke="none" fill="url(#shell)"/>
+      <use href="#happy" transform="translate(31 55) scale(.83)"/>
+      <use href="#gleam" x="24" y="40"/>
+    </g>
+  </defs>
+  <symbol id="sp-7" viewBox="0 0 120 100"><use href="#f7"/></symbol>
+  <!-- 星云鹿 -->
+  <defs>
+    <g id="f8" stroke="#674398" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+<g id="deer"><path d="M37 47Q9 49 10 26Q28 23 37 39" fill="url(#iris)"/>
+      <path d="M30 41Q19 42 16 32Q24 31 30 41" stroke="none" fill="#feb1cc"/>
+      <path d="M47 37Q31 17 34 11M40 26L26 22" fill="none" stroke="#ba672e" stroke-width="9"/>
+      <path d="M47 37Q31 17 34 11M40 26L26 22" fill="none" stroke="#ffd361" stroke-width="5"/>
+      <path d="M39 68Q32 91 44 92Q50 93 50 72" fill="url(#iris)"/></g><use href="#deer" transform="translate(120) scale(-1 1)"/>
+      <ellipse cx="60" cy="68" rx="23" ry="20" fill="url(#iris)"/>
+      <path d="M46 65Q60 94 74 65Z" fill="url(#silk)"/>
+      <path d="M30 47Q33 23 60 24Q87 23 90 47C103 81 17 81 30 47Z" fill="url(#iris)"/>
+      <ellipse cx="60" cy="60" rx="13" ry="9" fill="url(#silk)" stroke="none"/>
+      <use href="#muzzle" transform="translate(60 52) scale(1.08)"/>
+      <use href="#diamond" transform="translate(60 39) scale(.75)"/>
+      <use href="#gleam" x="44" y="36"/>
+      <g fill="white" stroke="none"><circle cx="74" cy="36" r="2.5"/><circle cx="80" cy="41" r="1.8"/></g>
+    </g>
+  </defs>
+  <symbol id="sp-8" viewBox="0 0 120 100"><use href="#f8"/></symbol>
+  <!-- 蜜糖蜂 -->
+  <defs>
+    <g id="f9" stroke="#9c581f" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round">
+<g id="beewing"><path d="M42 54C5-7-10 55 24 55Q-9 80 40 73Z" fill="url(#silk)" stroke="#7c9dcc"/>
+      <path d="M15 39L31 52" stroke="#fff" stroke-width="4"/>
+      <path d="M48 30Q43 11 36 12" stroke-width="3" fill="none"/><circle cx="36" cy="12" r="5" fill="url(#velvet)" stroke="#4f395c"/></g><use href="#beewing" transform="translate(120) scale(-1 1)"/>
+      <path d="M53 82L61 94L68 81" fill="url(#velvet)"/>
+      <ellipse cx="60" cy="67" rx="24" ry="21" fill="url(#amber)"/>
+      <path d="M38 73Q60 82 82 73" stroke="#744451" fill="none" stroke-width="7"/>
+      <path d="M25 44Q25 20 60 20Q95 20 95 44C98 76 22 76 25 44Z" fill="url(#amber)"/>
+      <path d="M31 47Q34 27 60 39Q86 27 89 47C90 70 30 70 31 47" fill="url(#shell)" stroke="none"/>
+      <use href="#happy" x="60" y="47"/><use href="#gleam" x="42" y="28"/>
+      <use href="#bloom" x="83" y="31"/>
+      <g id="beepaw"><ellipse cx="38" cy="69" rx="7" ry="5" fill="url(#velvet)" stroke="#664248"/></g><use href="#beepaw" transform="translate(120) scale(-1 1)"/>
+    </g>
+  </defs>
+  <symbol id="sp-9" viewBox="0 0 120 100"><use href="#f9"/></symbol>
+<!-- 成长形态的枝蔓、浪花、焰纹和羽饰 -->
+  <defs>
+    <g id="tide" stroke="#306bb5">
+      <path d="M27 69Q15 76 8 65Q-3 83 22 89Q48 97 92 89Q121 82 108 69Q100 77 90 68Q71 63 61 79Q51 66 27 69Z" fill="url(#lagoon)"/>
+      <path d="M22 80Q28 75 36 81T53 82M72 83Q79 78 83 81T98 80" stroke="white" fill="none"/>
+    </g>
+    <g id="fire" stroke="#bf4252">
+      <path d="M1 8C-12 4-9-7-2-13L-1-6Q5-10 4-18Q17-5 9 4Q5 9 1 8Z" fill="url(#coral)"/>
+      <path d="M2 6Q-5 3 2-5Q11 6 2 6" fill="url(#amber)" stroke="none"/>
+    </g>
+    <g id="aero" stroke="#7777c7">
+      <path d="M38 48C16 44 20 19 5 10Q0 33 12 45L5 43Q14 64 36 61Z" fill="url(#silk)"/>
+      <path d="M11 28Q18 48 30 46M17 48L25 53" stroke="#989afa" fill="none"/>
+    </g>
+    <g id="diadem" fill="url(#gold)" stroke="#be592d">
+      <path d="M-14 9L-21-8L-8-2L0-15L8-2L21-8L14 9Q0 5-14 9Z"/>
+      <path d="M-5 0L0-8L5 0L0 6Z" fill="url(#petal)"/>
+      <circle cx="-20" cy="-9" r="3"/><circle cx="20" cy="-9" r="3"/>
+    </g>
+    <path id="bamboo" d="M84 38L93 8L101 9L92 37Z M84 22L101 26" stroke="#358063" fill="url(#mint)"/>
+  </defs>
+  <symbol id="sp-10" viewBox="0 0 120 100">
+    <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <g id="vine"><path d="M36 77Q-1 69 10 28Q4 4 32 10Q43 13 31 23" fill="none" stroke="#2c8063" stroke-width="5"/><use href="#leaf" transform="translate(17 18) rotate(48) scale(.6)"/><use href="#bloom" x="12" y="32"/></g><use href="#vine" transform="translate(120) scale(-1 1)"/>
+      <use href="#f0"/>
+      <use href="#bloom" x="34" y="39"/><use href="#bloom" transform="translate(82 41) scale(.7)"/><use href="#diamond" x="60" y="83"/>
+    </g>
+  </symbol>
+  <symbol id="sp-11" viewBox="0 0 120 100">
+    <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <g id="curl"><path d="M52 53Q21 6 5 24Q29 21 20 45Q9 54 5 38Q-1 68 37 68" fill="url(#lagoon)" stroke="#255698"/></g><use href="#curl" transform="translate(120) scale(-1 1)"/>
+      <use href="#f1" transform="translate(9 1) scale(.85)"/>
+      <use href="#tide"/><use href="#droplet" x="60" y="37"/><use href="#bubble" x="14" y="13"/>
+    </g>
+  </symbol>
+  <symbol id="sp-12" viewBox="0 0 120 100">
+    <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <g id="flamewing"><path d="M53 40Q9 34 9 6C-4 26 12 42 7 71Q6 88 20 92Q17 75 38 76" stroke="#b13451" fill="url(#coral)"/></g><use href="#flamewing" transform="translate(120) scale(-1 1)"/>
+      <use href="#f2"/>
+      <g id="flameeye"><use href="#fire" transform="translate(24 44) scale(1.15)"/><use href="#diamond" transform="translate(29 69) scale(.7)"/></g><use href="#flameeye" transform="translate(120) scale(-1 1)"/><use href="#fire" x="60" y="29"/>
+    </g>
+  </symbol>
+  <symbol id="sp-13" viewBox="0 0 120 100">
+    <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M96 9C113 73 30 85 10 31C-12 118 150 113 96 9" fill="url(#gold)" stroke="#c57238"/>
+      <use href="#f3" transform="translate(9 1) scale(.82)"/>
+      <use href="#moon" transform="translate(60 32) scale(.77)"/><use href="#shine" x="108" y="71"/><use href="#shine" x="18" y="26"/>
+    </g>
+  </symbol>
+  <symbol id="sp-14" viewBox="0 0 120 100">
+    <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <g id="skyfeather"><use href="#aero"/></g><use href="#skyfeather" transform="translate(120) scale(-1 1)"/>
+      <use href="#f4" transform="translate(7 8) scale(.88)"/>
+      <path d="M72 58Q89 44 117 27Q114 51 97 56L102 60Q91 71 74 65" fill="url(#amber)" stroke="#b96b16"/><use href="#shine" x="20" y="21"/><use href="#diamond" transform="translate(48 35) scale(.7)"/>
+    </g>
+  </symbol>
+  <symbol id="sp-15" viewBox="0 0 120 100">
+    <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#bamboo"/><use href="#bamboo" transform="translate(32 -21) rotate(21)"/><use href="#sprig" transform="translate(86 34) rotate(-6)"/>
+      <use href="#f5"/>
+      <use href="#leaf" transform="translate(52 31) rotate(26) scale(.75)"/><use href="#sprig" transform="translate(86 78) rotate(13) scale(.9)"/><use href="#bloom" x="87" y="74"/>
+    </g>
+  </symbol>
+  <symbol id="sp-16" viewBox="0 0 120 100">
+    <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#tide"/>
+      <use href="#f6" transform="translate(5 -3) scale(.88)"/>
+      <path d="M25 63Q53 77 83 63Q99 59 99 36L115 42Q106 64 89 70L74 74L33 71Z" fill="url(#lagoon)" stroke="#2f6aad"/><use href="#droplet" transform="translate(60 33) scale(.72)"/><use href="#bubble" x="102" y="18"/><use href="#bubble" x="11" y="30"/>
+    </g>
+  </symbol>
+  <symbol id="sp-17" viewBox="0 0 120 100">
+    <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#fire" transform="translate(76 31) scale(1.5)"/><use href="#fire" x="53" y="27"/>
+      <use href="#f7" transform="translate(3 8) scale(.91)"/>
+      <path d="M61 71L70 63L79 71L88 63L97 71" stroke="#ffa72a" fill="none"/><use href="#fire" x="34" y="35"/><use href="#fire" x="109" y="35"/>
+    </g>
+  </symbol>
+  <symbol id="sp-18" viewBox="0 0 120 100">
+    <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <g id="antler"><path d="M41 41L25 12L28 6L35 21L42 8L43 31M32 31L11 20L8 12L26 19" stroke="#995439" fill="url(#gold)"/></g><use href="#antler" transform="translate(120) scale(-1 1)"/>
+      <use href="#f8" transform="translate(6 9) scale(.9)"/>
+      <use href="#moon" transform="translate(60 79) scale(.74)"/><use href="#shine" x="60" y="14"/><use href="#shine" x="11" y="65"/>
+    </g>
+  </symbol>
+  <symbol id="sp-19" viewBox="0 0 120 100">
+    <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+      <g id="amberwing"><path d="M30 52Q1 22 10 7Q43 11 49 60Q29 98 9 86Q14 64 30 52" fill="url(#amber)" stroke="#c97029"/></g><use href="#amberwing" transform="translate(120) scale(-1 1)"/>
+      <use href="#f9" transform="translate(9 0) scale(.85)"/>
+      <path d="M45 59Q57 67 76 59L72 72L59 68L47 73Z" fill="url(#petal)" stroke="#b43b51"/><use href="#diamond" transform="translate(59 65) scale(.8)"/><use href="#bloom" x="80" y="28"/>
+    </g>
+  </symbol>
+</svg>

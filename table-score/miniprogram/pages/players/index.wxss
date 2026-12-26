@@ -1,0 +1,10 @@
+.add-player { gap: 18rpx; margin: 28rpx 0 32rpx; }
+.error { color: #ac3150; margin: -10rpx 0 18rpx; }
+.undo { background: #fff2db; padding: 0 20rpx; border-radius: 20rpx; margin-bottom: 12rpx; }
+.member { padding: 24rpx 0; border-top: 2rpx dashed #efdce1; }
+.avatar { position: relative; width: 82rpx; height: 82rpx; line-height: 82rpx; border-radius: 50%; text-align: center; font-size: 34rpx; font-weight: 730; margin-right: 32rpx; background: #ffdfeb; }
+.a1 { background: #d3f5e3; }
+.a2 { background: #f1e1ff; }
+.a3 { background: #ffebcf; }
+.avatar image { width: 45rpx; height: 45rpx; position: absolute; bottom: -8rpx; right: -14rpx; transform: rotate(12deg); }
+.name { font-weight: 650; overflow-wrap: anywhere; margin-right: 20rpx; }

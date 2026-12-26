@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 144">
+  <title>闪烁的四色水晶池</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .cluster { animation:float 4s ease-in-out infinite }
+      .glint { animation:shine 3.6s ease-in-out infinite }
+      .right { animation-delay:-1.9s }
+      .peak { animation-delay:-.7s }
+    }
+    @keyframes float {
+      0%,100% { transform:translateY(1px) }
+      50% { transform:translateY(-5px) }
+    }
+    @keyframes shine {
+      0%,50%,100% { transform:scale(.82); opacity:.92 }
+      64% { transform:scale(.35) rotate(-24deg); opacity:.28 }
+      77% { transform:scale(1.18) rotate(9deg); opacity:1 }
+    }
+  </style>
+  <defs>
+    <radialGradient id="shade">
+      <stop stop-color="#593379" stop-opacity=".5"/><stop offset="1" stop-color="#593379" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bowl" x2="1" y2=".12">
+      <stop stop-color="#482480"/><stop offset=".31" stop-color="#ac7dea"/><stop offset=".7" stop-color="#6a42ab"/><stop offset="1" stop-color="#30215e"/>
+    </linearGradient>
+    <linearGradient id="rim" x1=".1" x2=".36" y2="1">
+      <stop stop-color="#ff9b32"/><stop offset=".42" stop-color="#ffd550"/><stop offset=".7" stop-color="#fff2a0"/><stop offset="1" stop-color="#ffab31"/>
+    </linearGradient>
+    <radialGradient id="pool" cy=".32" r=".69">
+      <stop stop-color="#644bbd"/><stop offset=".56" stop-color="#3376e3"/><stop offset=".85" stop-color="#4de6fc"/><stop offset="1" stop-color="#e0ffff"/>
+    </radialGradient>
+    <linearGradient id="amethyst" x2=".29" y2="1">
+      <stop stop-color="#ffc5fa"/><stop offset=".42" stop-color="#b06aff"/><stop offset=".85" stop-color="#7342e4"/><stop offset="1" stop-color="#ac93ff"/>
+    </linearGradient>
+    <linearGradient id="orange" x2=".29" y2="1">
+      <stop stop-color="#ffe1a2"/><stop offset=".41" stop-color="#ff9b42"/><stop offset=".85" stop-color="#f86515"/><stop offset="1" stop-color="#ffad62"/>
+    </linearGradient>
+    <linearGradient id="silver" x2=".29" y2="1">
+      <stop stop-color="#e8f6ff"/><stop offset=".42" stop-color="#b5cadf"/><stop offset=".85" stop-color="#768ba7"/><stop offset="1" stop-color="#bfd8e9"/>
+    </linearGradient>
+    <linearGradient id="lemon" x2=".29" y2="1">
+      <stop stop-color="#fffed6"/><stop offset=".37" stop-color="#f9ff70"/><stop offset=".8" stop-color="#f5de1c"/><stop offset="1" stop-color="#fff36b"/>
+    </linearGradient>
+    <g id="crystal" stroke-linejoin="round">
+      <path d="M0-82 24-57 20-10 0 0-20-10-24-57Z" stroke="currentColor" stroke-width="2.4"/>
+      <path d="M0-82 24-57 9-51-10-51-24-57Z" fill="#fff" opacity=".24"/>
+      <path d="M0-82-10-51-24-57ZM-10-51-7-11 10-51Z" fill="#fff" opacity=".52"/>
+      <path d="M0-82 24-57 9-51ZM9-51 24-57 20-10 7-14Z" fill="currentColor" opacity=".62"/>
+      <path d="M-24-57-10-51-7-11-20-10Z" fill="#fff" opacity=".24"/>
+      <path d="M-20-10-7-17 7-14 20-10 0 0Z" fill="currentColor" opacity=".56"/>
+      <path d="M-24-57-10-51H9L24-57M-10-51 0-82" stroke="#fff" stroke-opacity=".68" stroke-width="1.8" fill="none"/>
+      <path d="M-18-58-7-70M-17-45l1 12" fill="none" stroke="#fff" stroke-width="3.8" stroke-linecap="round" opacity=".93"/>
+    </g>
+    <path id="star" d="M0-12Q2-2 10 0Q2 2 0 12Q-2 2-10 0Q-2-2 0-12Z" stroke-linejoin="round"/>
+  </defs>
+  <ellipse cx="90" cy="127" rx="76" ry="13" fill="url(#shade)"/>
+  <path d="M23 94Q30 130 90 130T157 94Z" fill="url(#bowl)" stroke="#563379" stroke-width="2.2"/>
+  <path d="M19 91C19 125 161 125 161 91V98C153 129 27 129 19 98Z" fill="#ca6b27"/>
+  <ellipse cx="90" cy="92" rx="71" ry="25" fill="url(#rim)" stroke="#e48131" stroke-width="1.8"/>
+  <ellipse cx="90" cy="92" rx="63" ry="19.5" fill="url(#pool)" stroke="#fffaad" stroke-width="2"/>
+  <ellipse cx="90" cy="95" rx="48" ry="11" fill="none" stroke="#c6ffff" stroke-width="2.2"/>
+  <use href="#star" x="90" y="119" fill="url(#rim)" stroke="#db7624" stroke-width="2.2"/>
+  <g fill="#fff5bd">
+    <circle cx="72" cy="122" r="2.2"/><circle cx="108" cy="122" r="2.2"/>
+    <circle cx="56" cy="119" r="1.7"/><circle cx="124" cy="119" r="1.7"/>
+    <circle cx="62" cy="17" r="2.6" fill="#b69af2"/><circle cx="163" cy="59" r="3" fill="#ffbe5a"/>
+  </g>
+  <g class="cluster">
+    <use href="#crystal" transform="translate(90 94) rotate(6)" color="#6330bb" fill="url(#amethyst)"/>
+    <use href="#crystal" transform="translate(76 98) rotate(-37) scale(.84)" color="#d95014" fill="url(#orange)"/>
+    <use href="#crystal" transform="translate(102 98) rotate(38) scale(.87)" color="#586d89" fill="url(#silver)"/>
+    <use href="#crystal" transform="translate(90 103) rotate(-7) scale(.79 .59)" color="#c9a712" fill="url(#lemon)"/>
+    <g transform="translate(107 42)">
+      <use class="glint peak" href="#star" fill="white"/>
+    </g>
+  </g>
+  <g transform="translate(23 27)">
+    <g class="glint"><use href="#star" fill="url(#rim)" stroke="#f79b29" stroke-width="1.8"/></g>
+  </g>
+  <g transform="translate(149 19)">
+    <g class="glint right"><use href="#star" fill="url(#rim)" stroke="#f79b29" stroke-width="1.8"/></g>
+  </g>
+</svg>

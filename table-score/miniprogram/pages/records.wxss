@@ -1,0 +1,13 @@
+.record {
+  margin-bottom: 20rpx; padding: 24rpx 18rpx;
+  background: #fffefd; border-radius: 28rpx;
+  border: 2rpx solid #f1dce2; box-shadow: 0 5rpx #f2e2e6;
+}
+.thumbnail { width: 90rpx; height: 90rpx; margin-right: 18rpx; background: #fff3e7; border-radius: 20rpx; }
+.rec-title { font-size: 30rpx; font-weight: 750; }
+.rec-players { font-size: 24rpx; margin-top: 8rpx; }
+.rec-state { margin-left: 10rpx; padding: 3rpx 10rpx; font-size: 20rpx; flex-shrink: 0; border-radius: 14rpx; background: #dff6ec; color: #216853; }
+.rec-state.done { background:#f3eaf0; color:#785973; }
+.rec-arrow { width: 30rpx; height: 30rpx; margin-left: 10rpx; }
+.rec-progress { font-size: 25rpx; font-weight: 650; margin-left: 14rpx; text-align: right; }
+.rec-progress .muted { font-weight: 400; font-size: 22rpx; margin-top: 8rpx; }

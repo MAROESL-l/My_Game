@@ -1,0 +1,149 @@
+<page-meta page-style="{{rates ? 'overflow: hidden' : ''}}" />
+<view wx:if="{{missing}}" class="page empty-block">
+  <image src="/art/book.png" mode="aspectFit" />未找到这场对局
+  <button class="btn primary" bindtap="home">返回首页</button>
+</view>
+<view wx:elif="{{view}}" class="page game {{mode}}">
+  <button wx:if="{{room}}" class="between room-bar" bindtap="openRoom">
+    <text>房间 {{room.code}}</text><text>{{room.status}}　›</text>
+  </button>
+  <view class="row banner">
+    <image class="art" src="/art/catalog-{{mode}}.png" mode="aspectFit" />
+    <view class="flex-one">
+      <view class="heading">{{title}}</view>
+      <view class="muted">{{view.solo ? '单人记分' : players.length + ' 位玩家'}} · {{progress}}</view>
+      <view wx:if="{{mode === 'skull'}}" class="row track">
+        <view wx:for="{{view.track}}" wx:key="index" class="bar {{item}}" />
+      </view>
+    </view>
+    <button wx:if="{{mode === 'mahjong'}}" class="tag" bindtap="showRates">倍率表</button>
+    <button wx:elif="{{mode === 'custom' && !view.finished && players.length > 1}}" class="tag gold" bindtap="firstPlayer">{{first ? '先手 · ' + first : '抽取先手'}}</button>
+    <view wx:elif="{{view.solo || (mode === 'skull' && view.count)}}" class="leader">
+      <view class="muted truncate">{{view.solo ? '总分' : view.leader}}</view>
+      <text>{{view.ranking[0].total}}</text>
+    </view>
+    <button wx:elif="{{mode === 'brass'}}" class="tag" bindtap="toggleBrass">{{view.showDetails ? '回到记分' : '得分详情'}}</button>
+  </view>
+  <block wx:if="{{mode === 'brass'}}">
+    <include src="./brass.wxml" />
+  </block>
+  <block wx:else>
+    <view wx:if="{{!view.finished && !view.editing}}" class="row tabs">
+      <button class="tab {{!view.ledger ? 'active' : ''}}" data-panel="entry" bindtap="panel">记分</button>
+      <button class="tab {{view.ledger ? 'active' : ''}}" data-panel="history" bindtap="panel">得分明细{{view.count ? ' · ' + view.count : ''}}</button>
+    </view>
+
+    <view wx:if="{{view.ledger}}" class="card paper">
+      <view wx:if="{{mode === 'mahjong' && view.finished}}" class="settlement">
+        <view class="subheading">结算清单</view>
+        <view wx:if="{{!view.payments}}" class="muted">累计分数有误，请核对得分明细。</view>
+        <view wx:elif="{{!view.payments.length}}" class="muted">四家净分均为 0，无需收付。</view>
+        <view wx:for="{{view.payments}}" wx:key="index" class="row payment">
+          <text class="flex-one">{{players[item.from]}}</text><text>→</text>
+          <text class="flex-one">{{players[item.to]}}</text><text class="value">{{item.amount}} 分</text>
+        </view>
+      </view>
+      <view class="between">
+        <view class="section-title">得分明细</view>
+        <text class="muted">{{view.finished ? '已结束 · ' : ''}}共 {{view.count}} {{view.unit}}</text>
+      </view>
+      <view wx:if="{{!view.count}}" class="empty-block muted">
+        <image mode="aspectFit" src="/art/book.png" />还没有得分记录
+      </view>
+      <view wx:for="{{view.rows}}" wx:key="id" wx:for-item="row" class="record">
+        <button class="between summary" bindtap="toggle" data-i="{{row.id}}">
+          <view class="flex-one">
+            <view class="subheading">第 {{row.id + 1}} {{view.unit}}</view>
+            <view wx:for="{{row.lines}}" wx:key="index" class="muted">{{item}}</view>
+          </view>
+          <text wx:if="{{view.solo}}" class="value">{{view.soloScores[row.id]}}</text>
+          <text class="arrow">{{row.scores.length ? '−' : '＋'}}</text>
+        </button>
+        <block wx:if="{{row.scores.length}}">
+          <view class="row table-line muted"><text class="flex-one">玩家</text><text class="cell">本次得分</text><text class="cell">当时累计</text></view>
+          <view wx:for="{{row.scores}}" wx:key="name" class="row table-line">
+            <button class="flex-one nickname" disabled="{{view.solo}}" bindtap="rename" data-i="{{index}}">{{item.name}}</button>
+            <text class="cell {{item.n > 0 ? 'positive' : item.n < 0 ? 'negative' : ''}}">{{item.score}}</text>
+            <text class="cell">{{item.sum}}</text>
+          </view>
+          <button class="link" bindtap="edit" data-i="{{row.id}}">修改这笔记录</button>
+        </block>
+      </view>
+      <view wx:if="{{view.hasNewer || view.hasOlder}}" class="between">
+        <button class="link" disabled="{{!view.hasNewer}}" bindtap="pageHistory" data-step="-12">较新记录</button>
+        <button class="link" disabled="{{!view.hasOlder}}" bindtap="pageHistory" data-step="12">较早记录</button>
+      </view>
+    </view>
+    <view wx:else class="card paper">
+      <view class="between">
+        <text class="section-title">{{view.label}}</text>
+        <button wx:if="{{view.editing}}" class="link" bindtap="cancelEdit">取消修改</button>
+        <button wx:elif="{{mode === 'mahjong' && view.count}}" class="link" data-i="{{view.count - 1}}" bindtap="edit">修改上局</button>
+        <text wx:elif="{{mode === 'skull'}}" class="muted">共 9 轮</text>
+      </view>
+      <block wx:if="{{mode === 'mahjong'}}">
+        <include src="./mahjong.wxml" />
+      </block>
+      <block wx:elif="{{mode === 'custom'}}">
+        <view class="label field-gap">计分项</view>
+        <view class="picks">
+          <button wx:for="{{view.items}}" wx:key="index" class="pick {{view.selected === index ? 'chosen' : ''}}"
+            bindtap="change" data-action="item" data-i="{{index}}">{{item}}</button>
+        </view>
+        <view class="muted guide">点正负号切换加减分，未参与的玩家可留空。</view>
+        <view wx:for="{{view.entries}}" wx:key="index" class="between seat-line">
+          <button class="row flex-one player" bindtap="rename" data-i="{{index}}">
+            <image class="sticker" src="/art/candy-{{index % 10}}.png" mode="aspectFit" />
+            <text class="flex-one">{{item.name}} <text class="pen">✎</text></text>
+          </button>
+          <button class="sign {{item.negative ? 'negative' : 'positive'}}" bindtap="change" data-action="sign" data-i="{{index}}" aria-label="切换{{item.name}}加减分">{{item.negative ? '−' : '+'}}</button>
+          <input class="input amount" value="{{item.amount}}" data-i="{{index}}" bindinput="inputAmount" type="number" maxlength="16" placeholder="分数" aria-label="{{item.name}}的得分" />
+        </view>
+      </block>
+      <block wx:elif="{{mode === 'skull'}}">
+        <view wx:for="{{view.entries}}" wx:key="index" wx:for-item="entry" wx:for-index="seat" class="skull-seat">
+          <view wx:if="{{!view.solo}}" class="between">
+            <button class="row flex-one player" bindtap="rename" data-i="{{seat}}">
+              <image class="sticker" src="/art/candy-{{seat % 10}}.png" mode="aspectFit" />
+              <text class="flex-one">{{entry.name}} <text class="pen">✎</text></text>
+            </button>
+            <text class="muted">累计 {{entry.total}}</text>
+          </view>
+          <view class="row stepper">
+            <block wx:for="{{skullSteps}}" wx:key="*this">
+              <view wx:if="{{index === 2}}" class="flex-one round-score {{entry.n > 0 ? 'positive' : entry.n < 0 ? 'negative' : ''}}">{{entry.score}}</view>
+              <button class="step {{item > 0 ? 'positive' : 'negative'}}" data-i="{{seat}}" data-value="{{item}}" data-action="step" bindtap="change">{{item > 0 ? '+' + item : item}}</button>
+            </block>
+          </view>
+        </view>
+      </block>
+      <view wx:if="{{error && issue == null}}" class="warning">{{error}}</view>
+      <button class="btn save" bindtap="commit">{{view.commitLabel}}</button>
+    </view>
+
+    <view wx:if="{{view.solo && view.count && !view.ledger && !view.editing}}" class="card solo-history">
+      <view class="subheading">已记轮次</view>
+      <button wx:for="{{view.soloScores}}" wx:key="index" class="between summary" bindtap="edit" data-i="{{index}}">
+        <text>第 {{index + 1}} 轮</text><text class="value">{{item}}　✎</text>
+      </button>
+    </view>
+
+    <view wx:if="{{!view.solo}}" class="ranks">
+      <view class="between ranks-title">
+        <text class="section-title">{{view.finished ? '最终排名' : '累计得分'}}</text>
+        <text class="rank-tip">轻触名字修改</text>
+      </view>
+      <view wx:for="{{view.ranking}}" wx:key="seat" class="row rank {{item.leading ? 'leading' : ''}}">
+        <text wx:if="{{view.count}}" class="place">{{item.place}}</text>
+        <button class="row flex-one player" data-i="{{item.seat}}" bindtap="rename">
+          <image class="sticker" src="/art/candy-{{item.seat % 10}}.png" mode="aspectFit" />
+          <text class="flex-one">{{item.name}}</text>
+        </button>
+        <text class="sum">{{item.total}} <text class="rank-tip">分</text></text>
+      </view>
+    </view>
+    <button wx:if="{{view.canFinish}}" class="btn end" bindtap="finish">结束对局</button>
+  </block>
+
+  <block wx:if="{{rates}}"><include src="./rates.wxml" /></block>
+</view>

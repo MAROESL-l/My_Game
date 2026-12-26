@@ -1,0 +1,54 @@
+<import src="../records.wxml"/>
+<import src="../home/mark.wxml"/>
+<view class="page mine {{paused ? 'motion-paused' : ''}}" wx:if="{{person}}">
+  <view class="identity">
+    <image class="sweet left" src="/art/candy-0.png" mode="aspectFit"/>
+    <image class="sweet right" src="/art/candy-3.png" mode="aspectFit"/>
+    <view class="row identity-content">
+      <view wx:if="{{!person.loggedIn}}" class="portrait guest-portrait"><template is="brand-mark"/></view>
+      <image wx:else class="portrait" mode="aspectFill" src="{{person.avatar}}" aria-label="头像"/>
+      <view class="flex-one">
+        <view class="name truncate">{{person.name}}</view>
+        <view class="status">{{person.loggedIn ? '微信已登录' : '记录保存在本机'}}</view>
+      </view>
+      <button wx:if="{{person.loggedIn}}" class="detail row" bindtap="edit">
+        个人信息<image src="/art/ico-arrow.png"/>
+      </button>
+      <button wx:else class="login btn" bindtap="login" loading="{{busy}}" disabled="{{busy}}">{{busy?'登录中':'微信登录'}}</button>
+    </view>
+  </view>
+  <view wx:if="{{error}}" class="error" role="alert">{{error}}</view>
+  <view class="card menu">
+    <button class="row menu-row" bindtap="players">
+      <view class="symbol pink"><image src="/art/ico-players.png"/></view>
+      <text class="flex-one">常用玩家</text>
+      <text class="muted">{{playerCount}} 人</text>
+      <image class="arrow" src="/art/ico-arrow.png"/>
+    </button>
+    <view class="rule"></view>
+    <button class="row menu-row" bindtap="history">
+      <view class="symbol yellow"><image src="/art/ico-book.png"/></view>
+      <text class="flex-one">历史对局</text>
+      <text class="muted">{{total}} 场</text>
+      <image class="arrow" src="/art/ico-arrow.png"/>
+    </button>
+  </view>
+  <view class="between recent">
+    <view class="row">
+      <view class="sticker notebook" aria-hidden="true">
+        <image class="book-layer" src="/art/motion/book-cover.png"/>
+        <image class="book-layer pencil" src="/art/motion/book-pencil.png"/>
+      </view>
+      <text class="section-title">最近对局</text>
+    </view>
+    <button wx:if="{{total}}" class="link" bindtap="history">查看全部　›</button>
+  </view>
+  <template wx:if="{{recent.length}}" is="record-list" data="{{records:recent}}"/>
+  <view wx:else class="empty card">
+    <image src="/art/catalog-custom.png" mode="aspectFit"/>
+    <view class="empty-title">还没有对局</view>
+    <view class="muted">开始记分后，可以在这里继续上次的对局。</view>
+    <button class="btn secondary" bindtap="home">去开局</button>
+  </view>
+  <view wx:if="{{person.loggedIn}}" class="footnote muted">仅显示此账号在本机的记录</view>
+</view>

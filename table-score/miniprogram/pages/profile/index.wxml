@@ -1,0 +1,26 @@
+<view class="page profile" wx:if="{{person}}">
+  <form bindsubmit="save">
+    <view class="card">
+      <button class="avatar-picker" open-type="chooseAvatar" bindchooseavatar="chooseAvatar" aria-label="更换头像">
+        <image class="portrait" src="{{person.avatar}}" mode="aspectFill"/>
+        <view class="link">更换头像</view>
+      </button>
+      <view class="row field">
+        <text class="label">昵称</text>
+        <input name="nickname" class="input flex-one" type="nickname" value="{{person.nickname}}" placeholder="填写或选用微信昵称" maxlength="20"/>
+      </view>
+      <view class="between field"><text class="label">登录方式</text><text>微信登录</text></view>
+      <view class="between field"><text class="label">玩家编号</text><text selectable>{{person.code}}</text></view>
+      <view class="between field"><text class="label">加入时间</text><text>{{person.joined}}</text></view>
+      <view class="muted note">头像和昵称由你选择，仅保存在本机。昵称留空时显示「同桌玩家」。</view>
+      <view wx:if="{{error}}" class="error">{{error}}</view>
+      <button class="btn primary" form-type="submit" disabled="{{busy}}">保存资料</button>
+    </view>
+  </form>
+  <button class="card between import" bindtap="importGuest" disabled="{{busy}}">
+    <image class="shortcut" src="/art/ico-book.png"/>
+    <text class="flex-one">导入本机游客记录</text>
+    <image class="arrow" src="/art/ico-arrow.png"/>
+  </button>
+  <button class="logout" bindtap="logout" disabled="{{busy}}">退出登录</button>
+</view>

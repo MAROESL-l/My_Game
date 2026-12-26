@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 144" stroke-linecap="round" stroke-linejoin="round">
+  <title>星辉工坊的宝石与金冠</title>
+  <style>
+    @media (prefers-reduced-motion:no-preference) {
+      .jewel { animation:bob 4.6s ease-in-out infinite; transform-origin:90px 77px }
+      .flash { animation:glow 3.8s ease-in-out infinite }
+      .left { animation-delay:-1.6s }
+      .right { animation-delay:-2.8s }
+    }
+    @keyframes bob {
+      0%,100% { transform:translateY(1px) rotate(-1deg) }
+      50% { transform:translateY(-4px) rotate(2deg) }
+    }
+    @keyframes glow {
+      0%,45%,100% { transform:scale(.8); opacity:.9 }
+      61% { transform:scale(.25) rotate(-28deg); opacity:.3 }
+      75% { transform:scale(1.22) rotate(12deg); opacity:1 }
+    }
+  </style>
+  <defs>
+    <radialGradient id="shade">
+      <stop stop-color="#a3443f" stop-opacity=".44"/><stop offset="1" stop-color="#a3443f" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x2=".85" y2=".42">
+      <stop stop-color="#ff981b"/><stop offset=".2" stop-color="#ffdc58"/>
+      <stop offset=".32" stop-color="#ffffab"/><stop offset=".55" stop-color="#ffbd22"/>
+      <stop offset=".72" stop-color="#fd8325"/><stop offset=".93" stop-color="#ffe35b"/><stop offset="1" stop-color="#ffa022"/>
+    </linearGradient>
+    <radialGradient id="bead" cx=".32" cy=".25" r=".78">
+      <stop stop-color="#ffffe7"/><stop offset=".5" stop-color="#ffde48"/><stop offset="1" stop-color="#fd8616"/>
+    </radialGradient>
+    <linearGradient id="ruby" x2=".19" y2="1">
+      <stop stop-color="#ffb4cd"/><stop offset=".31" stop-color="#ff4285"/>
+      <stop offset=".56" stop-color="#d8125c"/><stop offset="1" stop-color="#ff824a"/>
+    </linearGradient>
+    <linearGradient id="heart" x2=".23" y2="1">
+      <stop stop-color="#ff8ba3"/><stop offset=".37" stop-color="#ff2467"/>
+      <stop offset=".84" stop-color="#ff5451"/><stop offset="1" stop-color="#ffde89"/>
+    </linearGradient>
+    <linearGradient id="azure" x2=".37" y2="1">
+      <stop stop-color="#8dfbff"/><stop offset=".45" stop-color="#349bff"/>
+      <stop offset=".8" stop-color="#4444db"/><stop offset="1" stop-color="#53beff"/>
+    </linearGradient>
+    <linearGradient id="jade" x2=".32" y2="1">
+      <stop stop-color="#d6ff80"/><stop offset=".45" stop-color="#2beca8"/>
+      <stop offset=".8" stop-color="#00aa91"/><stop offset="1" stop-color="#5dffce"/>
+    </linearGradient>
+    <path id="spark" d="M0-13Q2-2 11 0Q2 2 0 13Q-2 2-11 0Q-2-2 0-13Z"/>
+    <path id="setting" d="M-27-35H27Q32-35 35-31L56-7Q61-1 55 5L7 48Q0 54-7 48L-55 5Q-61-1-56-7L-35-31Q-32-35-27-35Z"/>
+    <path id="stone" d="M-26-28H26Q28-28 30-26L49-5Q52-2 49 1L4 41Q0 44-4 41L-49 1Q-52-2-49-5L-30-26Q-28-28-26-28Z"/>
+    <g id="cut">
+      <path d="M-10-21H10L21-10V10L10 21H-10L-21 10V-10Z" stroke="currentColor" stroke-width="2.6"/>
+      <path d="M-21-10-10-21-6-12-12-6ZM6-12 10-21 21-10 12-6Z" fill="#fff" opacity=".65"/>
+      <path d="M-21-10-12-6-12 6-21 10ZM-10 21-6 12H6L10 21Z" fill="#fff" opacity=".4"/>
+      <path d="M-21 10-12 6-6 12-10 21ZM21-10 12-6V6L21 10Z" fill="currentColor" opacity=".55"/>
+      <path d="M12 6 21 10 10 21 6 12ZM-10-21H10L6-12H-6Z" fill="#fff" opacity=".22"/>
+      <path d="M-12-6-6-12H6L12-6V6L6 12H-6L-12 6Z" stroke="#fff" stroke-width="1.4" stroke-opacity=".74"/>
+      <path d="M-12-6-6-12H6L9-9-10 8-12 6Z" fill="#fff" opacity=".24"/>
+      <path d="M-9-5-5-9H0" stroke="#fff" stroke-width="3.4" fill="none"/>
+      <circle cx="-9" cy="1.5" r="1.7" fill="white"/>
+    </g>
+  </defs>
+  <ellipse cx="89" cy="125" rx="81" ry="13" fill="url(#shade)"/>
+  <circle cx="41" cy="19" r="3" fill="#ffac35"/>
+  <circle cx="165" cy="65" r="3" fill="#fb8468"/>
+  <circle cx="123" cy="18" r="2.3" fill="#ffbc40"/>
+  <g class="jewel">
+    <g transform="translate(90 77) rotate(-7)">
+      <g stroke="#b95020" stroke-width="2.4">
+        <path d="M-22-31-29-55-11-46 0-64 11-46 29-55 22-31Z" fill="url(#gold)"/>
+        <path d="M-22-34-25-48-10-41 0-56" fill="none" stroke="#ffffb9"/>
+        <circle cy="-63" r="5.5" fill="url(#bead)"/>
+        <circle cx="-29" cy="-55" r="4.8" fill="url(#bead)"/>
+        <circle cx="29" cy="-55" r="4.8" fill="url(#bead)"/>
+        <path d="M0-51 6-44 0-37-6-44Z" fill="#a25aff" stroke="#964484" stroke-width="1.6"/>
+        <path d="M0-50V-44H-5Z" fill="#ffeaff" stroke="none"/>
+        <use href="#setting" y="3.4" fill="#de6523" stroke="#973a30"/>
+        <use href="#setting" fill="url(#gold)"/>
+      </g>
+      <path d="M-54-3-33-29Q-30-32-25-32H16M29 24 49 6" fill="none" stroke="#fffabe" stroke-width="3"/>
+      <use href="#stone" fill="url(#ruby)"/>
+      <path d="M-50-2-28-28-22-2Z" fill="#ff9abd"/>
+      <path d="M-28-28H0L-22-2Z" fill="#ffe3ea"/>
+      <path d="M0-28 28-28 22-2Z" fill="#ff4b8c"/>
+      <path d="M28-28 50-2 22-2Z" fill="#b70d60"/>
+      <path d="M-50-2H-22L0 43Z" fill="#ed0a58"/>
+      <path d="M50-2H22L0 43Z" fill="#a60e51"/>
+      <path d="M-22-2 0-28 22-2 0 43Z" fill="url(#heart)"/>
+      <path d="M-49-2H49M-28-27-22-2 0-28 22-2 28-27M-22-2 0 42 22-2" fill="none" stroke="#ffe6df" stroke-width="1.8" opacity=".7"/>
+      <path d="M-17-9 0-28H17L-10 19-22-2Z" fill="#fff" opacity=".17"/>
+      <use href="#stone" stroke="#98204c" stroke-width="2.6" fill="none"/>
+      <path d="M-41-8-28-23H-14" stroke="white" stroke-width="4.4" fill="none"/>
+      <path d="M-7 28-33 5" stroke="#ff8c92" stroke-width="3.6"/>
+    </g>
+    <g transform="translate(105 67)">
+      <g class="flash"><use href="#spark" fill="white"/></g>
+    </g>
+  </g>
+  <use href="#cut" transform="translate(38 106) rotate(-19)" color="#3049b4" fill="url(#azure)"/>
+  <use href="#cut" transform="translate(142 102) rotate(24) scale(.94)" color="#008575" fill="url(#jade)"/>
+  <g transform="translate(22 46)">
+    <g class="flash left"><use href="#spark" fill="url(#gold)" stroke="#ee8826" stroke-width="1.9"/></g>
+  </g>
+  <g transform="translate(148 27)">
+    <g class="flash right"><use href="#spark" fill="url(#gold)" stroke="#ee8826" stroke-width="1.9"/></g>
+  </g>
+</svg>

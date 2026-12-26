@@ -1,0 +1,19 @@
+<template name="record-list">
+  <view class="record-list">
+    <view wx:for="{{records}}" wx:key="id" class="record row" bindtap="resume" data-id="{{item.id}}" hover-class="pressed">
+      <image class="thumbnail" mode="aspectFit" src="/art/catalog-{{item.mode}}.png"/>
+      <view class="flex-one">
+        <view class="row">
+          <view class="truncate rec-title">{{item.title}}</view>
+          <text class="rec-state {{item.finished?'done':''}}">{{item.finished?'已结束':'进行中'}}</text>
+        </view>
+        <view class="truncate muted rec-players">{{item.players}}</view>
+      </view>
+      <view class="rec-progress">
+        <view>{{item.progress}}</view>
+        <view class="muted">{{item.stamp}}</view>
+      </view>
+      <image class="rec-arrow" src="/art/ico-arrow.png"/>
+    </view>
+  </view>
+</template>

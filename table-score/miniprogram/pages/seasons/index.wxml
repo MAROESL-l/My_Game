@@ -1,0 +1,44 @@
+<view class="pool {{colors[selected].id}}">
+  <view class="row heading">
+    <image src="/art/catalog-seasons.png" mode="aspectFit" aria-hidden="true"/>
+    <text>水晶池</text>
+    <button class="undo" bindtap="change" data-action="undo" disabled="{{!canUndo}}">撤销</button>
+    <button class="clear" bindtap="reset" disabled="{{!canClear}}">清空</button>
+  </view>
+  <view class="players">
+    <button wx:for="{{colors}}" wx:key="id" class="player {{item.id}} {{selected===index?'selected':''}}"
+      bindtap="change" data-action="select" data-value="{{index}}" aria-label="{{item.name}}色，{{scores[index]}}颗水晶{{selected===index?'，已选中':''}}">
+      <view class="name"><view class="gem"/>{{item.name}}色</view>
+      <view class="total">{{scores[index]}}</view>
+      <view class="tick" wx:if="{{selected===index}}">✓</view>
+    </button>
+  </view>
+  <view class="board">
+    <view class="hundreds">
+      <text>百位</text>
+      <button wx:for="{{hundreds}}" wx:key="*this" class="base {{item===base?'current':''}}" bindtap="change"
+        data-action="hundred" data-value="{{item}}" aria-label="{{colors[selected].name}}色设为{{item + unit}}颗">
+        {{item}}
+        <view wx:for="{{bases[item]}}" wx:key="*this" wx:for-item="color" class="marker {{color}}"/>
+      </button>
+    </view>
+    <view class="track">
+      <block wx:for="{{track}}" wx:for-item="cell" wx:key="index">
+        <view wx:if="{{cell.value === null}}"/>
+        <button wx:else class="cell {{cell.value===unit?'current':''}}" data-action="cell" data-value="{{cell.value}}"
+          bindtap="change" aria-label="{{colors[selected].name}}色设为{{base + cell.value}}颗">
+          <view class="face">{{cell.value}}</view>
+          <view wx:for="{{units[cell.value]}}" wx:key="*this" wx:for-item="color" class="marker {{color}}"/>
+        </button>
+      </block>
+      <view class="hint">点格设置后两位</view>
+      <button class="steal" bindtap="change" data-action="steal" disabled="{{!steal.canSteal}}"
+        aria-label="{{colors[selected].name}}色偷取，{{steal.canSteal ? '从其他有水晶的玩家各拿一颗，共' + steal.amount + '颗' : (steal.amount ? '超出上限' : '没有可偷取的水晶')}}">{{steal.label}}</button>
+    </view>
+  </view>
+  <view class="steps">
+    <button wx:for="{{steps}}" wx:key="*this" class="step {{item>0?'plus':''}}" bindtap="change" data-action="step" data-value="{{item}}"
+      disabled="{{item>0 ? scores[selected]===limit : !scores[selected]}}"
+      aria-label="{{colors[selected].name}}色{{item>0?'加':'减'}}{{item>0?item:-item}}颗">{{item>0?'+'+item:'−'+(-item)}}</button>
+  </view>
+</view>

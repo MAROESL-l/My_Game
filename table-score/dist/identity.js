@@ -122,7 +122,7 @@ export function renderGameRoom(root, options) {
       </div>` : `<div class="k-roles">
         <h2>${tableArt('cards')}身份一览</h2>
         <section class="k-distribution" aria-live="polite">${rosterPreview(mode)}</section>
-        <p>全员准备后，房主开始游戏。每个人只能看自己的身份。</p>
+        <p>${mode === 'killer' ? '老板和杀手用相同的动作互认。只有老板能看到击杀目标。' : '全员准备后，房主开始游戏。每个人只能看自己的身份。'}</p>
       </div>`}</div>`}
     ${joined ? `<footer><span>房间闲置 24 小时后自动关闭</span>
       <button data-act="exit">${room.host ? '关闭房间' : '退出房间'}</button></footer>
@@ -201,7 +201,11 @@ export function renderGameRoom(root, options) {
     const face = mode === 'sgs'
       ? `<div class="sgs-card" data-suit="${suits[game.role]}"><h2>${esc(game.role)}</h2></div>`
       : `<h2>${candyPiece(piece)}${esc(game.role)}</h2>`;
-    card.innerHTML = `<p>你的身份是</p>${face}${action('hide','收起身份')}`;
+    const mission = mode === 'killer' && game.gesture ? `<dl class="killer-mission">
+      ${game.target ? `<div class="killer-target"><dt>击杀目标</dt><dd><bdi>${esc(game.target)}</bdi></dd></div>` : ''}
+      <div><dt>互认动作</dt><dd>${esc(game.gesture)}</dd></div>
+    </dl>` : '';
+    card.innerHTML = `<p>你的身份是</p>${face}${mission}${action('hide','收起身份')}`;
     card.showModal();
   }
 

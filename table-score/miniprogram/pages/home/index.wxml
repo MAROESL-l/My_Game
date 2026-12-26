@@ -1,0 +1,79 @@
+<import src="./mark.wxml"/>
+<import src="./catalog.wxml"/>
+<template name="group">
+  <view class="row group-head heading-{{icon}}">
+    <view class="sticker badge" aria-hidden="true">
+      <block wx:if="{{icon==='cards'}}">
+        <image class="part card-back" src="/art/motion/card-back.png"/>
+        <image class="part card-front" src="/art/motion/card-front.png"/>
+      </block>
+      <block wx:elif="{{icon==='wand'}}">
+        <image class="part wand-stick" src="/art/motion/wand-stick.png"/>
+        <image class="part wand-mint" src="/art/motion/wand-mint.png"/>
+        <image class="part wand-berry" src="/art/motion/wand-berry.png"/>
+      </block>
+      <image wx:else class="part pad" src="/art/gamepad.png"/>
+    </view>
+    <text class="section-title">{{name}}</text>
+    <view class="stitches" style="border-color:{{line}}"></view>
+    <view class="trail" aria-hidden="true">
+      <image class="trace" src="/art/motion/line-{{piece}}.png"/>
+      <image class="tiny" src="/art/motion/trail-{{piece}}.png"/>
+    </view>
+  </view>
+</template>
+<template name="tiles">
+  <view class="tiles">
+    <view class="tile row {{wide && index < 2 ? 'wide' : 'small'}}" wx:for="{{list}}" wx:key="mode" style="animation-delay:{{(index + (offset || 0)) * 45}}ms" data-page="{{item.page}}" data-mode="{{item.mode}}" bindtap="select" hover-class="pressed" aria-role="button" aria-label="{{item.title}}">
+      <view class="art" style="background-color:{{item.color}}">
+        <block wx:if="{{item.mode==='draw'}}">
+          <image class="machine" mode="aspectFit" src="/art/catalog-draw.png"/>
+          <image class="orbit mint" src="/art/candy-1.png"/>
+          <image class="orbit lemon" src="/art/candy-3.png"/>
+        </block>
+        <block wx:else>
+          <view class="scene" aria-hidden="true">
+            <template is="{{'scene-'+item.mode}}"/>
+          </view>
+          <image class="still" mode="aspectFit" src="/art/catalog-{{item.mode}}.png"/>
+        </block>
+      </view>
+      <view class="caption">
+        <view class="caption-name">{{item.title}}</view>
+        <view class="caption-note">{{item.note}}</view>
+      </view>
+    </view>
+  </view>
+</template>
+<view class="foyer {{paused ? 'motion-paused' : ''}}">
+  <view class="brand row" style="margin-top:{{top}}px; height:{{bar}}px; padding-right:{{capsule}}px">
+    <template is="brand-mark"/>
+    <image mode="aspectFit" src="/art/wordmark.png" class="brand-word" aria-label="同桌派对"/>
+    <button bindtap="scan" aria-label="扫一扫" class="scan row"><image class="shortcut" src="/art/ico-scan.png"/><text class="scan-label">扫一扫</text></button>
+  </view>
+  <view class="lobby">
+    <image mode="scaleToFill" webp="{{true}}" class="lobby-art" src="/art/hero.webp"/>
+    <view class="sweets" aria-hidden="true">
+      <image class="orbit peppermint" src="/art/candy-1.png"/>
+      <image class="orbit swirl" src="/art/candy-0.png"/>
+      <image class="glint near" src="/art/motion/mark-spark.png"/>
+      <image class="glint far" src="/art/motion/mark-spark.png"/>
+    </view>
+    <view class="lobby-body">
+      <view class="lobby-title">{{roomTitle}}</view>
+      <view class="lobby-sub">{{roomCode?'房间号 '+roomCode:'一人记分，全桌同步'}}</view>
+      <view class="row lobby-actions" wx:if="{{!roomCode}}">
+        <button class="btn primary" bindtap="room" data-action="create">创建房间</button>
+        <button class="btn secondary" bindtap="room" data-action="join">加入房间</button>
+      </view>
+      <button wx:else class="btn primary return" bindtap="room">返回房间　→</button>
+    </view>
+  </view>
+  <template is="group" data="{{name:'记分',icon:'cards',line:'#b9dcd2',piece:'die'}}" />
+  <template is="tiles" data="{{list:scores,wide:false}}"/>
+  <template is="group" data="{{name:'辅助',icon:'wand',line:'#f2c7ad',piece:'plane'}}" />
+  <template is="tiles" data="{{list:tools,wide:true}}"/>
+  <template is="group" data="{{name:'游戏',icon:'gamepad',line:'#ebce8b',piece:'star'}}"/>
+  <template is="tiles" data="{{list:party,wide:true}}"/>
+  <template is="tiles" data="{{list:arcade,wide:false,offset:2}}"/>
+</view>
