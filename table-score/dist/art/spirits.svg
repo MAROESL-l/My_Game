@@ -301,7 +301,7 @@
   </defs>
   <symbol id="sp-10" viewBox="0 0 120 100">
     <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-      <g id="vine"><path d="M36 77Q-1 69 10 28Q4 4 32 10Q43 13 31 23" fill="none" stroke="#2c8063" stroke-width="5"/><use href="#leaf" transform="translate(17 18) rotate(48) scale(.6)"/><use href="#bloom" x="12" y="32"/></g><use href="#vine" transform="translate(120) scale(-1 1)"/>
+      <g id="vine"><path d="M36 77Q-1 69 10 28Q4 4 32 10Q43 13 31 23" fill="none" stroke="#2c8063" stroke-width="5"/><use href="#leaf" transform="translate(17 20) rotate(48) scale(.6)"/><use href="#bloom" x="12" y="32"/></g><use href="#vine" transform="translate(120) scale(-1 1)"/>
       <use href="#f0"/>
       <use href="#bloom" x="34" y="39"/><use href="#bloom" transform="translate(82 41) scale(.7)"/><use href="#diamond" x="60" y="83"/>
     </g>
@@ -336,7 +336,7 @@
   </symbol>
   <symbol id="sp-15" viewBox="0 0 120 100">
     <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-      <use href="#bamboo"/><use href="#bamboo" transform="translate(32 -21) rotate(21)"/><use href="#sprig" transform="translate(86 34) rotate(-6)"/>
+      <use href="#bamboo"/><use href="#bamboo" transform="translate(25 -21) rotate(21)"/><use href="#sprig" transform="translate(86 34) rotate(-6)"/>
       <use href="#f5"/>
       <use href="#leaf" transform="translate(52 31) rotate(26) scale(.75)"/><use href="#sprig" transform="translate(86 78) rotate(13) scale(.9)"/><use href="#bloom" x="87" y="74"/>
     </g>
@@ -352,7 +352,7 @@
     <g stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
       <use href="#fire" transform="translate(76 31) scale(1.5)"/><use href="#fire" x="53" y="27"/>
       <use href="#f7" transform="translate(3 8) scale(.91)"/>
-      <path d="M61 71L70 63L79 71L88 63L97 71" stroke="#ffa72a" fill="none"/><use href="#fire" x="34" y="35"/><use href="#fire" x="109" y="35"/>
+      <path d="M61 71L70 63L79 71L88 63L97 71" stroke="#ffa72a" fill="none"/><use href="#fire" x="34" y="35"/><use href="#fire" x="104" y="35"/>
     </g>
   </symbol>
   <symbol id="sp-18" viewBox="0 0 120 100">
@@ -398,7 +398,7 @@
         <path d="M39 30L34 17L20 13L22 26Z M57 32L68 29L73 14L59 15Z M49 37L60 19L49 3L36 18Z"/>
         <path d="M49 28L55 19L49 10L42 18Z" fill="url(#lagoon)"/>
       </g>
-      <use href="#gleam" x="26" y="39"/><use href="#shine" x="7" y="24"/><use href="#shine" x="104" y="78"/>
+      <use href="#gleam" x="26" y="39"/><use href="#shine" x="11" y="24"/><use href="#shine" x="104" y="78"/>
       <use href="#bubble" x="89" y="46"/>
     </g>
   </defs>
