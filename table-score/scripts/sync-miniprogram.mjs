@@ -65,6 +65,8 @@ convert('brass.js', section(read('brass.js'), 'const colors =', 'const adjustmen
 emit('utils/rules/mahjong-patterns.js', '// 来源 dist/mahjong-rates.js，由 scripts/sync-miniprogram.mjs 同步。\n' +
   section(read('mahjong-rates.js'), 'const patterns =', 'const key =') + 'module.exports = patterns;\n');
 for (const name of readdirSync(join(web, 'art')).filter(name => name.endsWith('.webp'))) {
+  // 星辉工坊仅在网页版提供，牌面、肖像和封面不打入小程序主包。
+  if (name.startsWith('gems-')) continue;
   emit('art/' + name, readFileSync(join(web, 'art', name)));
 }
 

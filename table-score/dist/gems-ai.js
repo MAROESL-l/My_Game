@@ -1,6 +1,6 @@
 import {
   GOLD, LIMIT, MAX_RESERVED, MAX_ROUNDS, TARGET, availableKinds, canCraft, canShow, payment, takeOptions
-} from './gems-engine.js?v=1.22.0';
+} from './gems-engine.js?v=1.26.0';
 
 const sum = items => items.reduce((total, n) => total + n, 0);
 const showGain = (shows, kinds, kind) => Math.max(0, ...shows

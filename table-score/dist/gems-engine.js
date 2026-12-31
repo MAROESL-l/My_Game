@@ -1,4 +1,6 @@
-export const COLORS = ['红宝石','蓝宝石','祖母绿','紫水晶','钻石'];
+import { recipes, legacyRecipes } from './gems-catalog.js?v=1.26.0';
+
+export const COLORS = ['红宝石','蓝宝石','祖母绿','黑玛瑙','钻石'];
 export const KINDS = ['戒指','吊坠','耳环','王冠','胸针','手镯'];
 export const GOLD = COLORS.length;
 export const LIMIT = 10;
@@ -18,41 +20,30 @@ const vector = (a, length, check) => Array.isArray(a) && a.length === length && 
 const equal = (a, b) => vector(a, b.length, (n, i) => n === b[i]);
 const initialBank = size => [...hues.map(() => size + 3), size + 2];
 
-// 每个主题有六款首饰。图纸的编号、款式、折扣色和声望在调价时保持不变。
-const themes = ['月芽','晨星','云霓','天琴','银河','星芒','流火','极光','星环','天穹'];
-// 每行依次是声望、五种折扣色对应的图纸原价。每个价格按红、蓝、绿、紫、白排列。
-// 同阶同声望使用基础版的价格档，颜色按工坊图纸分配，使五色总需求相差最多一颗。
-const recipes = [
-  [
-    [0, [2,1,0,0,0], [0,3,0,0,0], [0,0,0,1,2], [0,0,0,0,3], [0,0,2,2,0]],
-    [0, [1,0,1,1,1], [0,0,2,0,2], [1,1,1,1,0], [2,2,0,0,1], [0,0,1,3,1]],
-    [0, [1,0,1,2,1], [0,1,3,0,1], [2,1,0,2,0], [2,1,1,0,1], [2,2,0,1,0]],
-    [1, [0,0,0,4,0], [0,0,0,0,4], [4,0,0,0,0], [0,4,0,0,0], [0,0,4,0,0]],
-    [1, [0,0,4,0,0], [0,0,0,4,0], [0,0,0,0,4], [4,0,0,0,0], [0,4,0,0,0]]
-  ],
-  [
-    [1, [0,3,3,2,0], [3,0,2,0,2], [2,3,0,0,3], [0,3,2,2,0], [3,0,3,0,2]],
-    [2, [0,5,0,0,0], [2,0,1,4,0], [0,0,0,5,0], [5,3,0,0,0], [0,0,5,0,0]],
-    [2, [0,0,0,3,5], [3,0,0,0,5], [1,0,0,2,4], [2,4,0,0,1], [0,0,5,3,0]],
-    [3, [6,0,0,0,0], [0,6,0,0,0], [0,0,6,0,0], [0,0,0,6,0], [0,0,0,0,6]]
-  ],
-  [
-    [3, [0,3,5,3,3], [5,0,3,3,3], [3,5,0,3,3], [3,0,5,3,3], [3,0,3,5,3]],
-    [4, [0,0,7,0,0], [3,3,0,6,0], [0,0,0,0,7], [6,3,0,0,3], [0,7,0,0,0]],
-    [5, [0,7,0,3,0], [0,3,7,0,0], [3,0,0,7,0], [0,3,0,0,7], [7,0,3,0,0]]
-  ]
-];
-const designs = [];
-for (const [tier, rows] of recipes.entries()) {
-  for (const [points, ...prices] of rows) {
-    for (const [color,cost] of prices.entries()) {
-      const n = designs.length;
-      const kind = n % KINDS.length;
-      const name = themes[Math.floor(n / KINDS.length)] + KINDS[kind];
-      designs.push({id:n + 1, name, kind, color, tier, cost, points});
+// 每个主题有六款首饰。旧版主题顺序决定了存档中的名称和联展款式。
+const themes = ['月芽','晨星','云霓','天琴','银河','星芒','流火','极光','星环','天穹',
+  '晨露','暮云','霜华','星潮','曦光'];
+function buildCatalog(rowsByTier, legacy = false) {
+  const designs = [];
+  for (const [tier, rows] of rowsByTier.entries()) {
+    for (const [points, prices, alternates = []] of rows) {
+      for (const [column, price] of prices.entries()) {
+        const n = designs.length;
+        const id = n + 1;
+        const kind = n % KINDS.length;
+        const name = themes[Math.floor(n / KINDS.length)] + KINDS[kind];
+        // 旧版 49、51 号交换过折扣色。
+        const color = legacy && id === 49 ? 0 : legacy && id === 51 ? 3 : column;
+        const card = {id, name, kind, color, tier, cost:Array.from(price, Number), points};
+        if (!legacy) card.alt = alternates.includes(column);
+        designs.push(card);
+      }
     }
   }
+  return designs;
 }
+const designs = buildCatalog(recipes);
+const legacyDesigns = buildCatalog(legacyRecipes, true);
 
 // 每种款式恰好参与两场双件展、三场三件展。
 const exhibitions = [
@@ -89,7 +80,7 @@ export function createGame(count = 1, random = Math.random, first = 0) {
   const market = decks.flatMap(deck => [deck.pop(), deck.pop(), deck.pop()]);
   const showDeck = shuffle(exhibitions.map(s => ({...s, kinds:[...s.kinds]})), random);
   const shows = [showDeck.pop(), showDeck.pop(), showDeck.pop()];
-  return {count, players, turn:first, first, round:1, bank:initialBank(size), market, decks,
+  return {catalog:2, count, players, turn:first, first, round:1, bank:initialBank(size), market, decks,
     shows, showDeck, finished:false, phase:'action'};
 }
 
@@ -240,10 +231,15 @@ export function readGame(raw, previousPrices = false) {
   try {
     const state = JSON.parse(raw);
     if (previousPrices) {
+      const catalog = state.catalog === undefined ? legacyDesigns : designs;
       const zones = [state.market, ...state.decks, ...state.players.flatMap(p => [p.reserved, p.built])];
       for (const cards of zones) {
         for (const card of cards) {
-          if (card) card.cost = [...designs[card.id-1].cost];
+          if (!card) continue;
+          const design = catalog[card.id-1];
+          card.cost = [...design.cost];
+          // 旧牌库按列发放折扣，不追溯修改任何人的奖励或预留选择。
+          if (card.color !== design.color) state.legacyColors = true;
         }
       }
     }
@@ -254,6 +250,10 @@ export function readGame(raw, previousPrices = false) {
 // 只接收与原始牌库相符的存档。所有牌、联展和宝石在各区域间守恒。
 export function validGame(state) {
   if (!state || !between(state.count, 1, 4)) return false;
+  const legacy = state.catalog === undefined;
+  if (!legacy && (state.catalog !== 2 || state.legacyColors !== undefined)) return false;
+  const catalog = legacy ? legacyDesigns : designs;
+  const rows = legacy ? legacyRecipes : recipes;
   const {players, turn, first, round, bank, market, decks, shows, showDeck, phase, finished} = state;
   const size = Math.max(state.count, 2);
   if (!between(turn, 0, size-1) || !between(first, 0, size-1) || !between(round, 1, MAX_ROUNDS)
@@ -264,11 +264,12 @@ export function validGame(state) {
   const totals = [...bank];
   const ids = new Set();
   function validCard(c) {
-    if (!c || !between(c.id, 1, designs.length) || ids.has(c.id)) return false;
+    if (!c || !between(c.id, 1, catalog.length) || ids.has(c.id)) return false;
     ids.add(c.id);
-    const original = designs[c.id-1];
-    return c.name === original.name && c.color === original.color && c.kind === original.kind
-      && c.tier === original.tier && c.points === original.points && equal(c.cost, original.cost);
+    const original = catalog[c.id-1];
+    const color = state.legacyColors === true ? (c.id - 1) % GOLD : original.color;
+    return c.name === original.name && c.color === color && c.kind === original.kind
+      && c.alt === original.alt && c.tier === original.tier && c.points === original.points && equal(c.cost, original.cost);
   }
   function validShow(s) {
     if (!s || !Number.isInteger(s.id) || ids.has(s.id)) return false;
@@ -277,7 +278,7 @@ export function validGame(state) {
     return !!original && s.name === original.name && s.points === original.points && equal(s.kinds, original.kinds);
   }
   const list = (a, max, check) => Array.isArray(a) && a.length <= max && Array.from(a).every(check);
-  if (!vector(decks, 3, (deck,tier) => list(deck, recipes[tier].length * GOLD - 3, c => validCard(c) && c.tier === tier))
+  if (!vector(decks, 3, (deck,tier) => list(deck, rows[tier].length * GOLD - 3, c => validCard(c) && c.tier === tier))
       || !vector(market, 9, (c,i) => {
         const tier = Math.floor(i/3);
         return c === null ? decks[tier].length === 0 : validCard(c) && c.tier === tier;
@@ -303,7 +304,7 @@ export function validGame(state) {
       && p.score === sum([...p.built, ...p.shows].map(c => c.points))
       && p.score < TARGET + 9 && (p.score < TARGET || acted);
   })) return false;
-  if (ids.size !== designs.length + exhibitions.length || !equal(totals, supply)) return false;
+  if (ids.size !== catalog.length + exhibitions.length || !equal(totals, supply)) return false;
   if (phase === 'show' && !shows.some(s => canShow(players[turn], s))) return false;
   if (phase === 'return' && players[turn].score >= TARGET) return false;
   return !finished || round === MAX_ROUNDS || players.some(p => p.score >= TARGET);

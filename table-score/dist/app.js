@@ -11,7 +11,7 @@ import { bestScore } from './arcade.js?v=1.13.2';
 import { renderSnake } from './snake.js?v=1.13.2';
 import { renderMerge } from './merge.js?v=1.13.2';
 import { renderDrops } from './drops.js?v=1.13.2';
-import { renderGems } from './gems.js?v=1.22.0';
+import { renderGems } from './gems.js?v=1.27.0';
 import { renderSpirits } from './spirits.js?v=1.23.0';
 
 const MODES = {
@@ -135,11 +135,11 @@ function catalogCard(id, slot) {
   const [name, description, href = '#/setup/' + id, play] = ACTIVITIES[id] || MODES[id];
   const record = play ? bestScore(id === 'gems' ? 'gems.workshop' : id) : 0;
   const badge = record ? `<span class="catalog-best" aria-label="最高分 ${record}">${tableArt('star')}${record}</span>` : '';
-  const cover = id === 'gems' || id === 'spirits';
+  const cover = {gems:'gems-cover.webp', spirits:'spirits-cover.svg'}[id];
   const still = id === 'seasons' || cover ? '' : roomModes[id]?.image || id + '.webp';
-  const scene = cover ? id + '-cover' : 'catalog-' + id;
+  const scene = cover || 'catalog-' + id + '.svg';
   const art = id === 'draw' ? tableArt('machine') + candyOrbit(1, 3)
-    : `<img class="catalog-scene" src="./art/${scene}.svg" width="180" height="144" alt=""
+    : `<img class="catalog-scene" src="./art/${scene}" width="180" height="144" alt=""
         data-still="${still && './art/' + still}" draggable="false">`;
   return `<a class="catalog-game game-${id}" href="${href}" style="--slot:${slot}">
     <div class="catalog-art">${art}${badge}</div>

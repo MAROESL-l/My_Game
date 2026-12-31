@@ -1,10 +1,9 @@
-import { GOLD, createGame, readGame, playerName, defaultPay, play } from './gems-engine.js?v=1.22.0';
-import { chooseMove } from './gems-ai.js?v=1.22.0';
-import * as ui from './gems-views.js?v=1.22.0';
+import { GOLD, createGame, readGame, defaultPay, play } from './gems-engine.js?v=1.26.0';
+import { chooseMove } from './gems-ai.js?v=1.26.0';
+import * as ui from './gems-views.js?v=1.27.0';
 import { bestScore } from './arcade.js?v=1.13.2';
 
-const key = 'tongzhuo.gems.game.v3';
-const previousKey = 'tongzhuo.gems.game.v2';
+const key = 'tongzhuo.gems.game.v5';
 
 export function renderGems(root,pageTop,title) {
   let game, snapshot, timer, canSave = true;
@@ -18,10 +17,8 @@ export function renderGems(root,pageTop,title) {
       <div class="jg-scores"></div>
       <div class="jg-status" role="status"></div>
     </section>
-    <section class="jg-board" aria-label="公共宝石库和首饰图纸">
-      <div class="jg-supply"></div><div class="jg-designs"></div>
-    </section>
-    <section class="jg-bag"></section>
+    <section class="jg-supply" aria-label="公共宝石库与持有的宝石"></section>
+    <section class="jg-designs" aria-label="首饰图纸"></section>
     <section class="jg-exhibitions"></section>
     <dialog aria-labelledby="jg-title"></dialog>
     ${ui.instructions()}
@@ -42,9 +39,15 @@ export function renderGems(root,pageTop,title) {
   }
   function restore(raw) {
     snapshot = raw;
-    const saved = raw === null ? readGame(read(previousKey),true) : readGame(raw);
-    game = saved || createGame();
-    if (raw === null || !saved) save();
+    const saved = raw === null
+      ? readGame(read('tongzhuo.gems.game.v4')) || readGame(read('tongzhuo.gems.game.v3'),true)
+        || readGame(read('tongzhuo.gems.game.v2'),true)
+      : readGame(raw);
+    // 旧局尚未行动时用相同人数、先手重新发牌。已行动的旧局沿用原牌库。
+    const redeal = saved && saved.catalog === undefined && saved.phase === 'action'
+      && saved.round === 1 && saved.turn === saved.first;
+    game = redeal ? createGame(saved.count, Math.random, saved.first) : saved || createGame();
+    if (raw === null || !saved || redeal) save();
   }
   function save() {
     if (!canSave) return;
@@ -94,7 +97,7 @@ export function renderGems(root,pageTop,title) {
     if (game.finished) show(ui.results(game));
   }
   function updateBank() {
-    find('.jg-supply').innerHTML = ui.bank(game,selected,locked());
+    find('.jg-supply').innerHTML = ui.bank(game,selected,locked(),seat());
   }
   function paint(last) {
     rules.close();
@@ -102,20 +105,13 @@ export function renderGems(root,pageTop,title) {
     selected = [];
     card = tier = pay = null;
     amounts = game.bank.map(()=>0);
-    find('.jg-scores').innerHTML = ui.scores(game);
+    find('.jg-scores').innerHTML = ui.scores(game,thinking());
     updateBank();
     find('.jg-designs').innerHTML = ui.market(game,hand(),locked());
-    find('.jg-bag').innerHTML = ui.workshop(game,seat(),locked());
     find('.jg-exhibitions').innerHTML = ui.exhibitions(game,hand());
     const status = find('.jg-status');
-    const caption = {finished:'查看结算', return:'继续归还宝石', show:'选择是否参展'};
-    const speaker = thinking() ? '电脑思考中' : `轮到${playerName(game.count,game.turn)}`;
-    status.innerHTML = !thinking() && caption[game.phase]
-      ? `<button data-continue>${caption[game.phase]}${ui.icon('next')}</button>` : `<b>${speaker}</b><span></span>`;
-    if (status.querySelector('span')) {
-      const prompt = game.round === 1 && game.turn === game.first ? '先选宝石，或点图纸预留' : '已继续上次对局';
-      status.querySelector('span').textContent = canSave ? last || prompt : '本局仅在当前页面保留';
-    }
+    const prompt = game.catalog === undefined ? '旧局保留原牌库，新对局使用 90 张牌' : '';
+    status.textContent = canSave ? last || prompt : '本局仅在当前页面保留';
     phaseDialog();
     schedule();
   }
@@ -132,10 +128,10 @@ export function renderGems(root,pageTop,title) {
     const fresh = game.market[slot];
     if (fresh) {
       find(`[data-card="${fresh.id}"]`)?.animate(
-        [{scale:'.86',opacity:.45},{scale:'1.03',offset:.7},{scale:'1',opacity:1}],{duration:300});
+        [{opacity:.35},{opacity:1}],{duration:200});
     }
     if (game.players[before.turn].score !== before.players[before.turn].score) {
-      find(`[data-seat="${before.turn}"] .jg-total`).animate([{scale:1},{scale:1.28},{scale:1}],{duration:430});
+      find(`[data-seat="${before.turn}"] .jg-total`).animate([{color:'#fff5c9'},{color:'inherit'}],{duration:420});
     }
   }
   function selectGem(i) {

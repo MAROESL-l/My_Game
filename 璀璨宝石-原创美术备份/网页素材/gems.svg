@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="rose" x2=".19" y2="1">
+      <stop stop-color="#ff9baf"/><stop offset=".36" stop-color="#ff466e"/>
+      <stop offset=".71" stop-color="#eb1957"/><stop offset="1" stop-color="#ff8267"/>
+    </linearGradient>
+    <linearGradient id="sea" x2=".28" y2="1">
+      <stop stop-color="#affaff"/><stop offset=".35" stop-color="#39cbff"/>
+      <stop offset=".8" stop-color="#336cf6"/><stop offset="1" stop-color="#69eaff"/>
+    </linearGradient>
+    <linearGradient id="forest" x2=".3" y2="1">
+      <stop stop-color="#98ffce"/><stop offset=".4" stop-color="#17daa8"/>
+      <stop offset=".8" stop-color="#01a688"/><stop offset="1" stop-color="#58eb96"/>
+    </linearGradient>
+    <linearGradient id="onyx" x2=".22" y2="1">
+      <stop stop-color="#858d99"/><stop offset=".42" stop-color="#272c34"/>
+      <stop offset=".72" stop-color="#090b10"/><stop offset="1" stop-color="#434b58"/>
+    </linearGradient>
+    <path id="spark" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z" fill="white"/>
+    <!-- Silhouettes are distinct even at the scale of a card price. -->
+    <g id="gem-0" stroke-linejoin="round">
+      <path d="M32 58 6 32Q0 24 6 15L13 8H25L32 14 39 8H51L58 15Q64 24 58 32Z" fill="url(#rose)" stroke="#ac194c" stroke-width="3.6"/>
+      <path d="M5 23 18 12 25 9 14 9 6 16Z M33 15 41 9 50 9 46 16Z" fill="#ffe9d1"/>
+      <path d="M5 23 19 13 15 29Z M32 15 16 29 45 16Z" fill="#ffbdc9"/>
+      <path d="M6 30 16 29 32 56Z M50 27 46 16 59 20 58 30 32 56Z" fill="#bf0849"/>
+      <path d="M16 29 50 27 32 54 36 36Z" fill="#e31046"/>
+      <path d="M16 29 32 56 28 36Z M50 27 36 37 32 55Z" fill="#ff937f"/>
+      <path d="M19 13 16 29 50 27 45 16M16 29 32 56 50 27" fill="none" stroke="#ffdae2" stroke-width="1.3" opacity=".78"/>
+      <use href="#spark" x="17" y="20"/><circle cx="41" cy="17" r="2.5" fill="white"/>
+    </g>
+    <g id="gem-1" stroke-linejoin="round">
+      <path d="M3 25 17 8H47L61 25 32 58Z" stroke="#2454b0" stroke-width="3.6" fill="url(#sea)"/>
+      <path d="M5 25 18 9 19 25Z M19 25 32 9 45 25Z" fill="#c4faff"/>
+      <path d="M18 9H32L19 25Z M45 25 47 9 60 25Z" fill="#73dbff"/>
+      <path d="M32 9 47 9 45 25Z M5 25H19L32 56Z" fill="#2286ed"/>
+      <path d="M45 25H60L32 56Z" fill="#2251c0"/>
+      <path d="M19 25H45L32 56 35 32Z" fill="#40b6ff"/>
+      <path d="M19 25 32 56 30 34Z" fill="#93efff"/>
+      <path d="M5 25H60M18 9 19 25 32 56 45 25 47 9 M19 25 32 9 45 25" fill="none" stroke="#ddfaff" stroke-width="1.5"/>
+      <use href="#spark" transform="translate(19 23) scale(1.3)"/>
+    </g>
+    <g id="gem-2" stroke-linejoin="round">
+      <path d="M6 16 17 5H47L58 16V48L47 59H17L6 48Z" stroke="#05786c" stroke-width="3.6" fill="url(#forest)"/>
+      <path d="M7 17 17 6 23 16 16 22Z M23 16 41 16 47 6Z" fill="#f3ffd6"/>
+      <path d="M7 17 16 22 16 42 7 48Z M17 6H47L23 16Z" fill="#73ffca"/>
+      <path d="M47 6 57 16 48 22 41 16Z M7 48 16 42 23 48 17 58Z" fill="#04b782"/>
+      <path d="M48 22 57 16V48L47 58 41 48 48 42Z M17 58 23 48H41Z" fill="#008974"/>
+      <path d="M16 42 41 16H23L16 22Z M23 48 48 22 48 31 31 48Z" fill="#a4ffbb" opacity=".54"/>
+      <path d="M16 22 23 16H41L48 22V42L41 48H23L16 42Z M48 42 57 48 M16 42 7 48 M16 22 7 17 M41 16 47 6" fill="none" stroke="#d4ffe5" stroke-width="1.6"/>
+      <use href="#spark" x="18" y="21"/>
+    </g>
+    <g id="gem-3" stroke-linejoin="round">
+      <path d="M32 3C36 8 55 25 55 38A23 22 0 0 1 9 38C9 25 28 8 32 3Z" fill="url(#onyx)" stroke="#dce4ef" stroke-width="5.8"/>
+      <path d="M32 3C36 8 55 25 55 38A23 22 0 0 1 9 38C9 25 28 8 32 3Z" fill="none" stroke="#10141a" stroke-width="2.4"/>
+      <path d="M32 5 19 34 11 31Z M32 5 45 34 32 25Z" fill="#9aa5b4"/>
+      <path d="M11 31 19 34 24 48 14 49Z M32 5 52 30 45 34Z" fill="#343b47"/>
+      <path d="M14 49 24 48 40 48 50 49 32 59Z M45 34 53 30 52 45 40 48Z" fill="#06080d"/>
+      <path d="M14 49 24 48 32 59Z M40 48 50 49 32 59Z M19 34 32 25 24 48Z" fill="#646e7d"/>
+      <path d="M32 5 19 34 24 48H40L45 34 32 5 M11 31 19 34 32 25 45 34 53 30 M24 48 32 58 40 48" stroke="#bac5d2" stroke-width="1.2" fill="none"/>
+      <use href="#spark" transform="translate(22 29) scale(1.28)"/>
+    </g>
+
+    <linearGradient id="gold" x1="0" x2=".32" y2="1">
+      <stop stop-color="#fffddb"/><stop offset=".26" stop-color="#ffdd70"/>
+      <stop offset=".56" stop-color="#ffad31"/><stop offset=".8" stop-color="#fff59c"/><stop offset="1" stop-color="#ef8c30"/>
+    </linearGradient>
+    <g id="gem-4" stroke-linejoin="round">
+      <path d="M32 2 57 19V44L32 62 7 44V19Z" stroke="#50698d" stroke-width="3.4" fill="#fff"/>
+      <path d="M9 20 32 5 22 24Z M9 43 22 24 32 59Z" fill="#c6dcf5"/>
+      <path d="M32 5 55 19 43 25Z M32 59 43 25 55 43Z" fill="#91add7"/>
+      <path d="M9 43 32 59 31 41Z M43 25 22 24 31 41Z" fill="#dcfaff"/>
+      <path d="M32 5 22 24 32 59 43 25Z M8 20 43 25 56 19" fill="none" stroke="#7883b2" stroke-width="1.5"/>
+      <path d="M9 41 31 37 50 45 32 58Z" fill="#848bc4" opacity=".25"/>
+      <use href="#spark" transform="translate(19 21) scale(1.25)"/>
+    </g>
+    <g id="gem-5" stroke-linejoin="round">
+      <circle cx="32" cy="34" r="28" fill="#de7d15" stroke="#af5409" stroke-width="3"/>
+      <circle cx="32" cy="30" r="27" fill="url(#gold)" stroke="#ffe98d" stroke-width="3"/>
+      <circle cx="32" cy="30" r="21.5" fill="#ffc342" stroke="#e57c15" stroke-width="2.5"/>
+      <path d="M32 10 38 24 51 30 38 36 32 50 26 36 13 30 26 24Z" fill="#fff3b3" stroke="#d87911" stroke-width="2"/>
+      <path d="M9 25Q12 11 25 8" stroke="#ffffd1" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <use href="#spark" x="48" y="14"/>
+    </g>
+    <linearGradient id="band" x2="1" y2=".16">
+      <stop stop-color="#c4662b"/><stop offset=".13" stop-color="#ffdc5c"/><stop offset=".29" stop-color="#ffffd6"/>
+      <stop offset=".54" stop-color="#fdb432"/><stop offset=".75" stop-color="#fc9330"/><stop offset=".9" stop-color="#fff288"/><stop offset="1" stop-color="#eba238"/>
+    </linearGradient>
+    <radialGradient id="pearl" cx=".32" cy=".24" r=".84">
+      <stop stop-color="white"/><stop offset=".48" stop-color="#fffdeb"/><stop offset=".84" stop-color="#ffc48e"/><stop offset="1" stop-color="#fa9669"/>
+    </radialGradient>
+    <g id="bead"><circle r="4" fill="url(#pearl)" stroke="#b1562b" stroke-width="1.3"/></g>
+    <g id="stone">
+      <path d="M0-17 12-10 15 3 7 14H-7L-15 3-12-10Z" fill="url(#gold)" stroke="#ae5224" stroke-width="2"/>
+      <path d="M0-13 10-8 12 2 6 11H-6L-12 2-10-8Z" fill="currentColor" stroke="#853034" stroke-opacity=".5" stroke-width="1.2"/>
+      <path d="M0-13-5-4-10-8Z M-12 2-5-4-6 11Z M0-13 10-8 6-4Z" fill="white" opacity=".64"/>
+      <path d="M6-4 10-8 12 2 6 11 0 4Z M-6 11 0 4 6 11Z" fill="#46144d" opacity=".34"/>
+      <path d="M-5-4H6L0 4Z M-6 11 0 4-5-4Z" fill="white" opacity=".32"/>
+      <path d="M-10-8-5-4H6L10-8 M-5-4 0 4 6-4" stroke="#fff" opacity=".6" fill="none"/>
+      <use href="#spark" transform="translate(-6 -6) scale(.64)"/>
+    </g>
+    <g id="flash">
+      <path d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10Z" fill="#ffc02c" stroke="#fffce2" stroke-width="1.6"/>
+    </g>
+    <g id="jewel-0" transform="rotate(-22 56 44)" stroke-linejoin="round">
+      <ellipse cx="56" cy="51" rx="27" ry="26" stroke="#a84925" stroke-width="14" fill="none"/>
+      <ellipse cx="56" cy="51" rx="27" ry="26" stroke="url(#band)" stroke-width="9.5" fill="none"/>
+      <path d="M24 50Q24 33 40 24M72 77Q81 72 85 62" stroke="#ffffd6" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M27 28 43 32 56 18 69 32 85 28 74 42H38Z" fill="url(#gold)" stroke="#ac5127" stroke-width="2.4"/>
+      <use href="#bead" x="32" y="31"/><use href="#bead" x="80" y="31"/>
+      <use href="#stone" transform="translate(56 25) scale(1.35 1.22)"/>
+      <use href="#flash" x="91" y="43"/><use href="#spark" x="38" y="20"/>
+    </g>
+    <g id="jewel-1" stroke-linejoin="round">
+      <path id="chain" d="M17 3Q23 23 53 36H59Q89 23 95 3" fill="none"/>
+      <use href="#chain" stroke="#ab5627" stroke-width="6"/><use href="#chain" stroke="url(#band)" stroke-width="3.5"/>
+      <use href="#chain" stroke="#fff9c1" stroke-dasharray="3 4" stroke-width="3"/>
+      <use href="#bead" x="29" y="21"/><use href="#bead" x="83" y="21"/>
+      <use href="#bead" x="41" y="29"/><use href="#bead" x="71" y="29"/>
+      <path d="M56 32C64 36 82 40 82 55Q82 71 56 83Q30 71 30 55C30 40 48 36 56 32Z" fill="url(#band)" stroke="#a84c2c" stroke-width="2.6"/>
+      <path d="M56 37Q96 55 56 78Q16 55 56 37Z" stroke="#cc651c" fill="url(#gold)" stroke-width="2"/>
+      <use href="#stone" transform="translate(56 56) scale(1.12 1.25)"/>
+      <use href="#bead" transform="translate(56 31) scale(1.4)"/>
+      <use href="#flash" x="87" y="40"/><use href="#spark" x="34" y="51"/>
+    </g>
+    <g id="earring">
+      <ellipse cy="27" rx="13" ry="18" stroke="#aa5027" stroke-width="7" fill="none"/>
+      <ellipse cy="27" rx="13" ry="18" stroke="url(#gold)" stroke-width="3.8" fill="none"/>
+      <use href="#bead" transform="translate(0 11) scale(1.7)"/>
+      <path d="M0 34 18 60 0 81-18 60Z" stroke="#ae522b" stroke-width="2.4" fill="url(#gold)"/>
+      <use href="#stone" transform="translate(0 58) scale(.94 1.12)"/>
+      <use href="#bead" x="0" y="37"/>
+    </g>
+    <g id="jewel-2" stroke-linejoin="round">
+      <use href="#earring" transform="translate(36 1) rotate(12 0 11)"/>
+      <use href="#earring" transform="translate(76 1) rotate(-12 0 11)"/>
+      <use href="#spark" x="84" y="44"/><use href="#flash" x="52" y="29"/>
+    </g>
+    <g id="jewel-3" stroke-linejoin="round">
+      <path d="M16 53 31 12 56 43 81 12 96 53Z" stroke="#aa5026" stroke-width="2.8" fill="#d56930"/>
+      <use href="#bead" x="31" y="14"/><use href="#bead" x="81" y="14"/>
+      <path d="M18 66 7 23Q38 57 56 9Q74 57 105 23L94 66Z" stroke="#a74e27" stroke-width="3" fill="url(#gold)"/>
+      <path d="M12 31Q37 58 56 15Q75 58 100 31" fill="none" stroke="#fffacc" stroke-width="3"/>
+      <use href="#bead" transform="translate(56 9) scale(1.5)"/>
+      <use href="#bead" transform="translate(8 23) scale(1.3)"/>
+      <use href="#bead" transform="translate(104 23) scale(1.3)"/>
+      <path d="M16 57Q56 49 96 57L93 76Q56 82 19 76Z" stroke="#a74e27" stroke-width="2.6" fill="url(#band)"/>
+      <path d="M20 61Q56 54 92 61M21 72Q56 77 91 72" stroke="#fffbc2" stroke-width="2.6" fill="none"/>
+      <use href="#stone" transform="translate(56 52) scale(1.25 1.43)"/>
+      <use href="#stone" transform="translate(27 52) rotate(-16) scale(.48 .68)"/>
+      <use href="#stone" transform="translate(85 52) rotate(16) scale(.48 .68)"/>
+      <use href="#spark" x="19" y="56"/><use href="#flash" x="94" y="66"/>
+    </g>
+    <g id="wing" stroke-linejoin="round" stroke="#aa5226" stroke-width="2.3">
+      <path d="M51 48C21 64 4 24 8 13Q20 21 28 21Q48 21 51 48Z" fill="url(#gold)"/>
+      <path d="M43 44Q22 34 14 23Q31 24 43 44Z" stroke="none" fill="#fffde0"/>
+      <path d="M51 45C46 68 29 73 14 63Q18 48 34 46Z" fill="url(#band)"/>
+      <path d="M39 51 21 60" stroke="#fff4a1" stroke-linecap="round"/>
+      <use href="#stone" transform="translate(31 35) rotate(-57) scale(.64 .72)"/>
+      <use href="#bead" x="29" y="56"/>
+    </g>
+    <g id="jewel-4">
+      <use href="#wing"/><use href="#wing" transform="translate(112 0) scale(-1 1)"/>
+      <path d="M56 68V29Q55 14 69 10M56 28Q57 14 43 10" fill="none" stroke="#bf6527" stroke-width="3.5"/>
+      <use href="#bead" x="43" y="10"/><use href="#bead" x="69" y="10"/>
+      <use href="#bead" transform="translate(56 74) scale(1.7)"/>
+      <use href="#stone" transform="translate(56 44) scale(1.08 1.41)"/>
+      <use href="#flash" x="92" y="16"/><use href="#spark" x="20" y="29"/>
+    </g>
+    <g id="jewel-5" transform="rotate(-16 56 44)" stroke-linejoin="round">
+      <ellipse cx="56" cy="40" rx="41" ry="23" fill="none" stroke="#a64b22" stroke-width="16"/>
+      <ellipse cx="56" cy="40" rx="41" ry="23" fill="none" stroke="url(#band)" stroke-width="11"/>
+      <path d="M29 21Q56 8 83 21" stroke="#fff8bb" stroke-width="3" fill="none"/>
+      <path d="M8 38Q15 53 56 54Q97 53 104 38V53C100 87 12 87 8 53Z" fill="url(#band)" stroke="#aa5026" stroke-width="2.5"/>
+      <path d="M12 47Q45 70 100 48M17 62Q50 85 95 62" stroke="#fffcd1" stroke-width="2.5" fill="none"/>
+      <use href="#stone" transform="translate(56 63) scale(1.25 1.16)"/>
+      <use href="#stone" transform="translate(22 56) rotate(27) scale(.6 .72)"/>
+      <use href="#stone" transform="translate(90 56) rotate(-27) scale(.6 .72)"/>
+      <use href="#spark" x="93" y="29"/><use href="#flash" x="15" y="31"/>
+    </g>
+  </defs>
+</svg>

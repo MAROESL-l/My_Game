@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { isDeepStrictEqual } from 'node:util';
+import { readFileSync } from 'node:fs';
 import {
-  GOLD, TARGET, LIMIT, MAX_ROUNDS, createGame, readGame, validGame, play, canPass, payment,
+  COLORS, GOLD, TARGET, LIMIT, MAX_ROUNDS, createGame, readGame, validGame, play, canPass, payment,
   defaultPay, canCraft, availableKinds, canShow, standings
 } from '../dist/gems-engine.js';
 import {chooseMove} from '../dist/gems-ai.js';
@@ -44,9 +46,9 @@ test('三层图纸和联展开局洗好，先手与人数独立', () => {
     assert.equal(state.players.length,size);
     assert.deepEqual(state.bank,[...Array(5).fill(size+3),size+2]);
     assert.deepEqual(state.market.map(c => c.tier),[0,0,0,1,1,1,2,2,2]);
-    assert.deepEqual(state.decks.map(d => d.length),[22,17,12]);
+    assert.deepEqual(state.decks.map(d => d.length),[37,27,17]);
     const cards = [...state.market,...state.decks.flat()];
-    assert.equal(new Set(cards.map(c => c.id)).size,60);
+    assert.equal(new Set(cards.map(c => c.id)).size,90);
     assert.equal(state.shows.length,3);
     for (const s of [...state.shows,...state.showDeck]) {
       assert.ok([2,4].includes(s.points));
@@ -59,7 +61,8 @@ test('三层图纸和联展开局洗好，先手与人数独立', () => {
 test('全部图纸按等级和声望定价，五色总需求均衡，未享受折扣时支付原价', () => {
   const state = start();
   const prices = [{},{},{}];
-  const demand = Array(GOLD).fill(0);
+  const demand = prices.map(() => Array(GOLD).fill(0));
+  const supply = prices.map(() => Array(GOLD).fill(0));
   for (const card of [...state.market,...state.decks.flat()]) {
     const {tier,points,cost} = card;
     assert.ok(Number.isInteger(points));
@@ -67,15 +70,41 @@ test('全部图纸按等级和声望定价，五色总需求均衡，未享受�
     assert.ok(cost.every(n => Number.isInteger(n) && n >= 0 && n <= 7));
     assert.ok(cost.filter(Boolean).length <= 4);
     assert.deepEqual(payment(state.players[0],card),cost);
-    cost.forEach((n,i) => { demand[i] += n; });
+    cost.forEach((n,i) => { demand[tier][i] += n; });
+    supply[tier][card.color]++;
     (prices[tier][points] ??= new Set()).add(sum(cost));
   }
-  assert.ok(Math.max(...demand) - Math.min(...demand) <= 1);
+  assert.deepEqual(demand, [33,41,43].map(n => Array(GOLD).fill(n)));
+  assert.deepEqual(supply, [8,6,4].map(n => Array(GOLD).fill(n)));
   assert.deepEqual(prices,[
     {0:new Set([3,4,5]),1:new Set([4])},
     {1:new Set([7,8]),2:new Set([5,7,8]),3:new Set([6])},
     {3:new Set([14]),4:new Set([7,12]),5:new Set([10])}
   ]);
+});
+
+test('新对局的 90 张图纸包含三阶共 12 种已核对的购牌条件', () => {
+  const {market,decks} = start();
+  const cards = [...market,...decks.flat()].map(({tier,color,points,cost}) => [tier,color,points,cost]);
+  assert.equal(cards.length,90);
+  assert.equal(COLORS[3],'黑玛瑙');
+  // 阶级、奖励色、声望、原价（红、蓝、绿、黑、白）。
+  const expected = [
+    [0,0,0,[0,1,1,1,1]],
+    [0,2,0,[2,1,0,2,0]],
+    [0,0,0,[0,0,0,0,3]],
+    [0,2,0,[1,1,0,2,1]],
+    [1,1,3,[0,6,0,0,0]],
+    [1,0,3,[6,0,0,0,0]],
+    [1,3,1,[0,0,3,2,3]],
+    [1,2,3,[0,0,6,0,0]],
+    [2,1,3,[3,0,3,5,3]],
+    [2,3,4,[7,0,0,0,0]],
+    [2,3,4,[6,0,3,3,0]],
+    [2,1,4,[0,0,0,0,7]]
+  ];
+  const missing = expected.filter(row => !cards.some(card => isDeepStrictEqual(card,row)));
+  assert.deepEqual(missing,[]);
 });
 
 test('超过十颗的图纸须先用永久折扣降价，黄金代付也占持有名额', () => {
@@ -211,7 +240,11 @@ function beforeExhibition() {
   const state = start(3,2);
   state.round = 8;
   const player = state.players[2];
+  const shows = [...state.shows, ...state.showDeck];
+  state.shows = shows.filter(s => [103,107,109].includes(s.id));
+  state.showDeck = shows.filter(s => !state.shows.includes(s));
   const deck = state.decks[2];
+  deck.push(...state.market.splice(6));
   for (const [kind,points] of [[2,4],[3,4],[5,5]]) {
     const slot = deck.findIndex(card => card.kind === kind && card.points === points);
     assert.notEqual(slot,-1);
@@ -220,6 +253,7 @@ function beforeExhibition() {
     player.bonus[card.color]++;
     player.score += card.points;
   }
+  state.market.push(...deck.splice(-3));
   give(state,[2,2,2,2,1]);
   assert.ok(validGame(state));
   return state;
@@ -311,10 +345,49 @@ test('升级旧存档只更新各区域的原价，不改变牌序、回合、�
   assert.equal(readGame('{"market":[]}',true),null);
 });
 
+const v4 = readFileSync(new URL('./fixtures/gems-v4.json',import.meta.url),'utf8');
+
+test('已开始的 60 张牌对局保留原牌序、费用和进度，可继续行动和存档', () => {
+  const old = readGame(v4);
+  assert.deepEqual(old,JSON.parse(v4));
+  assert.deepEqual(old.players[0].gems,[1,1,1,0,0,0]);
+  const next = move(old,take(3,4,2));
+  assert.equal(next.round,2);
+  assert.deepEqual(next.decks.map(d => d.length),[22,17,12]);
+  assert.deepEqual(readGame(JSON.stringify(next)),next);
+  assert.equal(validGame({...old,catalog:2}),false);
+});
+
+test('旧局的已购牌和预留牌保留原有折扣色，换价后能再次存取', () => {
+  const old = JSON.parse(v4);
+  old.round = 10;
+  const deck = old.decks[2];
+  const takeCard = id => deck.splice(deck.findIndex(c => c.id === id),1)[0];
+  const built = takeCard(49), reserved = takeCard(51);
+  built.color = 3;
+  reserved.color = 0;
+  reserved.cost = [0,0,7,0,0];
+  const player = old.players[0];
+  player.built.push(built);
+  player.reserved.push(reserved);
+  player.score = built.points;
+  player.bonus[3]++;
+  const raw = JSON.stringify(old);
+  assert.equal(readGame(raw),null);
+  const migrated = readGame(raw,true);
+  reserved.cost = [7,0,0,0,0];
+  assert.deepEqual(migrated.players,old.players);
+  assert.deepEqual(readGame(JSON.stringify(migrated)),migrated);
+  reserved.color = 3;
+  assert.equal(readGame(JSON.stringify(old),true),null);
+});
+
 test('拒绝伪造牌面、重复编号、资源不守恒和不可能的阶段存档', () => {
   const good = move(start(),blind(0));
   assert.ok(validGame(good));
   for (const edit of [
+    s => { delete s.catalog; }, s => { s.catalog = 3; }, s => { s.legacyColors = true; },
+    s => { s.market[5].alt = !s.market[5].alt; }, s => { delete s.players[0].reserved[0].alt; },
     s => { s.bank[0]++; }, s => { s.players[0].bonus[2]++; }, s => { s.players[0].score++; },
     s => { s.players[0].reserved[0].name='<img>'; }, s => { s.decks[1][0].points++; },
     s => { s.market[0].cost[0]++; }, s => { s.players[0].reserved[0].cost.fill(0); },
@@ -350,7 +423,7 @@ test('人机和同屏不同先手全程模拟，每步都能续局，所有宝�
       state = reload(move(state,chooseMove(state)));
       const held = state.players.flatMap(p => [...p.built,...p.reserved]);
       const cards = [...state.market.filter(Boolean),...state.decks.flat(),...held];
-      assert.equal(new Set(cards.map(c=>c.id)).size,60);
+      assert.equal(new Set(cards.map(c=>c.id)).size,90);
       assert.deepEqual(state.bank.map((n,i)=>n + sum(state.players.map(p=>p.gems[i]))),initial);
     }
     assert.ok(state.round === MAX_ROUNDS || state.players.some(p => p.score >= TARGET));

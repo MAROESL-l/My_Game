@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1500 950" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="rock" x2="0" y2="1">
+   <stop stop-color="#619fad"/><stop offset="1" stop-color="#b8dfdb"/>
+  </linearGradient>
+  <linearGradient id="hill" x2="0.5" y2="1">
+   <stop stop-color="#c1e996"/><stop offset="1" stop-color="#79d6bf"/>
+  </linearGradient>
+  <linearGradient id="mist" x2="0" y2="1">
+   <stop stop-color="#fff"/><stop offset="1" stop-color="#ffffff" stop-opacity=".22"/>
+  </linearGradient>
+  <g id="cloud">
+   <path d="M0 70Q-2 48 35 46C34 25 54 16 74 23C92-17 158-7 159 36Q202 20 206 57Q249 51 251 70Z" fill="url(#mist)"/>
+   <path d="M69 34C85-7 149-8 155 38Q129 0 69 34M22 56Q47 22 75 47Q48 42 22 56" fill="white"/>
+  </g>
+  <g id="tree">
+   <path fill="#62948c" d="M-2 4V-33H3V4Z"/>
+   <path fill="#55bd99" d="M0-60C14-60 32-7 0-9C-31-9-13-60 0-60Z"/>
+   <path fill="#9bea99" d="M-2-58C-19-53-25-6-3-14Q-11-32 1-57Z"/>
+  </g>
+  <g id="isle">
+   <path d="M-106 0Q-89 48-72 52L-63 45Q-37 117-23 71Q4 133 31 75L43 82Q64 43 73 46T106 0Z" fill="url(#rock)"/>
+   <path d="M-91 0L-61 42L-60 7M-31 9L6 100L1 6M44 7L49 66L91 4" fill="#4f8fa6" opacity=".44"/>
+   <path d="M-115 0Q-108-23-64-21Q-46-50-6-29Q28-59 57-24Q119-22 114 0Q102 29 74 19Q54 58 20 24Q-6 53-41 25Q-56 37-67 16Q-118 22-115 0" fill="#62c2a7"/>
+   <ellipse rx="114" ry="25" cy="-5" fill="url(#hill)"/>
+   <use xlink:href="#tree" transform="translate(-46 -10) scale(1.25)"/>
+   <use xlink:href="#tree" transform="translate(-18 -3) scale(.8)"/>
+   <use xlink:href="#tree" transform="translate(57 -9) scale(.65)"/>
+   <path d="M-8-3Q36-1 23 25L20 176L-7 157L-1 24Q3 14-8-3Z" fill="url(#mist)"/>
+   <path d="M9 24L6 136M18 41L15 107" stroke="white" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <path id="twinkle" d="M0-13Q1-1 10 0Q1 1 0 13Q-1 1-10 0Q-1-1 0-13Z" fill="#fff"/>
+  <g id="plant">
+   <path fill="#5cbe99" d="M0 0Q-40-119-123-115Q-106-29 0 0M0 0Q-80-54-165-21Q-97 20 0 0M0 0Q-24-89 19-171Q75-73 0 0"/>
+   <path d="M-115-18L0 0L-83-81M0 0L19-115" stroke="#94e0a4" stroke-width="4" stroke-linecap="round" fill="none"/>
+  </g>
+ </defs>
+ <g opacity=".65">
+  <use xlink:href="#cloud" transform="translate(-83 49)"/>
+  <use xlink:href="#cloud" transform="translate(543 12) scale(1.6 .75)"/>
+  <use xlink:href="#cloud" transform="translate(1200 79) scale(1.6)"/>
+  <use xlink:href="#cloud" transform="translate(34 508) scale(1.6)"/>
+  <use xlink:href="#cloud" transform="translate(1361 646) scale(1.3)"/>
+  <use xlink:href="#isle" transform="translate(49 326) scale(.78)"/>
+  <use xlink:href="#isle" transform="translate(1453 490) scale(-.92 .92)"/>
+  <use xlink:href="#isle" transform="translate(1360 270) scale(-.43 .43)"/>
+ </g>
+ <g opacity=".8">
+  <use xlink:href="#twinkle" x="66" y="182"/><use xlink:href="#twinkle" x="475" y="48"/>
+  <use xlink:href="#twinkle" x="1375" y="82"/><use xlink:href="#twinkle" x="1414" y="377"/>
+  <use xlink:href="#twinkle" x="154" y="477"/><use xlink:href="#twinkle" x="108" y="667"/>
+ </g>
+ <path d="M0 751Q191 669 413 822T895 797Q1213 615 1500 735V950H0Z" fill="#93d5ca" opacity=".34"/>
+ <path d="M0 798C224 752 406 964 735 903S1361 744 1500 815V950H0Z" fill="url(#hill)" opacity=".57"/>
+ <path d="M0 920Q411 748 932 925Q1168 1003 1500 840V950H0Z" fill="url(#hill)" opacity=".57"/>
+ <g opacity=".68">
+  <use xlink:href="#plant" transform="translate(53 925) scale(-1 1) rotate(13)"/>
+  <use xlink:href="#plant" transform="translate(1516 940) scale(1.33 1.27) rotate(-9)"/>
+  <use xlink:href="#plant" transform="translate(266 970) scale(.5)"/>
+  <use xlink:href="#plant" transform="translate(1311 957) scale(.52)"/>
+ </g>
+</svg>

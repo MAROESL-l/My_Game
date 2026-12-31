@@ -1,6 +1,5 @@
 import { COLORS, GOLD, KINDS, TARGET, LIMIT, MAX_ROUNDS, MAX_RESERVED, modes, playerName,
-  payment, canCraft, canTake, canPass, availableKinds, canShow, standings } from './gems-engine.js?v=1.22.0';
-import { tableArt } from './candy.js?v=1.10.5';
+  payment, canCraft, canTake, canPass, availableKinds, canShow, standings } from './gems-engine.js?v=1.26.0';
 
 const labels = [...COLORS, '黄金'];
 const tiers = ['一阶','二阶','三阶'];
@@ -10,8 +9,7 @@ const paths = {
   new:'M12 5v14M5 12h14',
   close:'M6 6l12 12M6 18 18 6',
   mine:'M3 5h18l-4-3H7ZM3 5v4l9 12 9-12V5M3 9h18M9 9l3 12 3-12M9 9l3-4 3 4',
-  cards:'M4 4l12-2 2 4M8 6l12 2-2 14-12-2ZM3 10l-1 7 2 1M13 11l2 3-3 2-2-3Z',
-  pocket:'M8 7 6 3l4 .5 2-1.5 2 1.5 4-.5-2 4M7 8h10M8 9C-5 21 7 22 12 22s17-1 4-13M9 15h6m-3-3v6',
+  prestige:'M12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9Z',
   bookmark:'M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5Z',
   exhibit:'M3 19h18v3H3ZM5 19v-7Q5 4 12 4t7 8v7M12 2v2m0 4 4 5-4 4-4-4 4-5Z',
   target:'M20 10a8 8 0 1 1-6-6m2 8a4 4 0 1 1-4-4m0 4 5-5V4l3-3v3h3l-3 3h-3',
@@ -20,33 +18,25 @@ const paths = {
 };
 function icon(id) {
   return `<svg class="jg-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-    stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="${paths[id]}"/></svg>`;
+    stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"><path d="${paths[id]}"/></svg>`;
 }
 function gem(i) {
   return `<svg class="jg-stone" viewBox="0 0 64 64" role="img" aria-label="${labels[i]}">
-    <use href="./art/gems.svg?v=1.21.0#gem-${i}"/></svg>`;
+    <use href="./art/gems.svg?v=1.27.0#gem-${i}"/></svg>`;
 }
 function jewel(card) {
   return `<svg class="jg-jewel jg-c${card.color}" viewBox="0 0 112 88" aria-hidden="true">
-    <use href="./art/gems.svg?v=1.21.0#jewel-${card.kind}"/></svg>`;
+    <use href="./art/gems.svg?v=1.27.0#jewel-${card.kind}"/></svg>`;
 }
-function portrait(seat, robot) {
-  return `<svg class="jg-face jg-seat${seat}" viewBox="0 0 52 52" aria-hidden="true">
-    <circle cx="26" cy="26" r="25" fill="currentColor"/>
-    <g stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
-    ${robot ? `<g stroke="#4a529b">
-      <path d="M26 17V9" stroke-width="3"/><circle cx="26" cy="8" r="3.4" fill="#ffcf68"/>
-      <rect x="5" y="23" width="42" height="11" rx="3.5" fill="#83a4fb"/>
-      <rect x="9" y="15" width="34" height="27" rx="10" fill="#fff"/>
-      <rect x="13" y="20" width="26" height="14" rx="6" fill="#45427e"/>
-      <path d="M20 25v3m12-3v3" stroke="#83ffea" stroke-width="3"/><path d="M24 38h4"/></g>`
-    : `<path d="M10 24 11 13Q12 9 16 12L21 16Q26 15 31 16L36 12Q40 9 41 13L42 24C52 50 0 50 10 24Z" fill="#fff8ec" stroke="#784042"/>
-      <path d="M14 20v-5l4 3M38 20v-5l-4 3" stroke="#ff9c83" fill="#ff9c83"/>
-      <path d="M25 17v3m-5-2v2m10-2v2" stroke="currentColor" stroke-width="3"/>
-      <path d="M19 27v2m14-2v2" stroke="#703743" stroke-width="3"/>
-      <path d="M23 32q1 3 3 0 2 3 3 0" fill="none" stroke="#703743"/>
-      <path d="M14 32h2m20 0h2" stroke="#ff9a91" stroke-width="3"/>`}
-    </g></svg>`;
+function cardArt(card) {
+  // 只有旧局未记录插画，才沿用旧的声望分图方式。
+  const alt = card.alt ?? ((card.tier === 1 && card.points === 2) || (card.tier === 2 && card.points === 5));
+  return `<img class="jg-art" src="./art/gems-card-${card.tier}-${card.color}${alt ? '-alt' : ''}.webp?v=1.25.0" alt="" draggable="false">`;
+}
+function patron(show) {
+  // 联展 101–112 依次对应四列三行的肖像图。
+  const i = show.id - 101;
+  return `<span class="jg-patron" aria-hidden="true" style="background-position:${i%4*100/3}% ${Math.floor(i/4)*50}%"></span>`;
 }
 const priceText = amounts => amounts.map((n,i) => n ? `${labels[i]} ${n} 颗` : '').filter(Boolean).join('、');
 function price(amounts) {
@@ -56,43 +46,50 @@ function rulesButton(label) {
   return `<button type="button" data-rules aria-haspopup="dialog" aria-controls="jg-rules">${icon('rules')}${label}</button>`;
 }
 function toolbar(title) {
-  return `<img src="./art/gems-cover.svg" alt=""><h1>${title}<small>星辉工坊</small></h1>
+  return `<h1>${icon('mine')}${title}</h1>
     ${rulesButton('规则')}
     <button class="jg-primary" data-new aria-haspopup="dialog">${icon('new')}新对局</button>`;
 }
-function inventory(player) {
+function inventory(player, withGems = true) {
   return `<div class="jg-stock">
-    <div><b>持有</b><small>折扣</small></div>
-    ${player.gems.map((n,i) => `<div class="jg-c${i}">${gem(i)}<b>${n}</b>
-      <small class="${player.bonus[i] ? 'has-bonus' : ''}">${player.bonus[i] ? '−' + player.bonus[i] : '—'}</small></div>`).join('')}
+    ${withGems ? '<span></span>' + labels.map((_,i) => gem(i)).join('') : ''}
+    <span>持有</span>${player.gems.map((n,i) => `<b aria-label="${labels[i]}持有 ${n} 颗">${n}</b>`).join('')}
+    <span>折扣</span>${player.gems.map((_,i) => {
+      const n = player.bonus[i] || 0;
+      return `<small class="${n ? 'has-bonus' : ''}" aria-label="${labels[i]}折扣 ${n} 颗">${n ? '−' + n : '—'}</small>`;
+    }).join('')}
   </div>`;
 }
-function scores(game) {
+function scores(game, thinking = false) {
   const {players,turn,finished,round,first} = game;
   const final = round === MAX_ROUNDS || players.some(p => p.score >= TARGET);
-  return `<div class="jg-round"><strong>第 ${round} 轮${!finished && final ? ' · 最后一轮' : ''}</strong>
-    <span>${icon('target')}目标 ${TARGET} 声望</span></div>
+  const caption = {finished:'查看结算', return:'继续归还宝石', show:'选择是否参展'};
+  const speaker = thinking ? '电脑思考中' : '轮到' + playerName(game.count,turn);
+  return `<header class="jg-round" aria-live="polite" aria-atomic="true">
+    <h2>第 ${round} 轮${!finished && final ? ' · 最后一轮' : ''}</h2>
+    ${!thinking && caption[game.phase] ? `<button data-continue>${caption[game.phase]}${icon('next')}</button>` : `<b>${speaker}</b>`}
+    <span>目标 ${TARGET} 声望</span>
+    </header>
     <div class="jg-seats" data-size="${players.length}">
-    ${players.map((p,i) => `<button class="jg-seat ${i===turn && !finished ? 'is-turn' : ''}" data-seat="${i}"
+    ${players.map((p,i) => `<button class="jg-seat" aria-current="${i===turn && !finished}" data-seat="${i}"
       aria-label="查看${playerName(game.count,i)}的工坊，${i===first ? '先手，' : ''}${p.score} 声望" aria-haspopup="dialog">
-      ${portrait(i,game.count===1 && i===1)}
-      <span class="jg-who">${playerName(game.count,i)}${i===first ? '<em>先</em>' : ''}</span>
-      <span class="jg-total">${tableArt('star')}${p.score}</span>
-      <span class="jg-meter"><i style="width:${Math.min(100,100*p.score/TARGET)}%"></i></span>
+      <span class="jg-who">${playerName(game.count,i)}${i===first ? '<em>先手</em>' : ''}</span>
+      <span class="jg-total">${icon('prestige')}${p.score}</span>
     </button>`).join('')}
     </div>`;
 }
-function bank(game, selected, locked) {
+function bank(game, selected, locked, seat = game.turn) {
+  const player = game.players[seat];
   const valid = canTake(game,selected);
   const remaining = game.bank.slice(0,GOLD).filter(Boolean).length;
   const needed = Math.min(remaining,3);
   const first = selected[0];
   const info = !remaining ? '宝石暂缺，可预留或打造' :
-    !selected.length ? (needed === 3 ? '任选 3 色，或点同色两次' : `取剩余 ${needed} 色，或点同色两次`) :
+    !selected.length ? (needed === 3 ? '取 3 色，或库存 ≥ 4 时取同色 2 颗' : `取剩余 ${needed} 色，或点同色两次`) :
     valid ? `已选 ${selected.length} 颗` :
     (selected.length === 1 && game.bank[first] >= 4 ? `再选 ${needed-1} 色或再点同色` : `再选 ${needed-selected.length} 种不同颜色`);
-  return `<header><h2>${icon('mine')}宝石库</h2><span>${info}</span></header>
-    <div class="jg-bank">${game.bank.map((n,i) => {
+  return `<header><h2>宝石库</h2><span aria-live="polite">${info}</span></header>
+    <div class="jg-bank"><span>库存</span>${game.bank.map((n,i) => {
       const picked = selected.filter(c => c === i).length;
       const gold = i === GOLD;
       const full = selected.length === needed || (selected.length === 2 && selected[0] === selected[1]);
@@ -102,9 +99,12 @@ function bank(game, selected, locked) {
         ${gem(i)}<b>${n}</b>${picked ? `<em>×${picked}</em>` : ''}
       </button>`;
     }).join('')}</div>
+    ${inventory(player,false)}
     <div class="jg-confirm">
-      <span>${selected.length ? selected.map(gem).join('') : '库存 ≥ 4 才能拿同色两颗'}</span>
-      ${selected.length ? '<button data-reset>重选</button>' : ''}
+      <button data-hand aria-haspopup="dialog" ${!player.reserved.length || locked ? 'disabled' : ''}>
+        ${icon('bookmark')}预留 ${player.reserved.length} / ${MAX_RESERVED}${player.reserved.length ? icon('next') : ''}</button>
+      ${selected.length ? '<button data-reset>重选</button>' :
+        `<span>${playerName(game.count,seat)} · ${sum(player.gems)} / ${LIMIT}</span>`}
       ${!locked && canPass(game) ? '<button data-pass>跳过回合</button>' :
         `<button data-take ${valid && !locked ? '' : 'disabled'}>确认拿取</button>`}
     </div>`;
@@ -113,18 +113,18 @@ function cardButton(player, card, locked) {
   if (!card) return '<div class="jg-empty">已售罄</div>';
   const cost = payment(player, card);
   const ready = canCraft(player,card);
-  return `<button type="button" data-card="${card.id}" class="jg-card jg-c${card.color} ${ready ? 'is-ready' : ''}"
+  return `<button type="button" data-card="${card.id}" class="jg-card jg-c${card.color}${card.tier === 1 ? ' jg-artisan' : ''}${ready ? ' is-ready' : ''}"
     aria-label="${card.name}，${card.points} 声望，${COLORS[card.color]}折扣加一，${priceText(cost) || '免费'}${ready ? '，可打造' : ''}"
     aria-haspopup="dialog" ${locked ? 'disabled' : ''}>
-    <span class="jg-points">${tableArt('star')}${card.points}</span>
-    <span class="jg-reward">${gem(card.color)}<b>−1</b></span>
-    ${jewel(card)}<strong>${card.name}</strong>
+    ${cardArt(card)}
+    ${card.points ? `<span class="jg-points">${card.points}</span>` : ''}
+    <span class="jg-reward">${gem(card.color)}</span>
     <span class="jg-price">${ready ? icon('check') : ''}${price(cost)}</span>
   </button>`;
 }
 function market(game,player,locked) {
   const ready = game.market.some(c => c && canCraft(player,c));
-  return `<header><h2>${icon('cards')}首饰图纸</h2><span>${ready ? '绿框可打造 · 已扣除折扣' : '点图纸查看 · 点牌堆盲留'}</span></header>
+  return `<header><h2>首饰图纸</h2><span>${ready ? '绿框可打造 · 已计折扣' : '折后价 · 点牌堆盲留'}</span></header>
     <div class="jg-market">${game.decks.map((deck,tier) => `
       <button class="jg-deck" data-tier="${tier}" aria-label="盲留${tiers[tier]}图纸，余 ${deck.length} 张"
         aria-haspopup="dialog" ${locked || !deck.length ? 'disabled' : ''}>
@@ -133,27 +133,20 @@ function market(game,player,locked) {
       ${game.market.slice(3*tier,3*tier+3).map(c => cardButton(player,c,locked)).join('')}`).join('')}
     </div>`;
 }
-function workshop(game,seat,locked) {
-  const p = game.players[seat];
-  return `<h2>${icon('pocket')}${playerName(game.count,seat)}的宝石 <small>${sum(p.gems)} / ${LIMIT}</small>
-      <button data-hand ${!p.reserved.length || locked ? 'disabled' : ''}>
-      ${icon('bookmark')}预留 ${p.reserved.length} / ${MAX_RESERVED}${p.reserved.length ? icon('next') : ''}</button></h2>
-    ${inventory(p)}`;
-}
 function exhibitionRow(player, show, choosing = false) {
   const unshown = availableKinds(player);
   const ready = canShow(player,show);
   return `<button class="jg-show ${ready ? 'complete' : ''}" ${choosing ? 'data-exhibit' : 'data-show'}="${show.id}">
-    <b>${show.name}</b><span>${show.kinds.map(kind => `<i class="${unshown[kind] ? 'filled' : ''}">${unshown[kind] ? '✓' : ''}${KINDS[kind]}</i>`).join('')}</span>
-    <strong>${tableArt('star')}+${show.points}</strong></button>`;
+    ${patron(show)}<b>${show.name}</b><span class="jg-kinds">${show.kinds.map(kind => `<i class="${unshown[kind] ? 'filled' : ''}">${unshown[kind] ? '✓' : ''}${KINDS[kind]}</i>`).join('')}</span>
+    <strong>${icon('prestige')}+${show.points}</strong></button>`;
 }
 function exhibitions(game, player) {
-  return `<h2>${icon('exhibit')}首饰联展<span>每件作品可参展一次</span></h2>
+  return `<header><h2>首饰联展</h2><span>每件作品可参展一次</span></header>
     ${game.shows.map(s => exhibitionRow(player,s)).join('') || '<p>本局联展已全部完成。</p>'}`;
 }
 function showDetail(player,show) {
   const unshown = availableKinds(player);
-  return `<h2 id="jg-title">${show.name}</h2>
+  return `${patron(show)}<h2 id="jg-title">${show.name}</h2>
     <p>凑齐下列款式即可在回合末参展，获得 ${show.points} 声望。</p>
     <div class="jg-collection">${show.kinds.map(kind => `<div>${jewel({kind,color:4})}
       <b>${KINDS[kind]}</b><small>${unshown[kind] ? `可用 ${unshown[kind]} 件` : '还缺 1 件'}</small></div>`).join('')}</div>
@@ -189,8 +182,8 @@ function showChoice(game,player) {
 function reservation(game,player,card) {
   const full = player.reserved.length >= MAX_RESERVED;
   const gold = !!game.bank[GOLD];
-  return `<p>${full ? '预留已满，先打造一件预留首饰吧。' : gold ?
-    '预留可得 1 枚黄金，打造时可抵任意 1 颗宝石。' : '黄金已领完，仍可预留。'}</p>
+  return `<p>${full ? '预留已满，请先打造已预留的首饰。' : gold ?
+    '预留可得 1 枚黄金，抵任意 1 颗宝石。' : '黄金已领完，仍可预留。'}</p>
     <footer><button data-reserve ${full?'disabled':''}>${card?'预留':'确认盲留'}${gold?` +1 ${gem(GOLD)}`:''}</button>`;
 }
 function blind(game,player,tier) {
@@ -210,16 +203,21 @@ function cardDetail(game,player,card,pay) {
   const missing = cost.map((n,i) => Math.max(n-player.gems[i],0));
   const held = player.reserved.includes(card), ready = canCraft(player,card);
   const gold = player.gems[GOLD];
-  const useGold = ready && gold && cost.some((n,i) => n && player.gems[i]);
-  return `<div class="jg-preview jg-c${card.color}">${jewel(card)}</div>
+  const useGold = gold > sum(missing) && cost.some((n,i) => n && player.gems[i]);
+  const discounted = cost.some((n,i) => n !== card.cost[i]);
+  const showPayment = ready && (pay[GOLD] > 0 || useGold);
+  const showMissing = !ready && missing.some((n,i) => n !== cost[i]);
+  const billRow = (label, amounts) => `<div>${label}<span class="jg-price">${price(amounts)}</span></div>`;
+  return `<div class="jg-preview jg-c${card.color}">${cardArt(card)}${jewel(card)}</div>
     <h2 id="jg-title">${card.name}</h2>
-    <p class="jg-yield">${tableArt('star')}+${card.points} 声望 ${gem(card.color)}永久少付 1 颗</p>
+    <p class="jg-yield">${card.points ? `${icon('prestige')}+${card.points} 声望` : ''} ${gem(card.color)}永久少付 1 颗</p>
     <div class="jg-bill">
-      <div>原价<span class="jg-price">${price(card.cost)}</span></div>
-      <div>折后价<span class="jg-price">${price(cost)}</span></div>
-      <div>${ready ? '实际支付' : '缺少的颜色'}<span class="jg-price">${price(ready ? pay : missing)}</span></div>
+      ${billRow('原价',card.cost)}
+      ${discounted ? billRow('折后价',cost) : ''}
+      ${showPayment ? billRow('实际支付',pay) : ''}
+      ${showMissing ? billRow('还缺',missing) : ''}
     </div>
-    ${overLimit > 0 ? `<p>最多持有 ${LIMIT} 颗，含黄金。还需用对应颜色的永久折扣抵掉至少 ${overLimit} 颗。</p>`
+    ${overLimit > 0 ? `<p>持有上限为 ${LIMIT} 颗，还需至少 ${overLimit} 颗对应颜色的折扣。</p>`
       : !ready && gold ? `<p>用完 ${gold} 枚黄金后，还差 ${sum(missing)-gold} 颗。</p>` : ''}
     ${useGold ? `<p>调整各色宝石支付量，差额用黄金补足（${pay[GOLD]} / ${gold}）。</p>` +
       cost.map((n,i) => n && player.gems[i] ? adjustRow(i,COLORS[i],pay[i],pay[i] && pay[GOLD]<gold,
@@ -232,7 +230,7 @@ function instructions() {
     <h2 id="jg-rules-title">${icon('rules')}游戏规则</h2>
     <button class="jg-close" data-close aria-label="关闭游戏规则">${icon('close')}</button>
     <div class="jg-guide" tabindex="0" role="region" aria-label="规则正文">
-      <div class="jg-goal">${tableArt('star')}<span>打造首饰、参展，争取 <b>${TARGET} 声望</b>。<br>从先手起，每人行动一次为一轮。</span></div>
+      <div class="jg-goal">${icon('prestige')}<span>打造首饰、参展，争取 <b>${TARGET} 声望</b>。<br>从先手起，每人行动一次为一轮。</span></div>
       <h3>每回合三选一</h3>
       <ul>
         <li>${gem(0)}<div><b>拿宝石</b>选 3 种颜色各拿 1 颗。若不足三色，剩余各色各拿 1 颗。某色库存至少有 4 颗时，也可以连点该色拿 2 颗。黄金不能直接拿。</div></li>
@@ -251,14 +249,13 @@ function instructions() {
 function results(game) {
   const ranking = standings(game);
   const winners = ranking.filter(entry => entry.rank === 1);
-  return `<img class="jg-crown" src="./art/gems-cover.svg" alt="">
-    <h2 id="jg-title">${winners.length > 1 ? '并列第一' : playerName(game.count,winners[0].seat)+'获胜'}！</h2>
+  return `<h2 id="jg-title">${winners.length > 1 ? '并列第一' : playerName(game.count,winners[0].seat)+'获胜'}</h2>
     <p>第 ${game.round} 轮结束 · ${modes[game.count-1]}</p>
     <div class="jg-bill">${ranking.map(({seat,rank}) => {
       const player = game.players[seat];
       return `<div><b>${rank}. ${playerName(game.count,seat)}</b>
         <small>${player.shows.length} 场展 · ${player.built.length} 件</small>
-        <span class="jg-total">${tableArt('star')}${player.score}</span></div>`;
+        <span class="jg-total">${icon('prestige')}${player.score}</span></div>`;
     }).join('')}</div>
     <p>同分先比联展多，再比作品少。</p>
     <footer><button data-close>查看棋盘</button><button class="jg-primary" data-replay>再来一局</button></footer>`;
@@ -303,5 +300,5 @@ function describe(game,action,next) {
   }
 }
 
-export {icon, toolbar, inventory, scores, bank, market, workshop, exhibitions, playerDetail,
+export {icon, toolbar, inventory, scores, bank, market, exhibitions, playerDetail,
   showDetail, returnDetail, showChoice, handDetail, cardDetail, blind, instructions, results, setup, seats, describe};

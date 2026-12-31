@@ -1,85 +1,78 @@
 <svg xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="rose" x2=".19" y2="1">
-      <stop stop-color="#ff9baf"/><stop offset=".36" stop-color="#ff466e"/>
-      <stop offset=".71" stop-color="#eb1957"/><stop offset="1" stop-color="#ff8267"/>
-    </linearGradient>
-    <linearGradient id="sea" x2=".28" y2="1">
-      <stop stop-color="#affaff"/><stop offset=".35" stop-color="#39cbff"/>
-      <stop offset=".8" stop-color="#336cf6"/><stop offset="1" stop-color="#69eaff"/>
-    </linearGradient>
-    <linearGradient id="forest" x2=".3" y2="1">
-      <stop stop-color="#98ffce"/><stop offset=".4" stop-color="#17daa8"/>
-      <stop offset=".8" stop-color="#01a688"/><stop offset="1" stop-color="#58eb96"/>
-    </linearGradient>
-    <linearGradient id="dusk" x2=".22" y2="1">
-      <stop stop-color="#f3c6ff"/><stop offset=".5" stop-color="#b65eff"/>
-      <stop offset=".8" stop-color="#8736e4"/><stop offset="1" stop-color="#df86ff"/>
-    </linearGradient>
-    <path id="spark" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z" fill="white"/>
-    <!-- Silhouettes are distinct even at the scale of a card price. -->
+    <!-- The six 64×64 tokens use distinct cuts so a price remains legible at 16px. -->
     <g id="gem-0" stroke-linejoin="round">
-      <path d="M32 58 6 32Q0 24 6 15L13 8H25L32 14 39 8H51L58 15Q64 24 58 32Z" fill="url(#rose)" stroke="#ac194c" stroke-width="3.6"/>
-      <path d="M5 23 18 12 25 9 14 9 6 16Z M33 15 41 9 50 9 46 16Z" fill="#ffe9d1"/>
-      <path d="M5 23 19 13 15 29Z M32 15 16 29 45 16Z" fill="#ffbdc9"/>
-      <path d="M6 30 16 29 32 56Z M50 27 46 16 59 20 58 30 32 56Z" fill="#bf0849"/>
-      <path d="M16 29 50 27 32 54 36 36Z" fill="#e31046"/>
-      <path d="M16 29 32 56 28 36Z M50 27 36 37 32 55Z" fill="#ff937f"/>
-      <path d="M19 13 16 29 50 27 45 16M16 29 32 56 50 27" fill="none" stroke="#ffdae2" stroke-width="1.3" opacity=".78"/>
-      <use href="#spark" x="17" y="20"/><circle cx="41" cy="17" r="2.5" fill="white"/>
+      <path d="M20 5H44L59 20V44L44 59H20L5 44V20Z" fill="#bc2339" stroke="#ffa08d" stroke-width="3"/>
+      <path d="M5 20 20 5 23 17 17 23Z M20 5H44L32 13Z" fill="#ffb7a2"/>
+      <path d="M20 5 32 13 44 5 41 17H23Z M5 20 17 23V41L5 44Z" fill="#f7685c"/>
+      <path d="M44 5 59 20 47 23 41 17Z M5 44 17 41 23 47 20 59Z" fill="#a21632"/>
+      <path d="M59 20V44L47 41V23Z M20 59 23 47H41L44 59Z" fill="#720e24"/>
+      <path d="M47 41 59 44 44 59 41 47Z M17 23 23 17H41L17 41Z" fill="#ff5149"/>
+      <path d="M5 20V44L12 32Z M20 59H44L32 52Z" fill="#ff8a72"/>
+      <path d="M41 17 47 23V41L41 47H23L17 41Z" fill="#d62035"/>
+      <path d="M23 47H41L47 41V23Z" fill="#ab0c28"/>
     </g>
     <g id="gem-1" stroke-linejoin="round">
-      <path d="M3 25 17 8H47L61 25 32 58Z" stroke="#2454b0" stroke-width="3.6" fill="url(#sea)"/>
-      <path d="M5 25 18 9 19 25Z M19 25 32 9 45 25Z" fill="#c4faff"/>
-      <path d="M18 9H32L19 25Z M45 25 47 9 60 25Z" fill="#73dbff"/>
-      <path d="M32 9 47 9 45 25Z M5 25H19L32 56Z" fill="#2286ed"/>
-      <path d="M45 25H60L32 56Z" fill="#2251c0"/>
-      <path d="M19 25H45L32 56 35 32Z" fill="#40b6ff"/>
-      <path d="M19 25 32 56 30 34Z" fill="#93efff"/>
-      <path d="M5 25H60M18 9 19 25 32 56 45 25 47 9 M19 25 32 9 45 25" fill="none" stroke="#ddfaff" stroke-width="1.5"/>
-      <use href="#spark" transform="translate(19 23) scale(1.3)"/>
+      <path d="M32 3 57 17V47L32 61 7 47V17Z" fill="#2150a1" stroke="#9dcaf8" stroke-width="3"/>
+      <path d="M7 17 32 3 19 24Z M7 17 19 24 7 47Z" fill="#9acaff"/>
+      <path d="M32 3V17L19 24Z M7 47 19 24V40Z" fill="#438be0"/>
+      <path d="M32 3 57 17 45 24 32 17Z M7 47 19 40 32 47 32 61Z" fill="#2250a1"/>
+      <path d="M32 3 57 17 45 13Z M57 17V47L45 40Z M32 61 45 40 57 47Z" fill="#5aa2f4"/>
+      <path d="M45 24 57 17 45 40Z M32 47 45 40 32 61Z" fill="#122c68"/>
+      <path d="M19 24 32 17 45 24 19 40Z" fill="#3376d0"/>
+      <path d="M19 40 45 24V40L32 47Z" fill="#17459c"/>
+      <path d="M7 47 32 61 21 49Z" fill="#80baff"/>
     </g>
     <g id="gem-2" stroke-linejoin="round">
-      <path d="M6 16 17 5H47L58 16V48L47 59H17L6 48Z" stroke="#05786c" stroke-width="3.6" fill="url(#forest)"/>
-      <path d="M7 17 17 6 23 16 16 22Z M23 16 41 16 47 6Z" fill="#f3ffd6"/>
-      <path d="M7 17 16 22 16 42 7 48Z M17 6H47L23 16Z" fill="#73ffca"/>
-      <path d="M47 6 57 16 48 22 41 16Z M7 48 16 42 23 48 17 58Z" fill="#04b782"/>
-      <path d="M48 22 57 16V48L47 58 41 48 48 42Z M17 58 23 48H41Z" fill="#008974"/>
-      <path d="M16 42 41 16H23L16 22Z M23 48 48 22 48 31 31 48Z" fill="#a4ffbb" opacity=".54"/>
-      <path d="M16 22 23 16H41L48 22V42L41 48H23L16 42Z M48 42 57 48 M16 42 7 48 M16 22 7 17 M41 16 47 6" fill="none" stroke="#d4ffe5" stroke-width="1.6"/>
-      <use href="#spark" x="18" y="21"/>
+      <path d="M17 4H47L55 12V52L47 60H17L9 52V12Z" fill="#087452" stroke="#94dab1" stroke-width="3"/>
+      <path d="M17 4H47L41 15H23Z M9 12 19 19V45L9 52Z" fill="#42bd88"/>
+      <path d="M9 12 17 4 23 15 19 19Z M9 12 15 16V48L9 52Z M23 15H41L44 10H20Z" fill="#a4f0bf"/>
+      <path d="M47 4 55 12 45 19 41 15Z M17 60 9 52 19 45 23 49Z" fill="#138b63"/>
+      <path d="M55 12V52L45 45V19Z M17 60 23 49H41L47 60Z" fill="#034734"/>
+      <path d="M55 52 47 60 41 49 45 45Z M17 60 20 55H44L47 60Z" fill="#44cc8c"/>
+      <path d="M19 19 23 15H41L45 19V45L41 49H23L19 45Z" fill="#09885c" stroke="#59c98d" stroke-width="1.4"/>
+      <path d="M19 19 23 15H41L19 40Z" fill="#13ab72"/>
+      <path d="M45 25V45L41 49H25Z" fill="#066948"/>
     </g>
     <g id="gem-3" stroke-linejoin="round">
-      <path d="M32 3C36 8 55 25 55 38A23 22 0 0 1 9 38C9 25 28 8 32 3Z" fill="url(#dusk)" stroke="#712fa7" stroke-width="3.6"/>
-      <path d="M32 5 19 34 11 31Z M32 5 45 34 29 24Z" fill="#f3baff"/>
-      <path d="M11 31 19 34 24 48 14 49Z M32 5 52 30 45 34Z" fill="#9b46ed"/>
-      <path d="M14 49 24 48 40 48 50 49 32 59Z M45 34 53 30 52 45 40 48Z" fill="#7723c5"/>
-      <path d="M14 49 24 48 32 59Z M40 48 50 49 32 59Z M19 34 33 25 24 48Z" fill="#f592fc"/>
-      <path d="M32 5 19 34 24 48H40L45 34 32 5 M11 31 19 34 32 25 45 34 53 30 M24 48 32 58 40 48" stroke="#ffe0ff" stroke-width="1.2" fill="none"/>
-      <use href="#spark" transform="translate(22 29) scale(1.28)"/>
+      <path d="M32 3 51 25 56 40 49 54 32 61 15 54 8 40 13 25Z" fill="#14191c" stroke="#d0d5d4" stroke-width="3.5"/>
+      <path d="M32 3 13 25 20 33Z M8 40 20 33 24 46Z" fill="#838d95"/>
+      <path d="M13 25 8 40 20 33Z M32 3 44 33 51 25Z M15 54 24 46 32 61Z" fill="#3b4348"/>
+      <path d="M32 3 20 33 32 24Z M49 54 40 46 32 61Z" fill="#080b0f"/>
+      <path d="M32 3V24L44 33Z M8 40 24 46 15 54Z M44 33 56 40 49 54Z" fill="#252c30"/>
+      <path d="M51 25 56 40 44 33Z M24 46H40L32 61Z" fill="#59636d"/>
+      <path d="M20 33 32 24 44 33 40 46H24Z" fill="#070a0d"/>
+      <path d="M20 33 32 24 39 29 24 46Z" fill="#30373c"/>
+      <path d="M13 25 32 3 20 25Z M49 54 40 46 44 33Z" fill="#abb4b9"/>
+    </g>
+    <g id="gem-4" stroke-linejoin="round">
+      <path d="M4 24 18 8H46L60 24 32 58Z" fill="#f9fdff" stroke="#bfcdd6" stroke-width="3.5"/>
+      <path d="M4 24 18 8 20 24Z M20 24 32 8 44 24Z" fill="#fff"/>
+      <path d="M18 8H32L20 24Z M44 24 46 8 60 24Z" fill="#b1c3ce"/>
+      <path d="M32 8H46L44 24Z M20 24H44L32 58Z" fill="#e2edf0"/>
+      <path d="M4 24H20L32 58Z" fill="#97adbc"/>
+      <path d="M44 24H60L32 58Z" fill="#728b9d"/>
+      <path d="M20 24 32 58 34 24Z M44 24 51 24 32 58Z" fill="#fff"/>
+      <path d="M4 24H60 M18 8 20 24 32 58 44 24 46 8" fill="none" stroke="#8499a7" stroke-width="1.3"/>
+    </g>
+    <linearGradient id="coin" x2=".65" y2="1">
+      <stop stop-color="#edd097"/><stop offset=".36" stop-color="#f8d280"/>
+      <stop offset=".66" stop-color="#bf8a37"/><stop offset="1" stop-color="#f1c363"/>
+    </linearGradient>
+    <g id="gem-5">
+      <circle cx="32" cy="32" r="28" fill="url(#coin)" stroke="#f1d295" stroke-width="2.5"/>
+      <circle cx="32" cy="32" r="22" fill="none" stroke="#986524" stroke-width="2.5"/>
+      <circle cx="32" cy="32" r="18.5" fill="none" stroke="#ffeaab" stroke-width="1.6"/>
+      <path d="M32 15 44 32 32 49 20 32Z" fill="#905b18"/>
+      <path d="M32 15V49L20 32Z" fill="#b7802c"/>
+      <path d="M20 32 32 49 44 32" stroke="#ffebac" stroke-width="2.3" fill="none"/>
     </g>
 
+    <path id="spark" d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z" fill="white"/>
     <linearGradient id="gold" x1="0" x2=".32" y2="1">
       <stop stop-color="#fffddb"/><stop offset=".26" stop-color="#ffdd70"/>
       <stop offset=".56" stop-color="#ffad31"/><stop offset=".8" stop-color="#fff59c"/><stop offset="1" stop-color="#ef8c30"/>
     </linearGradient>
-    <g id="gem-4" stroke-linejoin="round">
-      <path d="M32 2 57 19V44L32 62 7 44V19Z" stroke="#50698d" stroke-width="3.4" fill="#fff"/>
-      <path d="M9 20 32 5 22 24Z M9 43 22 24 32 59Z" fill="#c6dcf5"/>
-      <path d="M32 5 55 19 43 25Z M32 59 43 25 55 43Z" fill="#91add7"/>
-      <path d="M9 43 32 59 31 41Z M43 25 22 24 31 41Z" fill="#dcfaff"/>
-      <path d="M32 5 22 24 32 59 43 25Z M8 20 43 25 56 19" fill="none" stroke="#7883b2" stroke-width="1.5"/>
-      <path d="M9 41 31 37 50 45 32 58Z" fill="#848bc4" opacity=".25"/>
-      <use href="#spark" transform="translate(19 21) scale(1.25)"/>
-    </g>
-    <g id="gem-5" stroke-linejoin="round">
-      <circle cx="32" cy="34" r="28" fill="#de7d15" stroke="#af5409" stroke-width="3"/>
-      <circle cx="32" cy="30" r="27" fill="url(#gold)" stroke="#ffe98d" stroke-width="3"/>
-      <circle cx="32" cy="30" r="21.5" fill="#ffc342" stroke="#e57c15" stroke-width="2.5"/>
-      <path d="M32 10 38 24 51 30 38 36 32 50 26 36 13 30 26 24Z" fill="#fff3b3" stroke="#d87911" stroke-width="2"/>
-      <path d="M9 25Q12 11 25 8" stroke="#ffffd1" stroke-width="4" stroke-linecap="round" fill="none"/>
-      <use href="#spark" x="48" y="14"/>
-    </g>
     <linearGradient id="band" x2="1" y2=".16">
       <stop stop-color="#c4662b"/><stop offset=".13" stop-color="#ffdc5c"/><stop offset=".29" stop-color="#ffffd6"/>
       <stop offset=".54" stop-color="#fdb432"/><stop offset=".75" stop-color="#fc9330"/><stop offset=".9" stop-color="#fff288"/><stop offset="1" stop-color="#eba238"/>
